@@ -126,6 +126,7 @@ table.evals td:nth-child(2) { white-space: nowrap; }
 main .tool-card h3 a { text-decoration: none; }
 main .tool-card h3 a:hover, main .tool-card h3 a:focus { text-decoration: underline; }
 .tool-card p { margin: 0 0 0.4rem; font-size: 0.93rem; }
+.tool-card p.tool-level { display: inline-block; margin: 0 0 0.45rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: #eef2f7; color: var(--accent); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.78rem; font-weight: 600; }
 
 /* Teaching tools: simulator page */
 .tool { font-size: 0.97rem; }

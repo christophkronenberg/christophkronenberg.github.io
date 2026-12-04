@@ -1,6 +1,7 @@
 # Interactive teaching tools shown on the teaching page.
 - title: Tax evasion simulator
   url: /teaching/tools/tax-evasion/
+  level: "Bachelor &amp; Master"
   image: /assets/img/tools/tax-evasion.svg
   description: "The Allingham–Sandmo model of income tax evasion. Change the probability of detection, the penalty, the tax rate, income and risk aversion, and see how much a taxpayer conceals. Includes audit rates and penalties for Germany, the United States, India, Bangladesh and Pakistan, and shows the tax compliance puzzle. A prediction mode, short tasks with automatic checks and a worked calculation support learning."
   courses:
@@ -10,6 +11,7 @@
   languages: German and English
 - title: Tax incidence simulator
   url: /teaching/tools/tax-incidence/
+  level: "Bachelor &amp; Master"
   image: /assets/img/tools/tax-incidence.svg
   description: "Supply and demand with a per-unit tax. Change the elasticities and the tax, and see who bears it, how much revenue it raises and how large the excess burden is. Switching the statutory incidence shows that it does not matter. Notation and examples follow the lectures, including Doyle and Samphantharak (2008) and Evans, Ringel and Stech (1999). With an external damage, the same market shows the Pigouvian tax. A prediction mode, short tasks with automatic checks and a worked calculation support learning."
   courses:
@@ -19,6 +21,7 @@
   languages: German and English
 - title: Bunching, step by step
   url: /teaching/tools/bunching/
+  level: "Master"
   image: /assets/img/tools/bunching.svg
   description: "How a kink in the income tax schedule reveals the elasticity of taxable income, in four steps with a small simulation each: one taxpayer's choice at the kink, bunching in the income distribution, optimization frictions, and estimation with a counterfactual polynomial and a bunching window. The estimation step uses simulated data modeled on the Dutch top threshold in Bosch, Dekker and Strohmaier (2020)."
   courses:
@@ -26,6 +29,7 @@
   languages: English
 - title: Rational addiction, step by step
   url: /teaching/tools/rational-addiction/en/
+  level: "Bachelor"
   image: /assets/img/tools/rational-addiction.svg
   description: "Becker and Murphy's model of rational addiction in four steps with a small simulation each, following the lecture: addiction capital as a bathtub, the tipping point between abstinence and addiction, how taxes, depreciation and income move it, and why an announced tobacco tax lowers consumption before it takes effect."
   courses:
