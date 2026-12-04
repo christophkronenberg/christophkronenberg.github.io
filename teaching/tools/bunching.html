@@ -1,0 +1,294 @@
+---
+layout: default
+title: Bunching, step by step
+seo_title: "Bunching at kink points, step by step | Christoph Kronenberg"
+permalink: /teaching/tools/bunching/
+show_title: false
+wide: true
+description: How a kink in the income tax schedule reveals the elasticity of taxable income, in four steps with a small simulation each, from one taxpayer's choice to estimating bunching from data.
+---
+
+<div class="tool bunch" id="bu-tool" lang="en">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools">Back to teaching</a></p>
+
+<div class="tool-head">
+  <h1>Bunching: what a kink in the tax schedule reveals</h1>
+</div>
+
+<div class="tool-notes">
+<p class="tool-lead">When the marginal tax rate jumps at an income threshold k, some taxpayers reduce their taxable income to exactly k. How many do so reveals how strongly taxable income responds to taxes: the elasticity of taxable income (ETI). This page builds the argument of the lecture in four steps. Each step has a small simulation; move the sliders and follow the suggestions below it.</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s1-h">
+<div class="tool-notes">
+<h2 id="s1-h">1. One taxpayer at the kink</h2>
+<p>Below the threshold k, each extra euro of taxable income z is taxed at τ<sub>1</sub>; above k, at τ<sub>2</sub> &gt; τ<sub>1</sub>. Of each extra euro the taxpayer keeps 1 − τ, so the budget line becomes flatter at k. The taxpayer picks the point on the budget line that reaches the highest indifference curve. Preferences are quasi-linear and isoelastic as in Saez (2010): every taxpayer has the same elasticity e, and there are no income effects. Here k = 50,000 euros and τ<sub>1</sub> = 42 %.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w1-z0-range">Income without the kink, z<sub>0</sub> (euros)</label>
+      <div class="slider-row">
+        <input type="range" id="w1-z0-range" min="41000" max="59000" step="100" value="51000">
+        <input type="number" id="w1-z0-num" min="41000" max="59000" step="100" value="51000" aria-label="Income without the kink (euros)">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-t2-range">Tax rate above k, τ<sub>2</sub></label>
+      <div class="slider-row">
+        <input type="range" id="w1-t2-range" min="0.42" max="0.8" step="0.01" value="0.52">
+        <input type="number" id="w1-t2-num" min="0.42" max="0.8" step="0.01" value="0.52" aria-label="Tax rate above k">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-e-range">Elasticity of taxable income, e</label>
+      <div class="slider-row">
+        <input type="range" id="w1-e-range" min="0.02" max="1" step="0.01" value="0.2">
+        <input type="number" id="w1-e-num" min="0.02" max="1" step="0.01" value="0.2" aria-label="Elasticity of taxable income">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <p class="explain" id="w1-out" aria-live="polite"></p>
+    <figure class="plot">
+      <svg id="w1-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w1-desc"><desc id="w1-desc"></desc></svg>
+      <p class="legend">Blue: budget line with the kink; dashed grey: without the kink. Orange: indifference curves, dashed before and solid after the kink is introduced. Open circle: choice without the kink; filled circle: choice with the kink.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Try this</h3>
+<ul class="bu-try">
+  <li>Set z<sub>0</sub> below k. The kink does not affect this taxpayer, like taxpayer L in the lecture.</li>
+  <li>Move z<sub>0</sub> just above k. The taxpayer now chooses exactly k: a buncher. Everyone between k and k + dz does the same.</li>
+  <li>Move z<sub>0</sub> beyond k + dz. The taxpayer earns less but stays above k. The taxpayer at exactly k + dz is the marginal buncher, like taxpayer H in the lecture; dz is the income response we want to measure.</li>
+  <li>Raise e or τ<sub>2</sub>: dz grows.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s2-h">
+<div class="tool-notes">
+<h2 id="s2-h">2. From one taxpayer to the income distribution</h2>
+<p>Now take many taxpayers. Without the kink, their incomes follow the density h<sub>0</sub>(z) (dashed line). With the kink, everyone who would have earned between k and k + dz moves to k: the grey area turns into a spike of B bunchers. Everyone above k + dz earns a little less, so the density above k lies slightly below h<sub>0</sub>. Because the grey area is almost a rectangle,</p>
+<p class="formula">B ≈ h<sub>0</sub>(k) · dz &nbsp;&nbsp;⇒&nbsp;&nbsp; dz = B / h<sub>0</sub>(k) &nbsp;&nbsp; and &nbsp;&nbsp; e = (dz / k) / log((1 − τ<sub>1</sub>) / (1 − τ<sub>2</sub>))</p>
+<p>Counting the bunchers gives the income response, and the income response gives the elasticity. Here h<sub>0</sub>(k) = 2 taxpayers per euro, as in the lecture's example.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w2-e-range">Elasticity of taxable income, e</label>
+      <div class="slider-row">
+        <input type="range" id="w2-e-range" min="0" max="1" step="0.01" value="0.2">
+        <input type="number" id="w2-e-num" min="0" max="1" step="0.01" value="0.2" aria-label="Elasticity of taxable income">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w2-t2-range">Tax rate above k, τ<sub>2</sub></label>
+      <div class="slider-row">
+        <input type="range" id="w2-t2-range" min="0.42" max="0.8" step="0.01" value="0.52">
+        <input type="number" id="w2-t2-num" min="0.42" max="0.8" step="0.01" value="0.52" aria-label="Tax rate above k">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w2-dz">–</span><span class="kpi-label" id="w2-dz-label">dz: income response of the marginal buncher</span></div>
+      <div class="kpi"><span class="kpi-value" id="w2-B">–</span><span class="kpi-label" id="w2-B-label">B: bunchers at k (the grey area)</span></div>
+      <div class="kpi"><span class="kpi-value" id="w2-e">–</span><span class="kpi-label" id="w2-e-label">e computed from B with the lecture formula</span></div>
+    </div>
+    <div class="calc"><p id="w2-calc"></p></div>
+    <figure class="plot">
+      <svg id="w2-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w2-desc"><desc id="w2-desc"></desc></svg>
+      <p class="legend">Bars: observed density h<sub>1</sub>(z) in bins of 500 euros. Dashed line: counterfactual density h<sub>0</sub>(z) without the kink. Grey: taxpayers between k and k + dz, who move to k.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Try this</h3>
+<ul class="bu-try">
+  <li>Double e. The spike roughly doubles, and the elasticity computed from B follows. It differs slightly from the e you set because the formula treats the grey area as a rectangle and is a linear approximation.</li>
+  <li>Set τ<sub>2</sub> = τ<sub>1</sub> = 0.42. Without a kink there is no spike, and the elasticity cannot be computed: the denominator is zero.</li>
+  <li>Raise τ<sub>2</sub>. A larger kink moves more taxpayers, but e stays the same: it describes the taxpayers, and the kink only makes it visible. For very large kinks the rectangle approximation gets worse, and the computed e falls further below the true one.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s3-h">
+<div class="tool-notes">
+<h2 id="s3-h">3. Frictions: the spike becomes a hump</h2>
+<p>Real taxpayers cannot control or predict their income exactly (Saez 2010), so bunchers end up near k rather than at k: the data show a hump spread over a bunching window. Others cannot adjust at all, for example because their hours are fixed or they do not know the threshold. The first friction slider spreads the bunchers as in the simulations of Bosch, Dekker and Strohmaier (2020), with more of them just below k. The second sets the share of taxpayers who do not adjust.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w3-e-range">Elasticity of taxable income, e</label>
+      <div class="slider-row">
+        <input type="range" id="w3-e-range" min="0" max="1" step="0.01" value="0.2">
+        <input type="number" id="w3-e-num" min="0" max="1" step="0.01" value="0.2" aria-label="Elasticity of taxable income">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-t2-range">Tax rate above k, τ<sub>2</sub></label>
+      <div class="slider-row">
+        <input type="range" id="w3-t2-range" min="0.42" max="0.8" step="0.01" value="0.52">
+        <input type="number" id="w3-t2-num" min="0.42" max="0.8" step="0.01" value="0.52" aria-label="Tax rate above k">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-s-range">Imprecision: spread of the bunchers (% of k)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-s-range" min="0" max="8" step="0.1" value="5">
+        <input type="number" id="w3-s-num" min="0" max="8" step="0.1" value="5" aria-label="Spread of the bunchers in percent of k">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-a-range">Share of taxpayers who do not adjust (%)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-a-range" min="0" max="90" step="1" value="0">
+        <input type="number" id="w3-a-num" min="0" max="90" step="1" value="0" aria-label="Share of taxpayers who do not adjust in percent">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w3-B">–</span><span class="kpi-label" id="w3-B-label">Bunchers observed around k</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-e">–</span><span class="kpi-label" id="w3-e-label">e computed from the observed bunchers</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-true">–</span><span class="kpi-label" id="w3-true-label">True e of taxpayers who can adjust</span></div>
+    </div>
+    <div class="calc"><p id="w3-calc"></p></div>
+    <figure class="plot">
+      <svg id="w3-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w3-desc"><desc id="w3-desc"></desc></svg>
+      <p class="legend">Bars: observed density h<sub>1</sub>(z) in bins of 500 euros. Dashed line: counterfactual density h<sub>0</sub>(z). Grey: taxpayers between k and k + dz.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Try this</h3>
+<ul class="bu-try">
+  <li>Raise the imprecision. The spike turns into a hump, but the number of bunchers stays the same: they are only spread out. To count them, the bunching window must be wide enough to hold the hump.</li>
+  <li>Raise the share who do not adjust. Fewer taxpayers bunch, and the elasticity computed from the observed bunchers falls below the true e. Observed bunching measures a response reduced by frictions, which is smaller than the response without frictions (Chetty et al. 2011).</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s4-h">
+<div class="tool-notes">
+<h2 id="s4-h">4. Estimating bunching from data</h2>
+<p>In data, h<sub>0</sub> is never observed around k. The estimation therefore infers it from the bins further away:</p>
+<ol>
+  <li>Count the taxpayers N<sub>j</sub> in narrow income bins around k (dots). Z<sub>j</sub> is the distance of bin j to k, counted in bins.</li>
+  <li>Fit a polynomial of order q through the bins outside the bunching window [l, u] (shaded).</li>
+  <li>Extend the curve across the window: this is the counterfactual N̂<sub>j</sub>.</li>
+  <li>Count the bunchers as the gap inside the window, B̂ = Σ<sub>j=l</sub><sup>u</sup> (N<sub>j</sub> − N̂<sub>j</sub>), and compute</li>
+</ol>
+<p class="formula">b̂ = B̂ / [Σ<sub>j=l</sub><sup>u</sup> N̂<sub>j</sub> / (u − l + 1)] &nbsp;&nbsp; and &nbsp;&nbsp; ê = b̂ · bin width / (k · log((1 − τ<sub>1</sub>) / (1 − τ<sub>2</sub>)))</p>
+<p>The simulated data mimic the Dutch top threshold in Bosch, Dekker and Strohmaier (2020): k = 54,163 euros, τ<sub>1</sub> = 42 %, τ<sub>2</sub> = 52 %, bins of 138 euros and a true elasticity of 0.023. They are not the authors' data. Every sample is random, so the page also reports the mean and spread of ê across 200 samples with the same settings.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w4-l-range">Lower bound of the window, l (bins)</label>
+      <div class="slider-row">
+        <input type="range" id="w4-l-range" min="-15" max="0" step="1" value="-4">
+        <input type="number" id="w4-l-num" min="-15" max="0" step="1" value="-4" aria-label="Lower bound of the window in bins">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w4-u-range">Upper bound of the window, u (bins)</label>
+      <div class="slider-row">
+        <input type="range" id="w4-u-range" min="0" max="15" step="1" value="2">
+        <input type="number" id="w4-u-num" min="0" max="15" step="1" value="2" aria-label="Upper bound of the window in bins">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w4-q-range">Order of the polynomial, q</label>
+      <div class="slider-row">
+        <input type="range" id="w4-q-range" min="1" max="7" step="1" value="3">
+        <input type="number" id="w4-q-num" min="1" max="7" step="1" value="3" aria-label="Order of the polynomial">
+      </div>
+    </div>
+    <label class="bu-check"><input type="checkbox" id="w4-band"> Show the 95 % band around the fitted curve</label>
+    <p><button type="button" class="btn btn-secondary" id="w4-new">New sample</button></p>
+    <details class="advanced">
+      <summary>The simulated taxpayers</summary>
+      <div class="slider">
+        <label for="w4-e-range">True elasticity, e</label>
+        <div class="slider-row">
+          <input type="range" id="w4-e-range" min="0" max="0.2" step="0.001" value="0.023">
+          <input type="number" id="w4-e-num" min="0" max="0.2" step="0.001" value="0.023" aria-label="True elasticity">
+        </div>
+      </div>
+      <div class="slider">
+        <label for="w4-s-range">Imprecision: spread of the bunchers (% of k)</label>
+        <div class="slider-row">
+          <input type="range" id="w4-s-range" min="0" max="3" step="0.1" value="1">
+          <input type="number" id="w4-s-num" min="0" max="3" step="0.1" value="1" aria-label="Spread of the bunchers in percent of k">
+        </div>
+      </div>
+      <div class="slider">
+        <label for="w4-a-range">Share of taxpayers who do not adjust (%)</label>
+        <div class="slider-row">
+          <input type="range" id="w4-a-range" min="0" max="90" step="1" value="0">
+          <input type="number" id="w4-a-num" min="0" max="90" step="1" value="0" aria-label="Share of taxpayers who do not adjust in percent">
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w4-B">–</span><span class="kpi-label" id="w4-B-label">B̂: bunchers, the gap inside the window</span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-b">–</span><span class="kpi-label" id="w4-b-label">b̂: bunchers relative to the average counterfactual count per bin</span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-e">–</span><span class="kpi-label" id="w4-e-label"></span></div>
+    </div>
+    <div class="calc"><p id="w4-calc"></p><p id="w4-rep" aria-live="polite"></p><p id="w4-sugg" aria-live="polite"></p></div>
+    <figure class="plot">
+      <svg id="w4-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w4-desc"><desc id="w4-desc"></desc></svg>
+      <p class="legend">Dots: taxpayers per bin. Line: fitted polynomial, the counterfactual N̂<sub>j</sub>. Shaded: bunching window. With the band switched on, orange dots are bins next to k above the band.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Try this</h3>
+<ul class="bu-try">
+  <li>Shrink the window to l = u = 0. Bunchers outside the window pull the curve up and are not counted, so ê is too small.</li>
+  <li>Widen the window to l = −15 and u = 15. The standard deviation of ê more than triples, and its mean moves away from the true value: the curve must bridge a wider gap.</li>
+  <li>Then set q = 1. A straight line cannot follow the curved density, and ê is far off.</li>
+  <li>Switch on the 95 % band. Bins next to k above the band contain bunchers and suggest the window. Bosch, Dekker and Strohmaier (2020) repeat this for many hidden regions and take the most frequent bounds.</li>
+  <li>Under “The simulated taxpayers”, raise the share who do not adjust. The estimation still works, but it recovers a smaller response than the true e.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step tool-notes" aria-labelledby="s5-h">
+<h2 id="s5-h">What the estimate tells us</h2>
+<ul>
+  <li>Compensated: the kink leaves the tax on income below k unchanged, so the marginal buncher's tax bill hardly changes. Bunching measures the substitution effect, which drives the deadweight loss.</li>
+  <li>Local: it describes taxpayers near k only.</li>
+  <li>Short-run and reduced by frictions: taxpayers who cannot adjust quickly do not bunch.</li>
+  <li>At the Dutch top threshold, Bosch, Dekker and Strohmaier (2020) estimate ê = 0.023. The response comes mostly from couples who shift deductions such as mortgage interest between partners; single filers hardly bunch. The ETI therefore depends on the tax base, and a small local estimate alone does not justify a very high top tax rate.</li>
+</ul>
+
+<h2>References</h2>
+<ul class="notes">
+  <li>Bosch, N., Dekker, V., &amp; Strohmaier, K. (2020). A data-driven procedure to determine the bunching window: an application to the Netherlands. <em>International Tax and Public Finance</em>, 27(4), 951&ndash;979. <a href="https://doi.org/10.1007/s10797-020-09590-w">doi:10.1007/s10797-020-09590-w</a></li>
+  <li>Chetty, R., Friedman, J. N., Olsen, T., &amp; Pistaferri, L. (2011). Adjustment Costs, Firm Responses, and Micro vs. Macro Labor Supply Elasticities: Evidence from Danish Tax Records. <em>Quarterly Journal of Economics</em>, 126(2), 749&ndash;804. <a href="https://doi.org/10.1093/qje/qjr013">doi:10.1093/qje/qjr013</a></li>
+  <li>Kleven, H. J. (2016). Bunching. <em>Annual Review of Economics</em>, 8, 435&ndash;464. <a href="https://doi.org/10.1146/annurev-economics-080315-015234">doi:10.1146/annurev-economics-080315-015234</a></li>
+  <li>Saez, E. (2010). Do Taxpayers Bunch at Kink Points? <em>American Economic Journal: Economic Policy</em>, 2(3), 180&ndash;212. <a href="https://doi.org/10.1257/pol.2.3.180">doi:10.1257/pol.2.3.180</a></li>
+</ul>
+</section>
+
+</div>
+
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/bunching.css' | relative_url }}">
+<script src="{{ '/assets/js/bunching.js' | relative_url }}"></script>
