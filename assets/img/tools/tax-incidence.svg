@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+<title id="t">Preview of the tax incidence simulator</title>
+<desc id="d">Supply and demand chart with a per-unit tax: the shifted supply curve, the tax revenue split between buyers and sellers, and the excess burden triangle, next to sliders for the model parameters.</desc>
+<rect width="640" height="360" fill="#f5f7fa"/>
+<rect x="20" y="14" width="400" height="332" rx="6" fill="#ffffff" stroke="#e3e5e8"/>
+<line x1="70" x2="400" y1="238.6" y2="238.6" stroke="#eceef1"/>
+<line x1="70" x2="400" y1="177.3" y2="177.3" stroke="#eceef1"/>
+<line x1="70" x2="400" y1="115.9" y2="115.9" stroke="#eceef1"/>
+<line x1="70" x2="400" y1="54.5" y2="54.5" stroke="#eceef1"/>
+<line x1="70" x2="400" y1="300" y2="300" stroke="#8a9099"/><line x1="70" x2="70" y1="30" y2="300" stroke="#8a9099"/>
+<polygon points="70.0,177.3 261.5,177.3 261.5,131.2 70.0,131.2" fill="#1f4e8c" fill-opacity="0.16"/>
+<polygon points="70.0,192.6 261.5,192.6 261.5,177.3 70.0,177.3" fill="#2f6b3a" fill-opacity="0.18"/>
+<polygon points="261.5,131.2 261.5,192.6 305.7,177.3" fill="#c26a00" fill-opacity="0.55"/>
+<line x1="164.3" y1="30.0" x2="400.0" y2="275.5" stroke="#1f4e8c" stroke-width="3"/>
+<line x1="70.0" y1="259.1" x2="400.0" y2="144.5" stroke="#2f6b3a" stroke-width="3"/>
+<line x1="70.0" y1="197.7" x2="400.0" y2="83.2" stroke="#2f6b3a" stroke-width="2.4" stroke-dasharray="8 6"/>
+<circle cx="305.7" cy="177.3" r="5.5" fill="#1f3a5f" stroke="#fff" stroke-width="1.5"/>
+<rect x="440" y="14" width="180" height="332" rx="6" fill="#ffffff" stroke="#e3e5e8"/>
+<text x="458" y="50" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#3c4043">ε<tspan dy='4' font-size='11'>D</tspan></text><line x1="458" x2="602" y1="60" y2="60" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/><line x1="458" x2="482" y1="60" y2="60" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/><circle cx="482" cy="60" r="8" fill="#1f3a5f"/>
+<text x="458" y="115" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#3c4043">ε<tspan dy='4' font-size='11'>S</tspan></text><line x1="458" x2="602" y1="125" y2="125" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/><line x1="458" x2="530" y1="125" y2="125" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/><circle cx="530" cy="125" r="8" fill="#1f3a5f"/>
+<text x="458" y="180" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#3c4043">t</text><line x1="458" x2="602" y1="190" y2="190" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/><line x1="458" x2="530" y1="190" y2="190" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/><circle cx="530" cy="190" r="8" fill="#1f3a5f"/>
+<text x="458" y="245" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#3c4043">m</text><line x1="458" x2="602" y1="255" y2="255" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/><line x1="458" x2="458" y1="255" y2="255" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/><circle cx="458" cy="255" r="8" fill="#1f3a5f"/>
+</svg>

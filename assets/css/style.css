@@ -176,6 +176,23 @@ main .tool-card h3 a:hover, main .tool-card h3 a:focus { text-decoration: underl
 .plot .pt-label { font-size: 13px; font-weight: 700; fill: #1f3a5f; }
 .plot .pt-label.opt { fill: #8a4b00; }
 .plot .note-label { font-size: 11px; fill: #5f6368; }
+.tool .choice { border: 0; padding: 0; margin: 0 0 0.9rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem; }
+.tool .choice legend { padding: 0; margin-bottom: 0.25rem; }
+.tool .choice label { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 1.1rem; cursor: pointer; }
+.tool .choice input { accent-color: var(--accent); }
+.plot line.demand { stroke: #1f4e8c; stroke-width: 2.4; }
+.plot line.supply { stroke: #2f6b3a; stroke-width: 2.4; }
+.plot line.shifted { stroke-dasharray: 7 5; stroke-width: 2; }
+.plot line.smc { stroke: #b3261e; stroke-width: 2; stroke-dasharray: 2 4; }
+.plot line.price-line { stroke: #5f6368; stroke-width: 1; stroke-dasharray: 3 3; }
+.plot .rev-buyers { fill: #1f4e8c; fill-opacity: 0.16; }
+.plot .rev-sellers { fill: #2f6b3a; fill-opacity: 0.24; }
+.plot .loss { fill: #c26a00; fill-opacity: 0.5; }
+.plot .curve-label { font-size: 13px; font-weight: 700; }
+.plot .curve-label.demand { fill: #1f4e8c; }
+.plot .curve-label.supply { fill: #2f6b3a; }
+.plot .curve-label.smc { fill: #b3261e; }
+.plot .note-label.strong { font-weight: 700; fill: #3c4043; }
 .formula { text-align: center; font-size: 1.02rem; }
 .tool-notes { max-width: 52rem; }
 
@@ -186,7 +203,7 @@ main .tool-card h3 a:hover, main .tool-card h3 a:focus { text-decoration: underl
 @media (max-width: 520px) {
   .plot .tick, .plot .note-label { font-size: 15px; }
   .plot .axis-label { font-size: 16px; }
-  .plot .pt-label { font-size: 17px; }
+  .plot .pt-label, .plot .curve-label { font-size: 17px; }
 }
 
 /* Footer */

@@ -1,0 +1,105 @@
+---
+layout: default
+title: Tax incidence simulator
+seo_title: "Tax incidence and excess burden simulator | Christoph Kronenberg"
+permalink: /teaching/tools/tax-incidence/
+show_title: false
+wide: true
+description: Interactive supply and demand model for teaching tax incidence, excess burden and Pigouvian taxes. Change the elasticities, the tax and the external damage and see who bears the tax. German and English.
+---
+
+<div class="tool" id="ti-tool" lang="de">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools" data-i18n="back">Zurück zur Lehre</a></p>
+
+<div class="tool-head">
+  <h1 data-i18n="title">Steuerinzidenz und Zusatzlast</h1>
+  <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</div>
+
+<p class="tool-lead" data-i18n-html="lead">Auf einem Markt wird eine Mengensteuer von t Euro je Einheit erhoben. Wer trägt sie, wie viel Aufkommen bringt sie, und was geht dabei verloren? Ändern Sie die Elastizitäten und den Steuersatz. Mit einem externen Schaden m wird die Steuer zur Lenkungssteuer.</p>
+
+<div class="tool-grid">
+
+<section class="tool-controls" aria-labelledby="ctrl-h">
+  <h2 id="ctrl-h" data-i18n="controls">Annahmen</h2>
+
+  <label class="field" for="preset">
+    <span data-i18n="preset">Fallbeispiele</span>
+    <select id="preset"></select>
+  </label>
+  <p class="preset-note" id="preset-note" aria-live="polite"></p>
+
+  <div class="slider">
+    <label for="ed-range"><span data-i18n="ed_label">Preiselastizität der Nachfrage (Betrag)</span></label>
+    <div class="slider-row">
+      <input type="range" id="ed-range" min="0" max="3" step="0.05">
+      <input type="number" id="ed-num" min="0" max="20" step="0.05" aria-label="Elasticity of demand">
+    </div>
+  </div>
+
+  <div class="slider">
+    <label for="es-range"><span data-i18n="es_label">Preiselastizität des Angebots</span></label>
+    <div class="slider-row">
+      <input type="range" id="es-range" min="0" max="3" step="0.05">
+      <input type="number" id="es-num" min="0" max="20" step="0.05" aria-label="Elasticity of supply">
+    </div>
+  </div>
+
+  <div class="slider">
+    <label for="t-range"><span data-i18n="t_label">Steuer t (Euro je Einheit)</span></label>
+    <div class="slider-row">
+      <input type="range" id="t-range" min="0" max="10" step="0.1">
+      <input type="number" id="t-num" min="0" max="20" step="0.1" aria-label="t">
+    </div>
+  </div>
+
+  <fieldset class="choice">
+    <legend data-i18n="who_label">Wer führt die Steuer an das Finanzamt ab?</legend>
+    <label><input type="radio" name="who" value="sellers" checked> <span data-i18n="who_sellers">Verkäufer</span></label>
+    <label><input type="radio" name="who" value="buyers"> <span data-i18n="who_buyers">Käufer</span></label>
+  </fieldset>
+
+  <div class="slider">
+    <label for="m-range"><span data-i18n="m_label">Externer Schaden m (Euro je Einheit)</span></label>
+    <div class="slider-row">
+      <input type="range" id="m-range" min="0" max="10" step="0.1">
+      <input type="number" id="m-num" min="0" max="20" step="0.1" aria-label="m">
+    </div>
+    <p class="hint" data-i18n="m_hint">Bei m = 0 gibt es keinen externen Effekt. Mit m &gt; 0 schadet jede gehandelte Einheit Dritten, etwa durch Emissionen.</p>
+  </div>
+
+  <p class="warning" id="warning" role="alert" hidden></p>
+</section>
+
+<section class="tool-results" aria-labelledby="res-h">
+  <h2 id="res-h" data-i18n="results">Ergebnis</h2>
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><span class="kpi-value" id="kpi-share">&ndash;</span><span class="kpi-label" id="kpi-share-label"></span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-rev">&ndash;</span><span class="kpi-label" id="kpi-rev-label"></span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-dwl">&ndash;</span><span class="kpi-label" id="kpi-dwl-label"></span></div>
+  </div>
+  <p class="explain" id="explain"></p>
+
+  <figure class="plot">
+    <figcaption data-i18n="fig1">Angebot und Nachfrage mit Steuer</figcaption>
+    <svg id="market-plot" viewBox="0 0 520 400" role="img" aria-labelledby="market-desc"><desc id="market-desc"></desc></svg>
+    <p class="legend" data-i18n-html="fig1_legend"></p>
+  </figure>
+</section>
+
+</div>
+
+<section class="tool-notes" aria-labelledby="model-h">
+  <h2 id="model-h" data-i18n="model_h">Das Modell</h2>
+  <div data-i18n-html="model_text"></div>
+  <h2 data-i18n="refs_h">Literatur</h2>
+  <div data-i18n-html="refs_text"></div>
+</section>
+
+</div>
+
+<script src="{{ '/assets/js/tax-incidence.js' | relative_url }}"></script>
