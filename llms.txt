@@ -18,6 +18,7 @@
 - [Home](https://christophkronenberg.github.io/): short biography, news, media and contact
 - [Research](https://christophkronenberg.github.io/research/): publications and working papers with abstracts and DOIs
 - [Teaching](https://christophkronenberg.github.io/teaching/): courses at the University of Duisburg-Essen and the University of York
+- [Tax evasion simulator](https://christophkronenberg.github.io/teaching/tools/tax-evasion/): interactive Allingham–Sandmo model of income tax evasion for teaching, in German and English
 - [Economics of Mental Health Workshop](https://christophkronenberg.github.io/workshop/): format and call for papers
 - [Past workshops](https://christophkronenberg.github.io/workshop/archive/): hosts and keynote speakers, 2018 to 2026
 - [Funding for early-career researchers](https://christophkronenberg.github.io/funding/): the Applied Econ Collective and a list of fellowships and small grants

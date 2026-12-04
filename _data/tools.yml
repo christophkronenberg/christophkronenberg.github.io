@@ -1,0 +1,7 @@
+# Interactive teaching tools shown on the teaching page.
+- title: Tax evasion simulator
+  url: /teaching/tools/tax-evasion/
+  image: /assets/img/tools/tax-evasion.svg
+  description: "The Allingham–Sandmo model of income tax evasion. Change the probability of detection, the penalty, the tax rate, income and risk aversion, and see how much a taxpayer conceals. Includes audit rates and penalties for Germany, the United States, India, Bangladesh and Pakistan, and shows the tax compliance puzzle."
+  course: Finanzwissenschaftliche Steuerlehre
+  languages: German and English

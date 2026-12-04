@@ -1,0 +1,121 @@
+---
+layout: default
+title: Tax evasion simulator
+seo_title: "Tax evasion simulator: the Allingham–Sandmo model | Christoph Kronenberg"
+permalink: /teaching/tools/tax-evasion/
+show_title: false
+wide: true
+description: Interactive Allingham–Sandmo model of income tax evasion for teaching. Change detection probability, penalty, tax rate, income and risk aversion and see the optimal amount of evasion. German and English.
+---
+
+<div class="tool" id="as-tool" lang="de">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools" data-i18n="back">Zurück zur Lehre</a></p>
+
+<div class="tool-head">
+  <h1 data-i18n="title">Steuerhinterziehung: das Allingham-Sandmo-Modell</h1>
+  <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</div>
+
+<p class="tool-lead" data-i18n-html="lead">Eine Person mit Einkommen Y entscheidet, wie viel sie dem Finanzamt verschweigt. Wird sie nicht entdeckt, spart sie die Steuer auf das verschwiegene Einkommen. Wird sie entdeckt (Wahrscheinlichkeit p), zahlt sie die Steuer nach und eine Strafe von &theta; je Euro hinterzogener Steuer. Ändern Sie die Werte und beobachten Sie, wie sich die optimale Hinterziehung verschiebt.</p>
+
+<div class="tool-grid">
+
+<section class="tool-controls" aria-labelledby="ctrl-h">
+  <h2 id="ctrl-h" data-i18n="controls">Annahmen</h2>
+
+  <label class="field" for="preset">
+    <span data-i18n="preset">Werte aus Vorlesung oder Ländern</span>
+    <select id="preset"></select>
+  </label>
+  <p class="preset-note" id="preset-note" aria-live="polite"></p>
+
+  <div class="slider" data-param="p">
+    <label for="p-range"><span data-i18n="p_label">Entdeckungswahrscheinlichkeit p</span></label>
+    <div class="slider-row">
+      <input type="range" id="p-range" min="0" max="0.6" step="0.0001">
+      <input type="number" id="p-num" min="0" max="0.99" step="0.0001" aria-label="p">
+    </div>
+  </div>
+
+  <div class="slider" data-param="theta">
+    <label for="theta-range"><span data-i18n="theta_label">Strafsatz &theta; (je Euro hinterzogener Steuer)</span></label>
+    <div class="slider-row">
+      <input type="range" id="theta-range" min="0" max="3" step="0.01">
+      <input type="number" id="theta-num" min="0" max="10" step="0.01" aria-label="theta">
+    </div>
+  </div>
+
+  <div class="slider" data-param="t">
+    <label for="t-range"><span data-i18n="t_label">Steuersatz t</span></label>
+    <div class="slider-row">
+      <input type="range" id="t-range" min="0.05" max="0.8" step="0.01">
+      <input type="number" id="t-num" min="0.01" max="0.95" step="0.01" aria-label="t">
+    </div>
+  </div>
+
+  <div class="slider" data-param="Y">
+    <label for="Y-range"><span data-i18n="Y_label">Einkommen Y</span></label>
+    <div class="slider-row">
+      <input type="range" id="Y-range" min="4" max="40" step="0.5">
+      <input type="number" id="Y-num" min="1" max="1000" step="0.5" aria-label="Y">
+    </div>
+    <p class="hint" id="y-hint" data-i18n="y_hint">Bei c = 0 hängt der verschwiegene Anteil nicht von Y ab, weil die relative Risikoaversion konstant ist.</p>
+  </div>
+
+  <div class="slider" data-param="rho">
+    <label for="rho-range"><span data-i18n="rho_label">Risikoaversion &rho;</span></label>
+    <div class="slider-row">
+      <input type="range" id="rho-range" min="0.1" max="5" step="0.05">
+      <input type="number" id="rho-num" min="0.05" max="20" step="0.05" aria-label="rho">
+    </div>
+  </div>
+
+  <details class="advanced">
+    <summary data-i18n="advanced">Für Fortgeschrittene: Existenzminimum c</summary>
+    <div class="slider" data-param="c">
+      <label for="c-range"><span data-i18n="c_label">Existenzminimum c</span></label>
+      <div class="slider-row">
+        <input type="range" id="c-range" min="0" max="5" step="0.1">
+        <input type="number" id="c-num" min="0" max="100" step="0.1" aria-label="c">
+      </div>
+    </div>
+    <p class="hint" data-i18n-html="c_hint">Nutzen U(Y) = ((Y &minus; c)<sup>1&minus;&rho;</sup> &minus; 1)/(1 &minus; &rho;), bei &rho; = 1 also ln(Y &minus; c). Mit c = 0 ist die relative Risikoaversion konstant, und der hinterzogene Anteil hängt nicht von Y ab. Erst mit c &gt; 0 sinkt die relative Risikoaversion mit dem Einkommen.</p>
+  </details>
+
+  <p class="warning" id="warning" role="alert" hidden></p>
+</section>
+
+<section class="tool-results" aria-labelledby="res-h">
+  <h2 id="res-h" data-i18n="results">Ergebnis</h2>
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><span class="kpi-value" id="kpi-share">&ndash;</span><span class="kpi-label" data-i18n="kpi_share">des Einkommens wird verschwiegen</span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-cond">&ndash;</span><span class="kpi-label" id="kpi-cond-label"></span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-rev">&ndash;</span><span class="kpi-label" data-i18n="kpi_rev">erwartetes Steueraufkommen, in % des ehrlichen Aufkommens</span></div>
+  </div>
+  <p class="explain" id="explain"></p>
+
+  <figure class="plot">
+    <figcaption data-i18n="fig1">Einkommen in den beiden Welten</figcaption>
+    <svg id="state-plot" viewBox="0 0 520 400" role="img" aria-labelledby="state-desc"><desc id="state-desc"></desc></svg>
+    <p class="legend" data-i18n-html="fig1_legend"><b>A</b>: ehrlich, beide Welten gleich (45&deg;-Linie). <b>B</b>: alles verschwiegen. Die Budgetgerade verbindet A und B. <b>O</b>: Optimum, wo die Indifferenzkurve die Budgetgerade berührt.</p>
+  </figure>
+
+</section>
+
+</div>
+
+<section class="tool-notes" aria-labelledby="model-h">
+  <h2 id="model-h" data-i18n="model_h">Das Modell</h2>
+  <div data-i18n-html="model_text"></div>
+
+  <h2 data-i18n="sources_h">Quellen der Länderwerte</h2>
+  <div data-i18n-html="sources_text"></div>
+</section>
+
+</div>
+
+<script src="{{ '/assets/js/tax-evasion.js' | relative_url }}"></script>

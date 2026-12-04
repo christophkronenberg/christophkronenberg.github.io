@@ -7,6 +7,23 @@ description: Courses taught by Christoph Kronenberg in public finance, taxation 
 
 I teach economics as a tool for answering policy questions. Students should leave my courses able to reason about a tax, a regulation or a social insurance rule with economic theory, and then confront that reasoning with data. I teach theory and evidence together and treat causal inference as a skill every student can learn, whatever their mathematical background. In lectures I use peer instruction: students answer a conceptual question, discuss it in pairs and answer again, which shows me misconceptions while there is still time to address them. Students get low-stakes feedback on problem sets before any graded exam. Many students at the University of Duisburg-Essen are the first in their family to attend university, so I draw on examples from their own region and lives, and I show the researchers behind the papers we discuss, because role models shape who chooses to study economics. I teach in German at bachelor's level and mostly in English at master's level.
 
+## Interactive teaching tools {#tools}
+
+Small simulations that let students change a model's assumptions and see the result straight away. Each tool runs in the browser and needs no installation.
+
+<ul class="tool-cards">
+{% for tool in site.data.tools %}
+<li class="tool-card">
+<a href="{{ tool.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ tool.image | relative_url }}" alt="" width="640" height="360" loading="lazy"></a>
+<div class="tool-card-body">
+<h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
+<p>{{ tool.description }}</p>
+<p class="meta">Course: <span lang="de">{{ tool.course }}</span> · {{ tool.languages }}</p>
+</div>
+</li>
+{% endfor %}
+</ul>
+
 ## University of Duisburg-Essen
 
 <ul class="papers">
