@@ -17,7 +17,8 @@
       load: "Startwerte laden", loaded: "Startwerte geladen.",
       check: "Prüfen", right: "Richtig.", wrong: "Noch nicht.", tip: "Tipp:",
       need_number: "Bitte geben Sie eine Zahl ein.", need_choice: "Bitte wählen Sie eine Antwort.",
-      answer: "Ihre Antwort", solved: "gelöst"
+      answer: "Ihre Antwort", solved: "gelöst", solved_n: "{n}-mal gelöst",
+      redraw: "Neue Zahlen", redrawn: "Neue Zahlen gezogen."
     },
     en: {
       toggle: "Prediction mode",
@@ -30,7 +31,8 @@
       load: "Load starting values", loaded: "Starting values loaded.",
       check: "Check", right: "Correct.", wrong: "Not yet.", tip: "Hint:",
       need_number: "Please enter a number.", need_choice: "Please choose an answer.",
-      answer: "Your answer", solved: "solved"
+      answer: "Your answer", solved: "solved", solved_n: "solved {n} times",
+      redraw: "New numbers", redrawn: "New numbers drawn."
     }
   };
 
@@ -47,11 +49,13 @@
 
   /* options: prefix (id prefix), lang(), body (element hidden until reveal), bar, box,
      taskList, question(S, P) -> null or { text, min, max, step, start, answer, tol, show(v), gap(d) },
-     tasks [{ text, setup, type: "state"|"number"|"choice", check, answer, tol, unit, options, hint, ok }],
-     apply(values), state() -> { S, P }, rerender() */
+     tasks [{ text, setup, type: "state"|"number"|"choice", check(S, P, v), answer, tol, unit, options, hint, ok }],
+     apply(values), state() -> { S, P }, rerender().
+     A task with v0 and draw() has variable numbers: text, setup, answer, tol, hint and ok may then be
+     functions of the current values v. v0 is the fixed first version, so a whole class sees the same task;
+     draw() returns new values when a student asks for new numbers. */
   window.ToolLearn = function (o) {
     var mode = false, revealed = false, key = null, builtLang = null, guess = null;
-    var solved = {};
 
     var toggle = mk("button", { type: "button", "class": "btn btn-toggle", "aria-pressed": "false", id: o.prefix + "-predict-toggle" });
     var toggleHint = mk("span", { "class": "hint" });
@@ -116,68 +120,99 @@
       }
     }
 
-    function renderTasks() {
-      var L = o.lang();
-      o.taskList.innerHTML = "";
-      o.tasks.forEach(function (task, i) {
-        var li = mk("li", { "class": "task" + (solved[i] ? " solved" : "") });
-        var txt = mk("p", { "class": "task-text" });
-        txt.innerHTML = task.text[L] + (solved[i] ? ' <span class="task-done">✓ ' + t().solved + "</span>" : "");
-        li.appendChild(txt);
-        var ctrl = mk("div", { "class": "task-controls" });
-        var fb = mk("p", { "class": "feedback", role: "status", hidden: "" });
-        if (task.setup) {
-          var lb = mk("button", { type: "button", "class": "btn btn-secondary" }, t().load);
-          lb.addEventListener("click", function () {
-            o.apply(task.setup);
-            fb.hidden = false; fb.className = "feedback"; fb.textContent = t().loaded;
-          });
-          ctrl.appendChild(lb);
-        }
-        var input = null, name = o.prefix + "-task-" + i;
-        if (task.type === "number") {
-          input = mk("input", { type: "text", inputmode: "decimal", "class": "task-input", "aria-label": t().answer });
-          ctrl.appendChild(input);
-          if (task.unit) ctrl.appendChild(mk("span", { "class": "unit" }, task.unit[L]));
-        } else if (task.type === "choice") {
-          var fs = mk("fieldset", { "class": "choice" });
-          fs.appendChild(mk("legend", { "class": "visually-hidden" }, t().answer));
-          task.options.forEach(function (opt) {
-            var lab = mk("label");
-            lab.appendChild(mk("input", { type: "radio", name: name, value: opt.id }));
-            lab.appendChild(document.createTextNode(" " + opt[L]));
-            fs.appendChild(lab);
-          });
-          ctrl.appendChild(fs);
-        }
-        var cb = mk("button", { type: "button", "class": "btn" }, t().check);
-        cb.addEventListener("click", function () {
-          var st = o.state(), ok;
-          if (task.type === "number") {
-            var v = parseNum(input.value);
-            if (!isFinite(v)) { fb.hidden = false; fb.className = "feedback no"; fb.textContent = t().need_number; return; }
-            ok = Math.abs(v - task.answer) <= task.tol;
-          } else if (task.type === "choice") {
-            var sel = li.querySelector('input[name="' + name + '"]:checked');
-            if (!sel) { fb.hidden = false; fb.className = "feedback no"; fb.textContent = t().need_choice; return; }
-            ok = sel.value === task.answer;
-          } else {
-            ok = !!task.check(st.S, st.P);
-          }
-          fb.hidden = false;
-          fb.className = "feedback " + (ok ? "ok" : "no");
-          fb.innerHTML = ok ? t().right + " " + task.ok[L] : t().wrong + " " + t().tip + " " + task.hint[L];
-          if (ok && !solved[i]) {
-            solved[i] = true;
-            li.classList.add("solved");
-            txt.insertAdjacentHTML("beforeend", ' <span class="task-done">✓ ' + t().solved + "</span>");
-          }
+    var inst = {}, solvedKeys = {};
+    function R(x, v) { return typeof x === "function" ? x(v) : x; }
+    function current(i) {
+      var task = o.tasks[i];
+      if (!(i in inst)) inst[i] = task.v0 || null;
+      return inst[i];
+    }
+    function doneLabel(i) {
+      var n = Object.keys(solvedKeys[i] || {}).length;
+      if (!n) return "";
+      return ' <span class="task-done">✓ ' + (n === 1 ? t().solved : t().solved_n.replace("{n}", n)) + "</span>";
+    }
+
+    function buildTask(i) {
+      var L = o.lang(), task = o.tasks[i], v = current(i), key = JSON.stringify(v);
+      var li = mk("li", { "class": "task" + (solvedKeys[i] ? " solved" : "") });
+      var txt = mk("p", { "class": "task-text" });
+      txt.innerHTML = R(task.text, v)[L] + doneLabel(i);
+      li.appendChild(txt);
+      var ctrl = mk("div", { "class": "task-controls" });
+      var fb = mk("p", { "class": "feedback", role: "status", hidden: "" });
+      var setup = R(task.setup, v);
+      if (setup) {
+        var lb = mk("button", { type: "button", "class": "btn btn-secondary" }, t().load);
+        lb.addEventListener("click", function () {
+          o.apply(setup);
+          fb.hidden = false; fb.className = "feedback"; fb.textContent = t().loaded;
         });
-        ctrl.appendChild(cb);
-        li.appendChild(ctrl);
-        li.appendChild(fb);
-        o.taskList.appendChild(li);
+        ctrl.appendChild(lb);
+      }
+      var input = null, name = o.prefix + "-task-" + i;
+      if (task.type === "number") {
+        input = mk("input", { type: "text", inputmode: "decimal", "class": "task-input", "aria-label": t().answer });
+        ctrl.appendChild(input);
+        if (task.unit) ctrl.appendChild(mk("span", { "class": "unit" }, task.unit[L]));
+      } else if (task.type === "choice") {
+        var fs = mk("fieldset", { "class": "choice" });
+        fs.appendChild(mk("legend", { "class": "visually-hidden" }, t().answer));
+        task.options.forEach(function (opt) {
+          var lab = mk("label");
+          lab.appendChild(mk("input", { type: "radio", name: name, value: opt.id }));
+          lab.appendChild(document.createTextNode(" " + opt[L]));
+          fs.appendChild(lab);
+        });
+        ctrl.appendChild(fs);
+      }
+      var cb = mk("button", { type: "button", "class": "btn" }, t().check);
+      cb.addEventListener("click", function () {
+        var st = o.state(), ok;
+        if (task.type === "number") {
+          var x = parseNum(input.value);
+          if (!isFinite(x)) { fb.hidden = false; fb.className = "feedback no"; fb.textContent = t().need_number; return; }
+          ok = Math.abs(x - R(task.answer, v)) <= R(task.tol, v);
+        } else if (task.type === "choice") {
+          var sel = li.querySelector('input[name="' + name + '"]:checked');
+          if (!sel) { fb.hidden = false; fb.className = "feedback no"; fb.textContent = t().need_choice; return; }
+          ok = sel.value === task.answer;
+        } else {
+          ok = !!task.check(st.S, st.P, v);
+        }
+        fb.hidden = false;
+        fb.className = "feedback " + (ok ? "ok" : "no");
+        fb.innerHTML = ok ? t().right + " " + R(task.ok, v)[L] : t().wrong + " " + t().tip + " " + R(task.hint, v)[L];
+        if (ok) {
+          solvedKeys[i] = solvedKeys[i] || {};
+          solvedKeys[i][key] = true;
+          li.classList.add("solved");
+          txt.innerHTML = R(task.text, v)[L] + doneLabel(i);
+        }
       });
+      ctrl.appendChild(cb);
+      if (task.draw) {
+        var nb = mk("button", { type: "button", "class": "btn btn-secondary btn-redraw" }, t().redraw);
+        nb.addEventListener("click", function () {
+          var nv = task.draw(), tries = 0;
+          while (JSON.stringify(nv) === key && tries++ < 20) nv = task.draw();
+          inst[i] = nv;
+          var fresh = buildTask(i);
+          o.taskList.replaceChild(fresh, li);
+          var ffb = fresh.querySelector(".feedback");
+          ffb.hidden = false; ffb.className = "feedback"; ffb.textContent = t().redrawn;
+          fresh.querySelector(".btn-redraw").focus();
+        });
+        ctrl.appendChild(nb);
+      }
+      li.appendChild(ctrl);
+      li.appendChild(fb);
+      return li;
+    }
+
+    function renderTasks() {
+      o.taskList.innerHTML = "";
+      o.tasks.forEach(function (task, i) { o.taskList.appendChild(buildTask(i)); });
     }
 
     return { update: update, relabel: function () { renderTasks(); builtLang = null; } };
