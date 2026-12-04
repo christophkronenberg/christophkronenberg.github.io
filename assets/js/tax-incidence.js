@@ -204,34 +204,70 @@
 
   /* ---------- Tasks ---------- */
 
+  // Number formatting for task texts, independent of the page language at call time.
+  function nn(x, L, d) {
+    if (Math.abs(x) < 1e-9) x = 0;
+    return new Intl.NumberFormat(L === "de" ? "de-DE" : "en-US", { maximumFractionDigits: d === undefined ? 2 : d })
+      .format(x).replace("-", "−");
+  }
+  function both(f) { return { de: f("de"), en: f("en") }; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function elas(v, L) { return "ε<sub>D</sub> = " + nn(-v.ed, L) + ", ε<sub>S</sub> = " + nn(v.es, L); }
+  // Grids for new numbers: values that keep answers readable and trade positive.
+  var ED = [0.25, 0.5, 1, 2], ES = [0.5, 1, 1.5, 2, 3];
+  var LAFFER = [[1, 2], [2, 1], [2, 2], [1.5, 3], [3, 1.5], [1, 1], [2, 3], [1, 3]];
+
   var TASKS = [
-    { type: "number", setup: { ed: 0.5, es: 1.5, t: 2, m: 0 }, answer: 1.5, tol: 0.01,
+    { type: "number", v0: { ed: 0.5, es: 1.5, t: 2 },
+      draw: function () { return { ed: pick(ED), es: pick(ES), t: pick([1, 2, 3, 4]) }; },
+      setup: function (v) { return { ed: v.ed, es: v.es, t: v.t, m: 0 }; },
+      answer: function (v) { return v.es / (v.es + v.ed) * v.t; }, tol: 0.01,
       unit: { de: "Euro", en: "euros" },
-      text: { de: "Rechnen Sie zuerst ohne Simulator: ε<sub>D</sub> = −0,5, ε<sub>S</sub> = 1,5, t = 2 Euro. Um wie viel Euro <b>steigt der Konsumentenpreis</b>? Prüfen Sie Ihr Ergebnis danach im Simulator.",
-              en: "Calculate first without the simulator: ε<sub>D</sub> = −0.5, ε<sub>S</sub> = 1.5, t = 2 euros. By how many euros does the <b>consumer price rise</b>? Then check your result in the simulator." },
+      text: function (v) { return both(function (L) { return L === "de" ?
+        "Rechnen Sie zuerst ohne Simulator: " + elas(v, L) + ", t = " + nn(v.t, L) + " Euro. Um wie viel Euro <b>steigt der Konsumentenpreis</b>? Prüfen Sie Ihr Ergebnis danach im Simulator." :
+        "Calculate first without the simulator: " + elas(v, L) + ", t = " + nn(v.t, L) + " euros. By how many euros does the <b>consumer price rise</b>? Then check your result in the simulator."; }); },
       hint: { de: "dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>); die Preisänderung ist dp/dt · t.",
               en: "dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>); the price change is dp/dt · t." },
-      ok: { de: "dp/dt = 1,5 / (1,5 − (−0,5)) = 0,75, also steigt p um 0,75 · 2 = 1,50 Euro, und q sinkt um 0,50 Euro.",
-            en: "dp/dt = 1.5 / (1.5 − (−0.5)) = 0.75, so p rises by 0.75 · 2 = 1.50 euros, and q falls by 0.50 euros." } },
-    { type: "state",
-      text: { de: "Wählen Sie ε<sub>D</sub> und ε<sub>S</sub> so, dass die <b>Produzenten 80 %</b> der Steuerlast tragen, also dq/dt = −0,8 (t &gt; 0, m = 0).",
-              en: "Choose ε<sub>D</sub> and ε<sub>S</sub> so that <b>producers bear 80%</b> of the tax burden, i.e. dq/dt = −0.8 (t &gt; 0, m = 0)." },
-      check: function (S, P) { return S.valid && !S.noTrade && P.t > 0 && P.m === 0 && Math.abs(1 - S.buyerShare - 0.8) <= 0.005; },
-      hint: { de: "dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>). Die Nachfrage muss dem Betrag nach viermal so elastisch sein wie das Angebot.",
-              en: "dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>). Demand must be four times as elastic as supply in absolute terms." },
-      ok: { de: "|ε<sub>D</sub>| = 4 · ε<sub>S</sub>: Die Produzenten sind die unelastischere Marktseite und tragen vier Fünftel.",
-            en: "|ε<sub>D</sub>| = 4 · ε<sub>S</sub>: producers are the less elastic side of the market and bear four fifths." } },
-    { type: "number", setup: { ed: 0.5, es: 1.5, t: 2, m: 0 }, answer: 4, tol: 0.05,
-      text: { de: "Ausgangsfall: Verdoppeln Sie t von 2 auf 4. Um welchen <b>Faktor</b> steigt die Zusatzlast?",
-              en: "Baseline: double t from 2 to 4. By what <b>factor</b> does the excess burden rise?" },
-      hint: { de: "Lesen Sie die Zusatzlast bei t = 2 und bei t = 4 ab und teilen Sie.",
-              en: "Read off the excess burden at t = 2 and at t = 4 and divide." },
-      ok: { de: "Faktor 4, denn EB = −½ · dx*/dt · t²: Die Zusatzlast steigt mit dem Quadrat des Steuersatzes.",
-            en: "A factor of 4, because EB = −½ · dx*/dt · t²: the excess burden rises with the square of the tax." } },
-    { type: "number", setup: { ed: 0.5, es: 1.5, t: 2, m: 0 }, answer: 0, tol: 0.005,
+      ok: function (v) {
+        var s = v.es / (v.es + v.ed);
+        return both(function (L) {
+          var head = "dp/dt = " + nn(v.es, L) + " / (" + nn(v.es, L) + " − (" + nn(-v.ed, L) + ")) = " + nn(s, L, 3);
+          return L === "de" ?
+            head + ", also steigt p um " + nn(s, L, 3) + " · " + nn(v.t, L) + " = " + nn(s * v.t, L) + " Euro, und q sinkt um " + nn((1 - s) * v.t, L) + " Euro." :
+            head + ", so p rises by " + nn(s, L, 3) + " · " + nn(v.t, L) + " = " + nn(s * v.t, L) + " euros, and q falls by " + nn((1 - s) * v.t, L) + " euros.";
+        });
+      } },
+    { type: "state", v0: { x: 80 },
+      draw: function () { return { x: pick([60, 70, 75, 80, 90]) }; },
+      text: function (v) { return both(function (L) { return L === "de" ?
+        "Wählen Sie ε<sub>D</sub> und ε<sub>S</sub> so, dass die <b>Produzenten " + v.x + " %</b> der Steuerlast tragen, also dq/dt = " + nn(-v.x / 100, L) + " (t &gt; 0, m = 0)." :
+        "Choose ε<sub>D</sub> and ε<sub>S</sub> so that <b>producers bear " + v.x + "%</b> of the tax burden, i.e. dq/dt = " + nn(-v.x / 100, L) + " (t &gt; 0, m = 0)."; }); },
+      check: function (S, P, v) { return S.valid && !S.noTrade && P.t > 0 && P.m === 0 && Math.abs(1 - S.buyerShare - v.x / 100) <= 0.005; },
+      hint: function (v) { var r = v.x / (100 - v.x); return both(function (L) { return L === "de" ?
+        "dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>). Die Nachfrage muss dem Betrag nach " + nn(r, L) + "-mal so elastisch sein wie das Angebot." :
+        "dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>). Demand must be " + nn(r, L) + " times as elastic as supply in absolute terms."; }); },
+      ok: function (v) { var r = v.x / (100 - v.x); return both(function (L) { return L === "de" ?
+        "|ε<sub>D</sub>| = " + nn(r, L) + " · ε<sub>S</sub>: Die Produzenten sind die unelastischere Marktseite und tragen " + v.x + " %." :
+        "|ε<sub>D</sub>| = " + nn(r, L) + " · ε<sub>S</sub>: producers are the less elastic side of the market and bear " + v.x + "%."; }); } },
+    { type: "number", v0: { ed: 0.5, es: 1.5, t: 2 },
+      draw: function () { return { ed: pick(ED), es: pick(ES), t: pick([1, 2]) }; },
+      setup: function (v) { return { ed: v.ed, es: v.es, t: v.t, m: 0 }; },
+      answer: 4, tol: 0.05,
+      text: function (v) { return both(function (L) { return L === "de" ?
+        elas(v, L) + ": Verdoppeln Sie t von " + nn(v.t, L) + " auf " + nn(2 * v.t, L) + ". Um welchen <b>Faktor</b> steigt die Zusatzlast?" :
+        elas(v, L) + ": double t from " + nn(v.t, L) + " to " + nn(2 * v.t, L) + ". By what <b>factor</b> does the excess burden rise?"; }); },
+      hint: { de: "Lesen Sie die Zusatzlast vor und nach dem Verdoppeln ab und teilen Sie.",
+              en: "Read off the excess burden before and after doubling and divide." },
+      ok: { de: "Faktor 4, denn EB = −½ · dx*/dt · t²: Die Zusatzlast steigt mit dem Quadrat des Steuersatzes, unabhängig von den Elastizitäten.",
+            en: "A factor of 4, because EB = −½ · dx*/dt · t²: the excess burden rises with the square of the tax, whatever the elasticities." } },
+    { type: "number", v0: { ed: 0.5, es: 1.5, t: 2 },
+      draw: function () { return { ed: pick(ED), es: pick(ES), t: pick([1, 2, 3, 4]) }; },
+      setup: function (v) { return { ed: v.ed, es: v.es, t: v.t, m: 0 }; },
+      answer: 0, tol: 0.005,
       unit: { de: "Euro", en: "euros" },
-      text: { de: "Ausgangsfall: Wechseln Sie die statutorische Inzidenz von den Konsumenten zu den Produzenten. Um wie viel Euro ändert sich der <b>Konsumentenpreis p₁*</b>?",
-              en: "Baseline: switch the statutory incidence from consumers to producers. By how many euros does the <b>consumer price p₁*</b> change?" },
+      text: function (v) { return both(function (L) { return L === "de" ?
+        elas(v, L) + ", t = " + nn(v.t, L) + " Euro: Wechseln Sie die statutorische Inzidenz von den Konsumenten zu den Produzenten. Um wie viel Euro ändert sich der <b>Konsumentenpreis p₁*</b>?" :
+        elas(v, L) + ", t = " + nn(v.t, L) + " euros: switch the statutory incidence from consumers to producers. By how many euros does the <b>consumer price p₁*</b> change?"; }); },
       hint: { de: "Vergleichen Sie p₁* im Diagramm vor und nach dem Wechsel.",
               en: "Compare p₁* in the chart before and after the switch." },
       ok: { de: "0 Euro. Statt der Nachfragekurve verschiebt sich die Angebotskurve, aber x₁*, p₁* und q₁* bleiben gleich: Die ökonomische Inzidenz hängt nicht davon ab, wer gesetzlich zahlt.",
@@ -244,17 +280,26 @@
               en: "The excess burden comes from the behavioral response, i.e. because quantity falls. When does it not fall?" },
       ok: { de: "Ist eine Marktseite vollkommen unelastisch, etwa das Angebot, ändert sich die Menge nicht, und es gibt keine Zusatzlast. Diese Seite trägt die ganze Steuer.",
             en: "If one side of the market is perfectly inelastic, for example supply, quantity does not change and there is no excess burden. That side bears the whole tax." } },
-    { type: "number", setup: { ed: 1, es: 2, t: 2, m: 0 }, answer: 7.5, tol: 0.1,
+    { type: "number", v0: { ed: 1, es: 2 },
+      draw: function () { var p = pick(LAFFER); return { ed: p[0], es: p[1] }; },
+      setup: function (v) { return { ed: v.ed, es: v.es, t: 2, m: 0 }; },
+      // Revenue t (x0* - k t) peaks at t* = x0* / (2k) with k = 10 |ε_D| ε_S / (|ε_D| + ε_S).
+      answer: function (v) { return 5 * (1 / v.ed + 1 / v.es); }, tol: 0.1,
       unit: { de: "Euro je Einheit", en: "euros per unit" },
-      text: { de: "ε<sub>D</sub> = −1, ε<sub>S</sub> = 2: Bei welcher Steuer t ist das <b>Steueraufkommen am größten</b>?",
-              en: "ε<sub>D</sub> = −1, ε<sub>S</sub> = 2: at which tax t is <b>tax revenue highest</b>?" },
+      text: function (v) { return both(function (L) { return L === "de" ?
+        elas(v, L) + ": Bei welcher Steuer t ist das <b>Steueraufkommen am größten</b>?" :
+        elas(v, L) + ": at which tax t is <b>tax revenue highest</b>?"; }); },
       hint: { de: "Probieren Sie verschiedene t und beobachten Sie das Aufkommen t · x₁*. Ein höheres t bringt mehr je Einheit, aber x₁* sinkt.",
               en: "Try different values of t and watch revenue t · x₁*. A higher t raises more per unit, but x₁* falls." },
-      ok: { de: "t = 7,50 Euro. Darüber sinkt das Aufkommen wieder (Laffer-Kurve), während die Zusatzlast weiter steigt.",
-            en: "t = 7.50 euros. Beyond that, revenue falls again (the Laffer curve), while the excess burden keeps rising." } },
-    { type: "state", setup: { ed: 0.5, es: 1.5, t: 0, m: 3 },
-      text: { de: "Externer Schaden: Laden Sie die Startwerte (m = 3) und wählen Sie t so, dass <b>kein Wohlfahrtsverlust</b> bleibt.",
-              en: "External damage: load the starting values (m = 3) and choose t so that <b>no welfare loss</b> remains." },
+      ok: function (v) { var ts = 5 * (1 / v.ed + 1 / v.es); return both(function (L) { return L === "de" ?
+        "t = " + nn(ts, L) + " Euro. Darüber sinkt das Aufkommen wieder (Laffer-Kurve), während die Zusatzlast weiter steigt." :
+        "t = " + nn(ts, L) + " euros. Beyond that, revenue falls again (the Laffer curve), while the excess burden keeps rising."; }); } },
+    { type: "state", v0: { ed: 0.5, es: 1.5, m: 3 },
+      draw: function () { return { ed: pick(ED), es: pick(ES), m: pick([1, 2, 3, 4, 5]) }; },
+      setup: function (v) { return { ed: v.ed, es: v.es, t: 0, m: v.m }; },
+      text: function (v) { return both(function (L) { return L === "de" ?
+        "Externer Schaden: Laden Sie die Startwerte (m = " + nn(v.m, L) + ") und wählen Sie t so, dass <b>kein Wohlfahrtsverlust</b> bleibt." :
+        "External damage: load the starting values (m = " + nn(v.m, L) + ") and choose t so that <b>no welfare loss</b> remains."; }); },
       check: function (S, P) { return S.valid && P.m > 0 && S.k > 0 && Math.abs(P.t - P.m) < 0.05; },
       hint: { de: "Der Markt soll die sozialen Grenzkosten S + m berücksichtigen. Wie hoch muss die Steuer dafür sein?",
               en: "The market should account for social marginal cost S + m. How high must the tax be for that?" },
