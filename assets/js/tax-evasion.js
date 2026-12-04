@@ -208,21 +208,54 @@
     { id: "down", de: "Er sinkt.", en: "It falls." },
     { id: "same", de: "Er bleibt gleich.", en: "It stays the same." }
   ];
+  // Number formatting for task texts, independent of the page language at call time.
+  function nn(x, L, d) {
+    if (Math.abs(x) < 1e-9) x = 0;
+    return new Intl.NumberFormat(L === "de" ? "de-DE" : "en-US", { maximumFractionDigits: d === undefined ? 2 : d })
+      .format(x).replace("-", "−");
+  }
+  function both(f) { return { de: f("de"), en: f("en") }; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function lectureWith(v) { var s = {}; Object.keys(LECTURE).forEach(function (k) { s[k] = LECTURE[k]; }); Object.keys(v).forEach(function (k) { s[k] = v[k]; }); return s; }
+  // Country values as in the presets: probability of detection p and penalty rate θ.
+  var COUNTRIES = [
+    { de: "Deutschland", en: "Germany", p: 0.016, theta: 0.18 },
+    { de: "USA", en: "United States", p: 0.0036, theta: 0.75 },
+    { de: "Indien", en: "India", p: 0.0025, theta: 2 },
+    { de: "Bangladesch", en: "Bangladesh", p: 0.025, theta: 0.45 },
+    { de: "Pakistan", en: "Pakistan", p: 0.023, theta: 1 }
+  ];
+  // p at which a person with θ = 1, t = 0.3, ρ = 1 and c = 0 conceals the share s.
+  function pForShare(s) { var k = (0.7 - 0.3 * s) / (0.7 + 0.3 * s); return k / (1 + k); }
+
   var TASKS = [
-    { type: "number", setup: LECTURE, answer: 0.5, tol: 0.005,
-      text: { de: "Vorlesungsbeispiel (θ = 1): Bei welcher Entdeckungswahrscheinlichkeit p hört die Hinterziehung <b>gerade auf</b>?",
-              en: "Lecture example (θ = 1): at which probability of detection p does evasion <b>just stop</b>?" },
+    { type: "number", v0: { theta: 1 },
+      draw: function () { return { theta: pick([0.5, 1, 1.5, 2, 3]) }; },
+      setup: function (v) { return lectureWith({ theta: v.theta }); },
+      answer: function (v) { return 1 / (1 + v.theta); }, tol: 0.005,
+      text: function (v) { return both(function (L) { return L === "de" ?
+        "Vorlesungsbeispiel mit θ = " + nn(v.theta, L) + ": Bei welcher Entdeckungswahrscheinlichkeit p hört die Hinterziehung <b>gerade auf</b>?" :
+        "Lecture example with θ = " + nn(v.theta, L) + ": at which probability of detection p does evasion <b>just stop</b>?"; }); },
       hint: { de: "Hinterzogen wird nur, wenn der erwartete Gewinn je Euro, 1 − p, größer ist als der erwartete Verlust pθ.",
               en: "There is evasion only if the expected gain per euro, 1 − p, exceeds the expected loss pθ." },
-      ok: { de: "p = 1 / (1 + θ) = 0,5. Ab hier ist der erwartete Verlust pθ so groß wie der erwartete Gewinn 1 − p.",
-            en: "p = 1 / (1 + θ) = 0.5. From here on, the expected loss pθ is as large as the expected gain 1 − p." } },
-    { type: "number", setup: { p: 0.016, theta: 0.18, t: 0.3, Y: 10, rho: 1, c: 0 }, answer: 61.5, tol: 0.5,
-      text: { de: "Deutschland (p = 1,6 %): Wie hoch müsste der Strafsatz θ <b>mindestens</b> sein, damit sich Hinterziehung nicht mehr lohnt?",
-              en: "Germany (p = 1.6%): how high would the penalty rate θ have to be <b>at least</b> for evasion to stop paying?" },
+      ok: function (v) { return both(function (L) { var h = "p = 1 / (1 + θ) = 1 / (1 + " + nn(v.theta, L) + ") = " + nn(1 / (1 + v.theta), L, 3); return L === "de" ?
+        h + ". Ab hier ist der erwartete Verlust pθ so groß wie der erwartete Gewinn 1 − p." :
+        h + ". From here on, the expected loss pθ is as large as the expected gain 1 − p."; }); } },
+    { type: "number", v0: { c: 0 },
+      draw: function () { return { c: Math.floor(Math.random() * COUNTRIES.length) }; },
+      setup: function (v) { var C = COUNTRIES[v.c]; return lectureWith({ p: C.p, theta: C.theta }); },
+      answer: function (v) { var p = COUNTRIES[v.c].p; return (1 - p) / p; },
+      tol: function (v) { var p = COUNTRIES[v.c].p; return Math.max(0.5, 0.005 * (1 - p) / p); },
+      text: function (v) { var C = COUNTRIES[v.c]; return both(function (L) { return L === "de" ?
+        C.de + " (p = " + nn(100 * C.p, L) + " %): Wie hoch müsste der Strafsatz θ <b>mindestens</b> sein, damit sich Hinterziehung nicht mehr lohnt?" :
+        C.en + " (p = " + nn(100 * C.p, L) + "%): how high would the penalty rate θ have to be <b>at least</b> for evasion to stop paying?"; }); },
       hint: { de: "Setzen Sie p = 1 / (1 + θ) und lösen Sie nach θ auf.",
               en: "Set p = 1 / (1 + θ) and solve for θ." },
-      ok: { de: "θ = (1 − p) / p = 0,984 / 0,016 = 61,5. Eine Strafe vom 61,5-Fachen der hinterzogenen Steuer gibt es nirgends. Trotzdem zahlen die meisten Menschen ihre Steuern: das Rätsel der Steuerehrlichkeit.",
-            en: "θ = (1 − p) / p = 0.984 / 0.016 = 61.5. No country levies a penalty of 61.5 times the evaded tax. Yet most people pay their taxes: the tax compliance puzzle." } },
+      ok: function (v) { var C = COUNTRIES[v.c], th = (1 - C.p) / C.p; return both(function (L) {
+        var h = "θ = (1 − p) / p = " + nn(1 - C.p, L, 4) + " / " + nn(C.p, L, 4) + " = " + nn(th, L, 1);
+        return L === "de" ?
+          h + ". Tatsächlich liegt θ bei etwa " + nn(C.theta, L) + ". Eine Strafe vom " + nn(th, L, 1) + "-Fachen der hinterzogenen Steuer gibt es nirgends. Trotzdem zahlen die meisten Menschen ihre Steuern: das Rätsel der Steuerehrlichkeit." :
+          h + ". The actual θ is about " + nn(C.theta, L) + ". No country levies a penalty of " + nn(th, L, 1) + " times the evaded tax. Yet most people pay their taxes: the tax compliance puzzle."; }); } },
     { type: "choice", setup: LECTURE, options: DOWN_UP, answer: "down",
       text: { de: "Vorlesungsbeispiel: Der Steuersatz t steigt von 0,30 auf 0,45. Was passiert mit dem <b>verschwiegenen Anteil</b>? Sagen Sie es erst voraus, dann prüfen Sie es im Simulator.",
               en: "Lecture example: the tax rate t rises from 0.30 to 0.45. What happens to the <b>share concealed</b>? Predict first, then check in the simulator." },
@@ -230,17 +263,21 @@
               en: "Load the starting values and set t = 0.45." },
       ok: { de: "Er sinkt von 70 % auf rund 37 %. Gewinn und Strafe sind beide proportional zu t, das Verhältnis von Chance und Risiko bleibt also gleich. Es bleibt der Einkommenseffekt: Die Person wird ärmer und bei abnehmender absoluter Risikoaversion vorsichtiger (Yitzhaki 1974).",
             en: "It falls from 70% to about 37%. Gain and penalty are both proportional to t, so the balance of chance and risk is unchanged. What remains is the income effect: the person becomes poorer and, with decreasing absolute risk aversion, more cautious (Yitzhaki 1974)." } },
-    { type: "state", setup: LECTURE,
-      text: { de: "Vorlesungsbeispiel: Ändern Sie <b>nur p</b> so, dass die Person genau <b>30 %</b> ihres Einkommens verschweigt.",
-              en: "Lecture example: change <b>only p</b> so that the person conceals exactly <b>30%</b> of their income." },
-      check: function (S, P) {
-        return S.valid && Math.abs(S.share - 0.3) <= 0.005 && Math.abs(P.theta - 1) < 1e-9 &&
+    { type: "state", v0: { s: 30 },
+      draw: function () { return { s: pick([10, 20, 30, 40, 50, 60]) }; },
+      setup: LECTURE,
+      text: function (v) { return both(function (L) { return L === "de" ?
+        "Vorlesungsbeispiel: Ändern Sie <b>nur p</b> so, dass die Person genau <b>" + v.s + " %</b> ihres Einkommens verschweigt." :
+        "Lecture example: change <b>only p</b> so that the person conceals exactly <b>" + v.s + "%</b> of their income."; }); },
+      check: function (S, P, v) {
+        return S.valid && Math.abs(S.share - v.s / 100) <= 0.005 && Math.abs(P.theta - 1) < 1e-9 &&
           Math.abs(P.t - 0.3) < 1e-9 && Math.abs(P.rho - 1) < 1e-9 && P.c === 0;
       },
-      hint: { de: "Je höher p, desto weniger wird verschwiegen. Beginnen Sie bei p = 0,40 und tasten Sie sich heran.",
-              en: "The higher p, the less is concealed. Start at p = 0.40 and work your way there." },
-      ok: { de: "Bei p ≈ 0,436 sind es 30 %. Eine moderat höhere Entdeckungswahrscheinlichkeit senkt die Hinterziehung stark.",
-            en: "At p ≈ 0.436 the share is 30%. A moderately higher probability of detection reduces evasion a lot." } },
+      hint: { de: "Je höher p, desto weniger wird verschwiegen: Bei p = 0,35 sind es 70 %, ab p = 0,5 nichts mehr. Tasten Sie sich heran.",
+              en: "The higher p, the less is concealed: at p = 0.35 the share is 70%, from p = 0.5 on it is zero. Work your way there." },
+      ok: function (v) { var p = pForShare(v.s / 100); return both(function (L) { return L === "de" ?
+        "Bei p ≈ " + nn(p, L, 3) + " sind es " + v.s + " %. Schon eine moderat höhere Entdeckungswahrscheinlichkeit senkt die Hinterziehung stark." :
+        "At p ≈ " + nn(p, L, 3) + " the share is " + v.s + "%. Even a moderately higher probability of detection reduces evasion a lot."; }); } },
     { type: "choice", setup: LECTURE, options: DOWN_UP, answer: "same",
       text: { de: "Vorlesungsbeispiel mit c = 0: Das Einkommen Y verdoppelt sich. Was passiert mit dem <b>verschwiegenen Anteil</b>?",
               en: "Lecture example with c = 0: income Y doubles. What happens to the <b>share concealed</b>?" },
