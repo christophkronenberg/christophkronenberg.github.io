@@ -90,6 +90,16 @@
       cond_yes: "Hinterziehung lohnt sich, denn p liegt unter 1/(1 + θ)",
       cond_no: "Ehrlichkeit ist optimal, denn p liegt nicht unter 1/(1 + θ)",
       y_hint: "Bei c = 0 hängt der verschwiegene Anteil nicht von Y ab, weil die relative Risikoaversion konstant ist.",
+      tasks_h: "Aufgaben", calc_h: "Rechenweg",
+      tasks_intro: "Lösen Sie die Aufgaben mit dem Simulator. Laden Sie bei Bedarf die Startwerte und prüfen Sie Ihre Antwort.",
+      calc_thr: "Schwelle: 1 / (1 + θ) = 1 / (1 + {theta}) = {thr}. Hier ist p = {p} {cmp} {thr}: {verdict}",
+      verdict_yes: "Hinterziehung lohnt sich.", verdict_no: "Ehrlichkeit ist optimal, also E = 0.",
+      calc_k: "k = (p · θ / (1 − p))<sup>1/ρ</sup> = ({p} · {theta} / {omp})<sup>1/{rho}</sup> = {k}",
+      calc_e: "E = ((1 − t) · Y − c) · (1 − k) / (t · (θ + k)) = ({omt} · {Y} − {c}) · {omk} / ({t} · {thk}) = {E}",
+      calc_clip: "Das ist mehr als das gesamte Einkommen; E wird auf Y = {Y} begrenzt.",
+      calc_share: "Anteil = E / Y = {Ec} / {Y} = {share}",
+      q_share: "Welchen Anteil ihres Einkommens verschweigt die Person?",
+      pp: "Prozentpunkte",
       explain_none: "Die Person erklärt ihr gesamtes Einkommen. Schon der erste verschwiegene Euro lohnt sich nicht: Der erwartete Gewinn je Euro hinterzogener Steuer, 1 &minus; p, ist nicht größer als der erwartete Verlust p&theta;. Das Optimum liegt in A.",
       explain_inner: "Die Person verschweigt einen Teil ihres Einkommens. Im Optimum O berührt die Indifferenzkurve die Budgetgerade: Ein weiterer verschwiegener Euro brächte ohne Entdeckung genau so viel zusätzlichen Erwartungsnutzen, wie er bei Entdeckung kostet. Ändern Sie einen Wert und beobachten Sie, wie O wandert.",
       explain_full: "Bei diesen Werten verschweigt die Person (fast) alles. Tatsächlich zahlen die meisten Menschen ihre Steuern weitgehend: das <em>Rätsel der Steuerehrlichkeit</em> (Andreoni, Erard &amp; Feinstein 1998). Eine Erklärung: Wo Dritte das Einkommen melden, etwa der Arbeitgeber beim Lohn, liegt die Entdeckungswahrscheinlichkeit nahe 1, und es wird kaum hinterzogen (Kleven et al. 2011). Probieren Sie p nahe 1.",
@@ -119,6 +129,16 @@
       cond_yes: "Evasion pays, because p is below 1/(1 + θ)",
       cond_no: "Honesty is optimal, because p is not below 1/(1 + θ)",
       y_hint: "With c = 0 the share concealed does not depend on Y, because relative risk aversion is constant.",
+      tasks_h: "Tasks", calc_h: "Calculation",
+      tasks_intro: "Solve the tasks with the simulator. Load the starting values if needed and check your answer.",
+      calc_thr: "Threshold: 1 / (1 + θ) = 1 / (1 + {theta}) = {thr}. Here p = {p} {cmp} {thr}: {verdict}",
+      verdict_yes: "evasion pays.", verdict_no: "honesty is optimal, so E = 0.",
+      calc_k: "k = (p · θ / (1 − p))<sup>1/ρ</sup> = ({p} · {theta} / {omp})<sup>1/{rho}</sup> = {k}",
+      calc_e: "E = ((1 − t) · Y − c) · (1 − k) / (t · (θ + k)) = ({omt} · {Y} − {c}) · {omk} / ({t} · {thk}) = {E}",
+      calc_clip: "This exceeds total income; E is capped at Y = {Y}.",
+      calc_share: "Share = E / Y = {Ec} / {Y} = {share}",
+      q_share: "What share of their income does the person conceal?",
+      pp: "percentage points",
       explain_none: "The person declares all of their income. Even the first concealed euro does not pay: the expected gain per euro of evaded tax, 1 &minus; p, is no larger than the expected loss, p&theta;. The optimum is at A.",
       explain_inner: "The person conceals part of their income. At the optimum O the indifference curve touches the budget line: one more concealed euro would add exactly as much expected utility if not detected as it costs if detected. Change a value and watch O move.",
       explain_full: "With these values the person conceals (almost) everything. In reality most people pay most of their taxes: the <em>tax compliance puzzle</em> (Andreoni, Erard &amp; Feinstein 1998). One explanation: where third parties report income, such as employers reporting wages, the probability of detection is close to 1, and there is almost no evasion (Kleven et al. 2011). Try p close to 1.",
@@ -181,6 +201,62 @@
     return html;
   }
 
+  /* ---------- Tasks ---------- */
+
+  var DOWN_UP = [
+    { id: "up", de: "Er steigt.", en: "It rises." },
+    { id: "down", de: "Er sinkt.", en: "It falls." },
+    { id: "same", de: "Er bleibt gleich.", en: "It stays the same." }
+  ];
+  var TASKS = [
+    { type: "number", setup: LECTURE, answer: 0.5, tol: 0.005,
+      text: { de: "Vorlesungsbeispiel (θ = 1): Bei welcher Entdeckungswahrscheinlichkeit p hört die Hinterziehung <b>gerade auf</b>?",
+              en: "Lecture example (θ = 1): at which probability of detection p does evasion <b>just stop</b>?" },
+      hint: { de: "Hinterzogen wird nur, wenn der erwartete Gewinn je Euro, 1 − p, größer ist als der erwartete Verlust pθ.",
+              en: "There is evasion only if the expected gain per euro, 1 − p, exceeds the expected loss pθ." },
+      ok: { de: "p = 1 / (1 + θ) = 0,5. Ab hier ist der erwartete Verlust pθ so groß wie der erwartete Gewinn 1 − p.",
+            en: "p = 1 / (1 + θ) = 0.5. From here on, the expected loss pθ is as large as the expected gain 1 − p." } },
+    { type: "number", setup: { p: 0.016, theta: 0.18, t: 0.3, Y: 10, rho: 1, c: 0 }, answer: 61.5, tol: 0.5,
+      text: { de: "Deutschland (p = 1,6 %): Wie hoch müsste der Strafsatz θ <b>mindestens</b> sein, damit sich Hinterziehung nicht mehr lohnt?",
+              en: "Germany (p = 1.6%): how high would the penalty rate θ have to be <b>at least</b> for evasion to stop paying?" },
+      hint: { de: "Setzen Sie p = 1 / (1 + θ) und lösen Sie nach θ auf.",
+              en: "Set p = 1 / (1 + θ) and solve for θ." },
+      ok: { de: "θ = (1 − p) / p = 0,984 / 0,016 = 61,5. Eine Strafe vom 61,5-Fachen der hinterzogenen Steuer gibt es nirgends. Trotzdem zahlen die meisten Menschen ihre Steuern: das Rätsel der Steuerehrlichkeit.",
+            en: "θ = (1 − p) / p = 0.984 / 0.016 = 61.5. No country levies a penalty of 61.5 times the evaded tax. Yet most people pay their taxes: the tax compliance puzzle." } },
+    { type: "choice", setup: LECTURE, options: DOWN_UP, answer: "down",
+      text: { de: "Vorlesungsbeispiel: Der Steuersatz t steigt von 0,30 auf 0,45. Was passiert mit dem <b>verschwiegenen Anteil</b>? Sagen Sie es erst voraus, dann prüfen Sie es im Simulator.",
+              en: "Lecture example: the tax rate t rises from 0.30 to 0.45. What happens to the <b>share concealed</b>? Predict first, then check in the simulator." },
+      hint: { de: "Laden Sie die Startwerte und setzen Sie t = 0,45.",
+              en: "Load the starting values and set t = 0.45." },
+      ok: { de: "Er sinkt von 70 % auf rund 37 %. Gewinn und Strafe sind beide proportional zu t, das Verhältnis von Chance und Risiko bleibt also gleich. Es bleibt der Einkommenseffekt: Die Person wird ärmer und bei abnehmender absoluter Risikoaversion vorsichtiger (Yitzhaki 1974).",
+            en: "It falls from 70% to about 37%. Gain and penalty are both proportional to t, so the balance of chance and risk is unchanged. What remains is the income effect: the person becomes poorer and, with decreasing absolute risk aversion, more cautious (Yitzhaki 1974)." } },
+    { type: "state", setup: LECTURE,
+      text: { de: "Vorlesungsbeispiel: Ändern Sie <b>nur p</b> so, dass die Person genau <b>30 %</b> ihres Einkommens verschweigt.",
+              en: "Lecture example: change <b>only p</b> so that the person conceals exactly <b>30%</b> of their income." },
+      check: function (S, P) {
+        return S.valid && Math.abs(S.share - 0.3) <= 0.005 && Math.abs(P.theta - 1) < 1e-9 &&
+          Math.abs(P.t - 0.3) < 1e-9 && Math.abs(P.rho - 1) < 1e-9 && P.c === 0;
+      },
+      hint: { de: "Je höher p, desto weniger wird verschwiegen. Beginnen Sie bei p = 0,40 und tasten Sie sich heran.",
+              en: "The higher p, the less is concealed. Start at p = 0.40 and work your way there." },
+      ok: { de: "Bei p ≈ 0,436 sind es 30 %. Eine moderat höhere Entdeckungswahrscheinlichkeit senkt die Hinterziehung stark.",
+            en: "At p ≈ 0.436 the share is 30%. A moderately higher probability of detection reduces evasion a lot." } },
+    { type: "choice", setup: LECTURE, options: DOWN_UP, answer: "same",
+      text: { de: "Vorlesungsbeispiel mit c = 0: Das Einkommen Y verdoppelt sich. Was passiert mit dem <b>verschwiegenen Anteil</b>?",
+              en: "Lecture example with c = 0: income Y doubles. What happens to the <b>share concealed</b>?" },
+      hint: { de: "Laden Sie die Startwerte und setzen Sie Y = 20.",
+              en: "Load the starting values and set Y = 20." },
+      ok: { de: "Er bleibt bei 70 %. Mit c = 0 ist die relative Risikoaversion konstant: Doppelt so reiche Personen verschweigen doppelt so viel, also denselben Anteil.",
+            en: "It stays at 70%. With c = 0, relative risk aversion is constant: people twice as rich conceal twice as much, so the same share." } },
+    { type: "choice", setup: LECTURE, options: DOWN_UP, answer: "down",
+      text: { de: "Vorlesungsbeispiel: Die Risikoaversion ρ steigt von 1 auf 2. Was passiert mit dem <b>verschwiegenen Anteil</b>?",
+              en: "Lecture example: risk aversion ρ rises from 1 to 2. What happens to the <b>share concealed</b>?" },
+      hint: { de: "Laden Sie die Startwerte und setzen Sie ρ = 2.",
+              en: "Load the starting values and set ρ = 2." },
+      ok: { de: "Er sinkt von 70 % auf rund 36 %. Wer Risiko stärker scheut, gewichtet den Verlust bei Entdeckung stärker.",
+            en: "It falls from 70% to about 36%. Someone more averse to risk puts more weight on the loss if detected." } }
+  ];
+
   /* ---------- State and DOM ---------- */
 
   var root = document.getElementById("as-tool");
@@ -231,6 +307,7 @@
     custom.value = "custom"; custom.textContent = lang === "de" ? "Eigene Werte" : "Custom values";
     sel.appendChild(custom);
     sel.value = cur;
+    if (learn) learn.relabel();
     document.title = (lang === "de" ? "Steuerhinterziehung: Allingham-Sandmo-Simulator" : "Tax evasion simulator: the Allingham–Sandmo model") + " | Christoph Kronenberg";
     updatePresetNote();
     render();
@@ -405,6 +482,8 @@
       qs("kpi-cond-label").textContent = "";
       qs("explain").hidden = true;
       clearSvg(qs("state-plot"));
+      renderCalc(S);
+      if (learn) learn.update(S, P, stateKey());
       return;
     }
     warn.hidden = true;
@@ -418,12 +497,66 @@
     ex.hidden = false;
     qs("y-hint").hidden = P.c > 0;
     drawState(S);
+    renderCalc(S);
+    if (learn) learn.update(S, P, stateKey());
   }
+
+  function stateKey() { return PARAMS.map(function (k) { return P[k]; }).join("|"); }
+
+  /* ---------- Learning features ---------- */
+
+  function applyValues(v) {
+    Object.keys(v).forEach(function (k) { P[k] = v[k]; });
+    syncInputs();
+    qs("preset").value = "custom";
+    updatePresetNote();
+    render();
+  }
+
+  function question(S) {
+    if (!S.valid) return null;
+    return { text: { de: T.de.q_share, en: T.en.q_share }, min: 0, max: 100, step: 1, start: 50,
+             unit: { de: "%", en: "%" }, answer: 100 * S.share, tol: 5,
+             show: function (v) { return fmtPct(v / 100, 1); },
+             gap: function (d) { return fmt(d, 1) + " " + T[lang].pp; } };
+  }
+
+  function renderCalc(S) {
+    var box = qs("calc"), dict = T[lang];
+    if (!S.valid) { box.hidden = true; return; }
+    box.hidden = false;
+    var pd = P.p < 0.01 ? 4 : 3;
+    var evade = P.p < S.threshold;
+    var map = {
+      theta: fmt(P.theta, 2), thr: fmt(S.threshold, 3), p: fmt(P.p, pd), cmp: evade ? "&lt;" : "≥",
+      verdict: evade ? dict.verdict_yes : dict.verdict_no, rho: fmt(P.rho, 2), Y: fmt(P.Y, 2), c: fmt(P.c, 2),
+      t: fmt(P.t, 2), omp: fmt(1 - P.p, pd), omt: fmt(1 - P.t, 2), share: fmtPct(S.share, 1), Ec: fmt(S.E, 2)
+    };
+    var lines = [dict.calc_thr];
+    if (evade) {
+      var k = Math.pow(P.p * P.theta / (1 - P.p), 1 / P.rho);
+      var Eraw = ((1 - P.t) * P.Y - P.c) * (1 - k) / (P.t * (P.theta + k));
+      map.k = fmt(k, 3); map.omk = fmt(1 - k, 3); map.thk = fmt(P.theta + k, 3); map.E = fmt(Eraw, 2);
+      lines.push(dict.calc_k, dict.calc_e);
+      if (Eraw > P.Y) lines.push(dict.calc_clip);
+      lines.push(dict.calc_share);
+    }
+    qs("calc-lines").innerHTML = lines.map(function (l) { return "<p>" + fill(l, map) + "</p>"; }).join("");
+  }
+  function fill(s, map) { Object.keys(map).forEach(function (k) { s = s.split("{" + k + "}").join(map[k]); }); return s; }
+
+  var learn = null;
 
   /* ---------- Start ---------- */
   lang = initLang();
   syncInputs();
   bindInputs();
+  learn = window.ToolLearn ? window.ToolLearn({
+    prefix: "as", lang: function () { return lang; },
+    body: qs("as-body"), bar: qs("as-bar"), box: qs("as-box"), taskList: qs("as-tasks"),
+    question: question, tasks: TASKS, apply: applyValues, rerender: function () { render(); },
+    state: function () { return { S: solve(P), P: P }; }
+  }) : null;
   qs("preset").value = "lecture";
   applyLang();
 })();

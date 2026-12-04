@@ -45,7 +45,7 @@ description: Interactive Allingham–Sandmo model of income tax evasion for teac
     <label for="theta-range"><span data-i18n="theta_label">Strafsatz &theta; (je Euro hinterzogener Steuer)</span></label>
     <div class="slider-row">
       <input type="range" id="theta-range" min="0" max="3" step="0.01">
-      <input type="number" id="theta-num" min="0" max="10" step="0.01" aria-label="theta">
+      <input type="number" id="theta-num" min="0" max="100" step="0.01" aria-label="theta">
     </div>
   </div>
 
@@ -91,22 +91,36 @@ description: Interactive Allingham–Sandmo model of income tax evasion for teac
 
 <section class="tool-results" aria-labelledby="res-h">
   <h2 id="res-h" data-i18n="results">Ergebnis</h2>
+  <div class="predict-bar" id="as-bar"></div>
+  <div class="predict-box" id="as-box" hidden></div>
+  <div id="as-body">
   <div class="kpis" aria-live="polite">
     <div class="kpi"><span class="kpi-value" id="kpi-share">&ndash;</span><span class="kpi-label" data-i18n="kpi_share">des Einkommens wird verschwiegen</span></div>
     <div class="kpi"><span class="kpi-value" id="kpi-cond">&ndash;</span><span class="kpi-label" id="kpi-cond-label"></span></div>
     <div class="kpi"><span class="kpi-value" id="kpi-rev">&ndash;</span><span class="kpi-label" data-i18n="kpi_rev">erwartetes Steueraufkommen, in % des ehrlichen Aufkommens</span></div>
   </div>
   <p class="explain" id="explain"></p>
+  <div class="calc" id="calc">
+    <h3 data-i18n="calc_h">Rechenweg</h3>
+    <div id="calc-lines"></div>
+  </div>
 
   <figure class="plot">
     <figcaption data-i18n="fig1">Einkommen mit und ohne Entdeckung</figcaption>
     <svg id="state-plot" viewBox="0 0 520 400" role="img" aria-labelledby="state-desc"><desc id="state-desc"></desc></svg>
     <p class="legend" data-i18n-html="fig1_legend"><b>A</b>: ehrlich, mit und ohne Entdeckung gleiches Einkommen (45&deg;-Linie). <b>B</b>: alles verschwiegen. Die Budgetgerade verbindet A und B. <b>O</b>: Optimum, wo die Indifferenzkurve die Budgetgerade berührt.</p>
   </figure>
+  </div>
 
 </section>
 
 </div>
+
+<section class="tool-tasks" aria-labelledby="tasks-h">
+  <h2 id="tasks-h" data-i18n="tasks_h">Aufgaben</h2>
+  <p class="hint" data-i18n="tasks_intro">Lösen Sie die Aufgaben mit dem Simulator. Laden Sie bei Bedarf die Startwerte und prüfen Sie Ihre Antwort.</p>
+  <ol class="task-list" id="as-tasks"></ol>
+</section>
 
 <section class="tool-notes" aria-labelledby="model-h">
   <h2 id="model-h" data-i18n="model_h">Das Modell</h2>
@@ -118,4 +132,6 @@ description: Interactive Allingham–Sandmo model of income tax evasion for teac
 
 </div>
 
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<script src="{{ '/assets/js/tool-learn.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/tax-evasion.js' | relative_url }}"></script>
