@@ -20,7 +20,7 @@ description: Interactive supply and demand model for teaching tax incidence, exc
   </div>
 </div>
 
-<p class="tool-lead" data-i18n-html="lead">Auf einem Markt wird eine Mengensteuer von t Euro je Einheit erhoben. Wer trägt sie, wie viel Aufkommen bringt sie, und was geht dabei verloren? Ändern Sie die Elastizitäten und den Steuersatz. Mit einem externen Schaden m wird die Steuer zur Lenkungssteuer.</p>
+<p class="tool-lead" data-i18n-html="lead">Der Staat erhebt eine Mengensteuer von t Euro je Einheit. Wer trägt die Steuerlast, wie viel Aufkommen entsteht, und wie groß ist die Zusatzlast? Ändern Sie die Elastizitäten, den Steuersatz und die statutorische Inzidenz. Mit einem externen Schaden m wird die Steuer zur Lenkungssteuer.</p>
 
 <div class="tool-grid">
 
@@ -34,23 +34,23 @@ description: Interactive supply and demand model for teaching tax incidence, exc
   <p class="preset-note" id="preset-note" aria-live="polite"></p>
 
   <div class="slider">
-    <label for="ed-range"><span data-i18n="ed_label">Preiselastizität der Nachfrage (Betrag)</span></label>
+    <label for="ed-range"><span data-i18n-html="ed_label">Preiselastizität der Nachfrage ε<sub>D</sub></span></label>
     <div class="slider-row">
-      <input type="range" id="ed-range" min="0" max="3" step="0.01">
-      <input type="number" id="ed-num" min="0" max="20" step="0.01" aria-label="Elasticity of demand">
+      <input type="range" id="ed-range" min="-3" max="0" step="0.01">
+      <input type="number" id="ed-num" min="-20" max="0" step="0.01" aria-label="ε_D">
     </div>
   </div>
 
   <div class="slider">
-    <label for="es-range"><span data-i18n="es_label">Preiselastizität des Angebots</span></label>
+    <label for="es-range"><span data-i18n-html="es_label">Preiselastizität des Angebots ε<sub>S</sub></span></label>
     <div class="slider-row">
       <input type="range" id="es-range" min="0" max="3" step="0.01">
-      <input type="number" id="es-num" min="0" max="20" step="0.01" aria-label="Elasticity of supply">
+      <input type="number" id="es-num" min="0" max="50" step="0.01" aria-label="ε_S">
     </div>
   </div>
 
   <div class="slider">
-    <label for="t-range"><span data-i18n="t_label">Steuer t (Euro je Einheit)</span></label>
+    <label for="t-range"><span data-i18n="t_label">Mengensteuer t (Euro je Einheit)</span></label>
     <div class="slider-row">
       <input type="range" id="t-range" min="0" max="10" step="0.1">
       <input type="number" id="t-num" min="0" max="20" step="0.1" aria-label="t">
@@ -58,9 +58,9 @@ description: Interactive supply and demand model for teaching tax incidence, exc
   </div>
 
   <fieldset class="choice">
-    <legend data-i18n="who_label">Wer führt die Steuer an das Finanzamt ab?</legend>
-    <label><input type="radio" name="who" value="sellers" checked> <span data-i18n="who_sellers">Verkäufer</span></label>
-    <label><input type="radio" name="who" value="buyers"> <span data-i18n="who_buyers">Käufer</span></label>
+    <legend data-i18n="who_label">Wer ist gesetzlich zur Zahlung verpflichtet (statutorische Inzidenz)?</legend>
+    <label><input type="radio" name="who" value="consumers" checked> <span data-i18n="who_consumers">Konsumenten</span></label>
+    <label><input type="radio" name="who" value="producers"> <span data-i18n="who_producers">Produzenten</span></label>
   </fieldset>
 
   <div class="slider">
@@ -92,7 +92,7 @@ description: Interactive supply and demand model for teaching tax incidence, exc
   </div>
 
   <figure class="plot">
-    <figcaption data-i18n="fig1">Angebot und Nachfrage mit Steuer</figcaption>
+    <figcaption data-i18n="fig1">Marktgleichgewicht mit Steuer</figcaption>
     <svg id="market-plot" viewBox="0 0 520 400" role="img" aria-labelledby="market-desc"><desc id="market-desc"></desc></svg>
     <p class="legend" data-i18n-html="fig1_legend"></p>
   </figure>

@@ -11,7 +11,7 @@
 - title: Tax incidence simulator
   url: /teaching/tools/tax-incidence/
   image: /assets/img/tools/tax-incidence.svg
-  description: "Supply and demand with a per-unit tax. Change the elasticities and the tax, and see who bears it, how much revenue it raises and how large the excess burden is. Switching who remits the tax shows that it does not matter. With an external damage, the same market shows the Pigouvian tax. A prediction mode, short tasks with automatic checks and a worked calculation support learning."
+  description: "Supply and demand with a per-unit tax. Change the elasticities and the tax, and see who bears it, how much revenue it raises and how large the excess burden is. Switching the statutory incidence shows that it does not matter. Notation and examples follow the lectures, including Doyle and Samphantharak (2008) and Evans, Ringel and Stech (1999). With an external damage, the same market shows the Pigouvian tax. A prediction mode, short tasks with automatic checks and a worked calculation support learning."
   courses:
     - name: Finanzwissenschaftliche Steuerlehre
       lang: de
