@@ -1,0 +1,265 @@
+---
+layout: default
+title: Rational addiction after Becker and Murphy
+seo_title: "Rational addiction after Becker and Murphy, step by step | Christoph Kronenberg"
+permalink: /teaching/tools/rational-addiction/en/
+show_title: false
+wide: true
+description: Becker and Murphy's (1988) model of rational addiction in four steps with a small simulation each, from the bathtub of addiction capital to the tipping point and announced tobacco taxes.
+---
+
+<div class="tool bunch" id="ra-tool" lang="en">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools">Back to teaching</a></p>
+
+<div class="tool-head">
+  <h1>Rational addiction: the model of Becker and Murphy</h1>
+  <nav class="lang-toggle" aria-label="Sprache / Language"><a href="{{ '/teaching/tools/rational-addiction/' | relative_url }}" lang="de">Deutsch</a><a href="{{ '/teaching/tools/rational-addiction/en/' | relative_url }}" aria-current="page" lang="en">English</a></nav>
+</div>
+
+<div class="tool-notes">
+<p class="tool-lead">Becker and Murphy (1988) model addiction as a forward-looking, rational choice. Enjoying an addictive good has to be learned: consuming builds up addiction capital, and more addiction capital makes people want to consume more. This page develops the model from lecture 3 in four steps. Each step has a small simulation; move the sliders and follow the suggestions below it.</p>
+<h2>Three terms first</h2>
+<ul>
+  <li><b>Addiction capital s:</b> how used to a good someone has become. It grows with consumption and wears off over time, like water in a bathtub.</li>
+  <li><b>Steady state (equilibrium):</b> a state that no longer changes by itself.</li>
+  <li><b>Stable or unstable:</b> after a small disturbance, you return to a stable steady state (a valley). From an unstable one, you move away (a hilltop).</li>
+</ul>
+<p>Anna and Ben have the same preferences and the same income. Anna smokes at a few parties; Ben smokes a lot during exam period. Does either of them become addicted, and why?</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s1-h">
+<div class="tool-notes">
+<h2 id="s1-h">1. Addiction capital fills up like a bathtub</h2>
+<p>What you smoke flows in; each period, the share δ of addiction capital drains away:</p>
+<p class="formula">s<sub>t+1</sub> = (1 − δ) · s<sub>t</sub> + c<sub>t</sub></p>
+<p>The water level stays constant when inflow equals outflow: c = δ · s. With constant consumption c, addiction capital therefore moves to the steady state c / δ, from below as well as from above.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w1-c-range">Consumption per period, c</label>
+      <div class="slider-row">
+        <input type="range" id="w1-c-range" min="0" max="4" step="0.1" value="2">
+        <input type="number" id="w1-c-num" min="0" max="4" step="0.1" value="2" aria-label="Consumption per period">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-d-range">Depreciation rate δ</label>
+      <div class="slider-row">
+        <input type="range" id="w1-d-range" min="0.1" max="1" step="0.05" value="0.5">
+        <input type="number" id="w1-d-num" min="0.1" max="1" step="0.05" value="0.5" aria-label="Depreciation rate">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-s-range">Addiction capital at the start</label>
+      <div class="slider-row">
+        <input type="range" id="w1-s-range" min="0" max="8" step="0.1" value="0">
+        <input type="number" id="w1-s-num" min="0" max="8" step="0.1" value="0" aria-label="Addiction capital at the start">
+      </div>
+    </div>
+    <label class="bu-check"><input type="checkbox" id="w1-stop" checked> Ben stops smoking</label>
+    <div class="slider">
+      <label for="w1-T-range">… from period</label>
+      <div class="slider-row">
+        <input type="range" id="w1-T-range" min="1" max="19" step="1" value="6">
+        <input type="number" id="w1-T-num" min="1" max="19" step="1" value="6" aria-label="Period from which Ben stops">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w1-rp">–</span><span class="kpi-label" id="w1-rp-label">Steady state c / δ</span></div>
+      <div class="kpi"><span class="kpi-value" id="w1-flow">–</span><span class="kpi-label" id="w1-flow-label">Inflow / outflow at the start</span></div>
+    </div>
+    <p class="explain" id="w1-out" aria-live="polite"></p>
+    <figure class="plot">
+      <svg id="w1-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w1-desc"><desc id="w1-desc"></desc></svg>
+      <p class="legend">Dots: addiction capital in each period. Dashed: steady state c / δ. Grey background: periods without consumption.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Try this</h3>
+<ul class="bu-try">
+  <li>Vote 1 from the lecture: set addiction capital at the start to 6 and switch off “Ben stops smoking”. The outflow (3) exceeds the inflow (2), so s falls until it reaches 4.</li>
+  <li>Double c: the steady state doubles.</li>
+  <li>Raise δ: the steady state falls, and addiction capital reaches it faster.</li>
+  <li>If Ben stops, s halves every period with δ = 0.5.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s2-h">
+<div class="tool-notes">
+<h2 id="s2-h">2. More addiction capital, more consumption: the tipping point</h2>
+<p>“Addictive” means that past consumption raises current consumption, ∂c<sub>t</sub>/∂s<sub>t</sub> &gt; 0. Someone with more addiction capital smokes more; the blue curve c(s) rises but flattens out. Below the threshold s<sup>0</sup>, nobody smokes, because enjoyment has to be learned first. Consumption fills the tub, and a fuller tub raises consumption: each reinforces the other.</p>
+<p>The phase diagram compares, for every s, the inflow c(s) with the outflow δ · s. Where the curve lies above the line, s grows; where it lies below, s shrinks. The intersections are the steady states: abstinence 0 and the addiction steady state S are stable, and the tipping point K between them is unstable. Anna and Ben start at 0 and get a push from outside: for a few periods, they smoke extra.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <p class="ra-buttons"><button type="button" class="btn btn-secondary" id="w2-anna">Anna: a few parties</button> <button type="button" class="btn btn-secondary" id="w2-ben">Ben: exam period</button></p>
+    <div class="slider">
+      <label for="w2-e-range">Extra consumption per period during the push</label>
+      <div class="slider-row">
+        <input type="range" id="w2-e-range" min="0" max="2" step="0.05" value="1">
+        <input type="number" id="w2-e-num" min="0" max="2" step="0.05" value="1" aria-label="Extra consumption per period">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w2-T-range">Length of the push (periods)</label>
+      <div class="slider-row">
+        <input type="range" id="w2-T-range" min="0" max="10" step="1" value="3">
+        <input type="number" id="w2-T-num" min="0" max="10" step="1" value="3" aria-label="Length of the push in periods">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <p class="explain" id="w2-out" aria-live="polite"></p>
+    <figure class="plot">
+      <svg id="w2-phase" viewBox="0 0 520 350" role="img" aria-labelledby="w2-desc"><desc id="w2-desc"></desc></svg>
+      <p class="legend">Phase diagram. Blue: inflow c(s), how much someone with addiction capital s smokes. Grey: outflow δ · s with δ = 0.75 as in the lecture. Black: stable steady states 0 and S; red and hollow: tipping point K.</p>
+    </figure>
+    <figure class="plot">
+      <svg id="w2-time" viewBox="0 0 520 280" role="img" aria-labelledby="w2-tdesc"><desc id="w2-tdesc"></desc></svg>
+      <p class="legend">Addiction capital over time. Grey background: periods with the push.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Try this</h3>
+<ul class="bu-try">
+  <li>Click “Anna” and then “Ben”: same preferences, different history. Anna stays below K and returns to abstinence. Ben crosses K and slides to S (vote 2).</li>
+  <li>Set the length to 1 and find the smallest push that leads to addiction. It lies just above K.</li>
+  <li>A small but long push: at 0.3 per period even the longest push is not enough; at 0.7, two periods suffice.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s3-h">
+<div class="tool-notes">
+<h2 id="s3-h">3. Taxes, faster depreciation and income move K and S</h2>
+<p>Prices and income determine where the inflow curve lies; here A stands for its height. A tobacco tax lowers the curve: at every level of addiction capital, people buy less. More income raises it. Faster depreciation, hypothetically through a therapy, makes the outflow line steeper. The scenarios use the values from the lecture.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <p class="ra-buttons"><button type="button" class="btn btn-secondary" id="w3-base">Baseline</button> <button type="button" class="btn btn-secondary" id="w3-tax">Tobacco tax</button> <button type="button" class="btn btn-secondary" id="w3-dep">Faster depreciation</button> <button type="button" class="btn btn-secondary" id="w3-inc">More income</button></p>
+    <div class="slider">
+      <label for="w3-A-range">Height of the inflow curve A (falls with the price, rises with income)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-A-range" min="1.5" max="4.5" step="0.05" value="3.4">
+        <input type="number" id="w3-A-num" min="1.5" max="4.5" step="0.05" value="3.4" aria-label="Height of the inflow curve">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-d-range">Depreciation rate δ (slope of the outflow line)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-d-range" min="0.4" max="1" step="0.01" value="0.75">
+        <input type="number" id="w3-d-num" min="0.4" max="1" step="0.01" value="0.75" aria-label="Depreciation rate">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w3-K">–</span><span class="kpi-label" id="w3-K-label">Tipping point K: before → now</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-S">–</span><span class="kpi-label" id="w3-S-label">Addiction steady state S: before → now</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-c">–</span><span class="kpi-label" id="w3-c-label">Consumption in the addiction steady state: before → now</span></div>
+    </div>
+    <p class="explain" id="w3-out" aria-live="polite"></p>
+    <figure class="plot">
+      <svg id="w3-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w3-desc"><desc id="w3-desc"></desc></svg>
+      <p class="legend">Faded: baseline. Strong: with the chosen values. Red and hollow: tipping point K; black: stable steady states.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Try this</h3>
+<ul class="bu-try">
+  <li>Vote 3: click “Tobacco tax”. K rises and S falls: addicts smoke less, and people become addicted less easily. Someone just above the old K is now below it and gets out by themselves.</li>
+  <li>“Faster depreciation” works like the tax; “More income” works the other way.</li>
+  <li>Lower A further. Below about A = 2.2, the curve lies below the line everywhere: K and S disappear, and only abstinence remains.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s4-h">
+<div class="tool-notes">
+<h2 id="s4-h">4. Foresight: announced taxes, short-run and long-run effects</h2>
+<p>The phase diagram would look the same for a myopic smoker. Rational addiction, however, means habit <em>and</em> foresight, and foresight only shows up in the response to announced prices. A linear simplification, as estimated by Becker, Grossman and Murphy (1994), is enough to show this. Current consumption depends on yesterday's and tomorrow's consumption and on today's price:</p>
+<p class="formula">c<sub>t</sub> = θ · c<sub>t−1</sub> + β · θ · c<sub>t+1</sub> − γ · p<sub>t</sub></p>
+<p>θ measures the strength of habit, β = 0.9 is the discount factor, and the direct price effect γ is normalized to 1. Because less consumption tomorrow also makes consumption today less attractive, an announced tax lowers consumption before it takes effect. For comparison, a myopic smoker responds only to yesterday's consumption and today's price, c<sub>t</sub> = θ(1 + β) · c<sub>t−1</sub> − γ · p<sub>t</sub>, with the same long-run effect. The numbers are illustrative.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w4-th-range">Strength of habit θ</label>
+      <div class="slider-row">
+        <input type="range" id="w4-th-range" min="0" max="0.45" step="0.01" value="0.35">
+        <input type="number" id="w4-th-num" min="0" max="0.45" step="0.01" value="0.35" aria-label="Strength of habit">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w4-a-range">Tax announced: periods before it takes effect</label>
+      <div class="slider-row">
+        <input type="range" id="w4-a-range" min="0" max="4" step="1" value="1">
+        <input type="number" id="w4-a-num" min="0" max="4" step="1" value="1" aria-label="Periods between announcement and taking effect">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w4-ann">–</span><span class="kpi-label" id="w4-ann-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-sr">–</span><span class="kpi-label" id="w4-sr-label">First period of the tax: forward-looking / myopic</span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-lr">–</span><span class="kpi-label" id="w4-lr-label">Long run, for both</span></div>
+    </div>
+    <figure class="plot">
+      <svg id="w4-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w4-desc"><desc id="w4-desc"></desc></svg>
+      <p class="legend">Solid with dots: forward-looking smoker. Grey dashed: myopic smoker. Black dashed: long-run effect.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Try this</h3>
+<ul class="bu-try">
+  <li>Vote 4: with an announcement, the forward-looking smoker already smokes less beforehand; the myopic smoker waits. Stockpiling (answer C) does not occur in this model.</li>
+  <li>Set θ = 0: without habit, nobody responds to the announcement, and the long-run effect equals the short-run effect.</li>
+  <li>Raise θ: the long-run effect grows faster than the effect in the first year. Taking stock after one year underestimates the effect of a tobacco tax.</li>
+  <li>Lengthen the time between announcement and taking effect: the response starts earlier but is small at first.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step tool-notes" aria-labelledby="s5-h">
+<h2 id="s5-h">Summary</h2>
+<ul>
+  <li>In Becker and Murphy, addiction is a stable steady state of a forward-looking plan. Between abstinence and addiction lies a tipping point: where you start determines where you end up.</li>
+  <li>A higher price lowers addicts' consumption and pushes the tipping point up. More income works the other way.</li>
+  <li>Rational means habit and foresight. Many goods show habit; an older test therefore even classified milk as addictive. Foresight shows up in the response to announced prices: yes for cigarettes, no for milk, eggs and oranges (Auld and Grootendorst 2004; Gruber and Kőszegi 2001; Dragone and Raggi 2021).</li>
+  <li>Tobacco taxes have a larger effect in the long run than in the first year, and announcements already work beforehand.</li>
+</ul>
+<p>The graphical presentation follows J. Smith (University of Toronto, IHPME), <em>A Simplified Rational Addiction Model</em>, simplified so that each unit of consumption counts fully.</p>
+
+<h2>References</h2>
+<ul class="notes">
+  <li>Auld, M. C., &amp; Grootendorst, P. (2004). An empirical analysis of milk addiction. <em>Journal of Health Economics</em>, 23(6), 1117&ndash;1133. <a href="https://doi.org/10.1016/j.jhealeco.2004.02.003">doi:10.1016/j.jhealeco.2004.02.003</a></li>
+  <li>Becker, G. S., Grossman, M., &amp; Murphy, K. M. (1994). An Empirical Analysis of Cigarette Addiction. <em>American Economic Review</em>, 84(3), 396&ndash;418. <a href="https://ideas.repec.org/a/aea/aecrev/v84y1994i3p396-418.html">RePEc</a></li>
+  <li>Becker, G. S., &amp; Murphy, K. M. (1988). A Theory of Rational Addiction. <em>Journal of Political Economy</em>, 96(4), 675&ndash;700. <a href="https://doi.org/10.1086/261558">doi:10.1086/261558</a></li>
+  <li>Dragone, D., &amp; Raggi, D. (2021). Resolving the milk addiction paradox. <em>Journal of Health Economics</em>, 77, 102452. <a href="https://doi.org/10.1016/j.jhealeco.2021.102452">doi:10.1016/j.jhealeco.2021.102452</a></li>
+  <li>Gruber, J., &amp; Kőszegi, B. (2001). Is Addiction "Rational"? Theory and Evidence. <em>Quarterly Journal of Economics</em>, 116(4), 1261&ndash;1303. <a href="https://doi.org/10.1162/003355301753265570">doi:10.1162/003355301753265570</a></li>
+</ul>
+</section>
+
+</div>
+
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/bunching.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/rational-addiction.css' | relative_url }}">
+<script src="{{ '/assets/js/rational-addiction.js' | relative_url }}"></script>

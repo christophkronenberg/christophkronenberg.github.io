@@ -1,10 +1,68 @@
 /* Rational addiction after Becker and Murphy (1988), in the graphical form of the lecture
    (after J. Smith, A Simplified Rational Addiction Model): addiction capital s follows
    s(t+1) = (1 - delta) s(t) + c(t), and consumption depends on s through c(s) = A (1 - exp(-k (s - s0)))
-   above the threshold s0. Step 4 uses a linear version as in Becker, Grossman and Murphy (1994). */
+   above the threshold s0. Step 4 uses a linear version as in Becker, Grossman and Murphy (1994).
+   The page text is in the HTML (one page per language); the strings below are those the charts write. */
 (function () {
   "use strict";
-  if (!document.getElementById("ra-tool")) return;
+  var root = document.getElementById("ra-tool");
+  if (!root) return;
+  var L = root.getAttribute("lang") === "en" ? "en" : "de";
+
+  var T = {
+    de: {
+      period: "Periode t", stock: "Suchtkapital s", cons: "Konsum c", noCons: "kein Konsum mehr", rest: "Ruhepunkt c / δ = ",
+      same: "Zufluss = Abfluss: s bleibt, wo es ist.", rises: "Zufluss > Abfluss: s steigt in Richtung ", falls: "Zufluss < Abfluss: s sinkt in Richtung ",
+      start: function (c, d, s, o) { return "Am Anfang: Zufluss " + c + ", Abfluss δ · s = " + d + " · " + s + " = " + o + ". "; },
+      stops: function (t) { return " Ab Periode " + t + " raucht Ben nicht mehr: Jede Periode fließt der Anteil δ ab."; },
+      d1: function (c, d) { return "Suchtkapital über 20 Perioden bei Konsum " + c + " und Abbaurate " + d + ". "; },
+      outflow: "Abfluss δ · s", inflow: "Zufluss c(s)", after: "nach dem Anstoß",
+      none: "Ohne Anstoß bleibt das Suchtkapital bei 0: Unter der Schwelle wird nicht geraucht.",
+      afterN: function (T, s) { return "Nach " + T + (T === 1 ? " Periode" : " Perioden") + " Anstoß liegt das Suchtkapital bei " + s + ". "; },
+      above: function (K, S) { return "Das ist über dem Kipppunkt K = " + K + ": Zufluss > Abfluss, das Suchtkapital wächst von selbst bis S = " + S + "."; },
+      below: function (K) { return "Das ist unter dem Kipppunkt K = " + K + ": Zufluss < Abfluss, das Suchtkapital fällt zurück auf 0."; },
+      d2: "Phasendiagramm mit Zufluss-Kurve und Abfluss-Gerade, Ruhepunkte 0, K und S. ", d2t: "Suchtkapital über 25 Perioden. ",
+      gone: "Die Zufluss-Kurve liegt überall unter der Abfluss-Geraden: Es gibt weder K noch S, nur Abstinenz.",
+      baseTxt: function (K, S) { return "Ausgangslage: K = " + K + ", S = " + S + "."; },
+      cs: function (dK, K, dS, S) {
+        return "K " + (dK > 0 ? "steigt" : "sinkt") + " auf " + K + ": Man wird " + (dK > 0 ? "seltener" : "leichter") + " abhängig. S " +
+          (dS > 0 ? "steigt" : "sinkt") + " auf " + S + ": Abhängige rauchen " + (dS > 0 ? "mehr" : "weniger") + ". " +
+          (dK > 0 && dS < 0 ? "K und S rücken zusammen." : (dK < 0 && dS > 0 ? "K und S rücken auseinander." : ""));
+      },
+      d3: "Phasendiagramm, blass die Ausgangslage. ",
+      x4: "Periode (Steuer gilt ab 0)", y4: "Änderung des Konsums", ann: "angekündigt", inForce: "Steuer gilt", lr: "langfristig",
+      myo: "kurzsichtig", fwd: "vorausschauend",
+      annYes: "Vorausschauend, in der Periode vor der Steuer (kurzsichtig: 0)", annNo: "Ohne Ankündigung reagiert niemand vorher",
+      d4: function (a, b, c, l) { return "Änderung des Konsums vor und nach einer Steuererhöhung in Periode 0, angekündigt " + a + (a === 1 ? " Periode" : " Perioden") +
+        " vorher. Vorausschauend: " + b + " in der Periode davor, " + c + " im ersten Jahr, langfristig " + l + "."; }
+    },
+    en: {
+      period: "Period t", stock: "Addiction capital s", cons: "Consumption c", noCons: "no more consumption", rest: "steady state c / δ = ",
+      same: "Inflow = outflow: s stays where it is.", rises: "Inflow > outflow: s rises toward ", falls: "Inflow < outflow: s falls toward ",
+      start: function (c, d, s, o) { return "At the start: inflow " + c + ", outflow δ · s = " + d + " · " + s + " = " + o + ". "; },
+      stops: function (t) { return " From period " + t + " on, Ben no longer smokes: each period the share δ drains away."; },
+      d1: function (c, d) { return "Addiction capital over 20 periods with consumption " + c + " and depreciation rate " + d + ". "; },
+      outflow: "Outflow δ · s", inflow: "Inflow c(s)", after: "after the push",
+      none: "Without a push, addiction capital stays at 0: below the threshold, nobody smokes.",
+      afterN: function (T, s) { return "After " + T + (T === 1 ? " period" : " periods") + " of the push, addiction capital is " + s + ". "; },
+      above: function (K, S) { return "This is above the tipping point K = " + K + ": inflow > outflow, and addiction capital grows by itself up to S = " + S + "."; },
+      below: function (K) { return "This is below the tipping point K = " + K + ": inflow < outflow, and addiction capital falls back to 0."; },
+      d2: "Phase diagram with the inflow curve, the outflow line and the steady states 0, K and S. ", d2t: "Addiction capital over 25 periods. ",
+      gone: "The inflow curve lies below the outflow line everywhere: there is neither K nor S, only abstinence.",
+      baseTxt: function (K, S) { return "Baseline: K = " + K + ", S = " + S + "."; },
+      cs: function (dK, K, dS, S) {
+        return "K " + (dK > 0 ? "rises" : "falls") + " to " + K + ": people become addicted " + (dK > 0 ? "less" : "more") + " easily. S " +
+          (dS > 0 ? "rises" : "falls") + " to " + S + ": addicts smoke " + (dS > 0 ? "more" : "less") + ". " +
+          (dK > 0 && dS < 0 ? "K and S move closer together." : (dK < 0 && dS > 0 ? "K and S move apart." : ""));
+      },
+      d3: "Phase diagram, the baseline faded. ",
+      x4: "Period (tax applies from 0)", y4: "Change in consumption", ann: "announced", inForce: "tax applies", lr: "long run",
+      myo: "myopic", fwd: "forward-looking",
+      annYes: "Forward-looking, in the period before the tax (myopic: 0)", annNo: "Without an announcement, nobody responds early",
+      d4: function (a, b, c, l) { return "Change in consumption before and after a tax increase in period 0, announced " + a + (a === 1 ? " period" : " periods") +
+        " earlier. Forward-looking: " + b + " in the period before, " + c + " in the first year, " + l + " in the long run."; }
+    }
+  }[L];
 
   var NS = "http://www.w3.org/2000/svg";
   function qs(id) { return document.getElementById(id); }
@@ -17,7 +75,7 @@
   function nf(x, d) {
     if (!isFinite(x)) return "–";
     if (Math.abs(x) < 0.5 * Math.pow(10, -d)) x = 0;
-    return new Intl.NumberFormat("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x).replace("-", "−");
+    return new Intl.NumberFormat(L === "en" ? "en-US" : "de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x).replace("-", "−");
   }
   function slider(id, cb) {
     var r = qs(id + "-range"), n = qs(id + "-num");
@@ -95,7 +153,7 @@
     path(F, [[0, 0], [8, 8 * d]], "outflow" + (cls || ""));
     path(F, [[0, 0], [S0, 0]].concat(grid(S0, 8, 120).map(function (s) { return [s, cOf(s, A)]; })), "inflow" + (cls || ""));
   }
-  function phaseFrame(svg, h) { return frame(svg, [0, 6.6], [0, 5], "Suchtkapital s", "Konsum c", h); }
+  function phaseFrame(svg, h) { return frame(svg, [0, 6.6], [0, 5], T.stock, T.cons, h); }
 
   /* ---------- Step 1: bathtub ---------- */
 
@@ -103,26 +161,24 @@
     var g = { c: slider("w1-c", draw), d: slider("w1-d", draw), s: slider("w1-s", draw), T: slider("w1-T", draw) };
     var stop = qs("w1-stop"); stop.addEventListener("change", draw);
     function draw() {
-      var c = g.c(), d = g.d(), s0 = g.s(), T = Math.round(g.T()), N = 20, s = [s0], t;
-      for (t = 0; t < N; t++) s.push((1 - d) * s[t] + (stop.checked && t >= T ? 0 : c));
+      var c = g.c(), d = g.d(), s0 = g.s(), Ts = Math.round(g.T()), N = 20, s = [s0], t;
+      for (t = 0; t < N; t++) s.push((1 - d) * s[t] + (stop.checked && t >= Ts ? 0 : c));
       var rp = c / d, ymax = Math.max(4.6, rp * 1.15, s0 * 1.1);
-      var F = frame(qs("w1-plot"), [-0.5, N + 0.5], [0, ymax], "Periode t", "Suchtkapital s");
-      if (stop.checked && T <= N) {
-        F.plot.appendChild(el("rect", { x: F.sx(T), y: F.box.t, width: F.sx(N + 0.5) - F.sx(T), height: F.box.b - F.box.t, "class": "stop-area" }));
-        label(F, (T + N) / 2, ymax * 0.55, "kein Konsum mehr", "", "middle");
+      var F = frame(qs("w1-plot"), [-0.5, N + 0.5], [0, ymax], T.period, T.stock);
+      if (stop.checked && Ts <= N) {
+        F.plot.appendChild(el("rect", { x: F.sx(Ts), y: F.box.t, width: F.sx(N + 0.5) - F.sx(Ts), height: F.box.b - F.box.t, "class": "stop-area" }));
+        label(F, (Ts + N) / 2, ymax * 0.55, T.noCons, "", "middle");
       }
       path(F, [[-0.5, rp], [N + 0.5, rp]], "rest-line");
-      label(F, N, rp + ymax * 0.03, "Ruhepunkt c / δ = " + nf(rp, 2), "", "end");
+      label(F, N, rp + ymax * 0.03, T.rest + nf(rp, 2), "", "end");
       path(F, s.map(function (v, i) { return [i, v]; }), "path-line");
       s.forEach(function (v, i) { dot(F, i, v, "ref", 3); });
       setKpi("w1-rp", nf(rp, 2));
       var inflow = c, outflow = d * s0;
       setKpi("w1-flow", nf(inflow, 2) + " / " + nf(outflow, 2));
-      var verdict = Math.abs(inflow - outflow) < 1e-9 ? "Zufluss = Abfluss: s bleibt, wo es ist." :
-        (inflow > outflow ? "Zufluss > Abfluss: s steigt in Richtung " + nf(rp, 2) + "." : "Zufluss < Abfluss: s sinkt in Richtung " + nf(rp, 2) + ".");
-      qs("w1-out").textContent = "Am Anfang: Zufluss " + nf(inflow, 2) + ", Abfluss δ · s = " + nf(d, 2) + " · " + nf(s0, 2) + " = " + nf(outflow, 2) + ". " + verdict +
-        (stop.checked && T <= N ? " Ab Periode " + T + " raucht Ben nicht mehr: Jede Periode fließt der Anteil δ ab." : "");
-      qs("w1-desc").textContent = "Suchtkapital über 20 Perioden bei Konsum " + nf(c, 2) + " und Abbaurate " + nf(d, 2) + ". " + qs("w1-out").textContent;
+      var verdict = Math.abs(inflow - outflow) < 1e-9 ? T.same : (inflow > outflow ? T.rises : T.falls) + nf(rp, 2) + ".";
+      qs("w1-out").textContent = T.start(nf(inflow, 2), nf(d, 2), nf(s0, 2), nf(outflow, 2)) + verdict + (stop.checked && Ts <= N ? T.stops(Ts) : "");
+      qs("w1-desc").textContent = T.d1(nf(c, 2), nf(d, 2)) + qs("w1-out").textContent;
     }
     draw();
   })();
@@ -135,19 +191,19 @@
     qs("w2-ben").addEventListener("click", function () { g.e.set(1); g.T.set(3); draw(); });
     var R = rest(A0, D0);
     function draw() {
-      var e = g.e(), T = Math.round(g.T()), N = 25, s = [0], t;
-      for (t = 0; t < N; t++) s.push((1 - D0) * s[t] + cOf(s[t], A0) + (t < T ? e : 0));
-      var sEnd = s[T], up = sEnd > R.K;
+      var e = g.e(), Tp = Math.round(g.T()), N = 25, s = [0], t;
+      for (t = 0; t < N; t++) s.push((1 - D0) * s[t] + cOf(s[t], A0) + (t < Tp ? e : 0));
+      var sEnd = s[Tp], up = sEnd > R.K;
       var F = phaseFrame(qs("w2-phase"));
       phaseBase(F, A0, D0);
-      label(F, 1.7, 0.75, "Abfluss δ · s", "outflow-label");
-      label(F, 2.3, cOf(2.3, A0) + 0.3, "Zufluss c(s)", "inflow-label", "middle");
+      label(F, 1.7, 0.75, T.outflow, "outflow-label");
+      label(F, 2.3, cOf(2.3, A0) + 0.3, T.inflow, "inflow-label", "middle");
       dot(F, 0, 0, "stable"); dot(F, R.K, cOf(R.K, A0), "tip"); dot(F, R.S, cOf(R.S, A0), "stable");
       label(F, R.K + 0.12, cOf(R.K, A0) - 0.3, "K", "tip-label");
       label(F, R.S + 0.1, cOf(R.S, A0) - 0.3, "S", "strong");
-      if (T > 0) {
+      if (Tp > 0) {
         path(F, [[sEnd, 0], [sEnd, 4.6]], "marker-line");
-        label(F, sEnd + (sEnd > 4.5 ? -0.08 : 0.08), 4.7, "nach dem Anstoß", "strong", sEnd > 4.5 ? "end" : "start");
+        label(F, sEnd + (sEnd > 4.5 ? -0.08 : 0.08), 4.7, T.after, "strong", sEnd > 4.5 ? "end" : "start");
         var tgt = up ? R.S : 0;
         if (Math.abs(sEnd - tgt) > 0.3) {
           var x1 = F.sx(sEnd), x2 = F.sx(tgt), y = F.sy(0.35), h = tgt > sEnd ? -7 : 7;
@@ -155,19 +211,16 @@
           F.top.appendChild(el("polygon", { points: x2 + "," + y + " " + (x2 + h) + "," + (y - 4) + " " + (x2 + h) + "," + (y + 4), "class": "move-head" }));
         }
       }
-      var G = frame(qs("w2-time"), [-0.5, N + 0.5], [0, 5], "Periode t", "Suchtkapital s", 230);
-      if (T > 0) G.plot.appendChild(el("rect", { x: G.sx(0), y: G.box.t, width: G.sx(T) - G.sx(0), height: G.box.b - G.box.t, "class": "push-area" }));
+      var G = frame(qs("w2-time"), [-0.5, N + 0.5], [0, 5], T.period, T.stock, 230);
+      if (Tp > 0) G.plot.appendChild(el("rect", { x: G.sx(0), y: G.box.t, width: G.sx(Tp) - G.sx(0), height: G.box.b - G.box.t, "class": "push-area" }));
       path(G, [[-0.5, R.K], [N + 0.5, R.K]], "k-line"); path(G, [[-0.5, R.S], [N + 0.5, R.S]], "rest-line");
       label(G, N + 0.3, R.K + 0.12, "K", "tip-label", "end"); label(G, N + 0.3, R.S + 0.12, "S", "strong", "end");
       path(G, s.map(function (v, i) { return [i, v]; }), "path-line");
       s.forEach(function (v, i) { dot(G, i, v, "ref", 2.6); });
-      var txt = T === 0 ? "Ohne Anstoß bleibt das Suchtkapital bei 0: Unter der Schwelle wird nicht geraucht." :
-        "Nach " + T + (T === 1 ? " Periode" : " Perioden") + " Anstoß liegt das Suchtkapital bei " + nf(sEnd, 2) + ". " +
-        (up ? "Das ist über dem Kipppunkt K = " + nf(R.K, 2) + ": Zufluss > Abfluss, das Suchtkapital wächst von selbst bis S = " + nf(R.S, 2) + "."
-            : "Das ist unter dem Kipppunkt K = " + nf(R.K, 2) + ": Zufluss < Abfluss, das Suchtkapital fällt zurück auf 0.");
+      var txt = Tp === 0 ? T.none : T.afterN(Tp, nf(sEnd, 2)) + (up ? T.above(nf(R.K, 2), nf(R.S, 2)) : T.below(nf(R.K, 2)));
       qs("w2-out").textContent = txt;
-      qs("w2-desc").textContent = "Phasendiagramm mit Zufluss-Kurve und Abfluss-Gerade, Ruhepunkte 0, K und S. " + txt;
-      qs("w2-tdesc").textContent = "Suchtkapital über 25 Perioden. " + txt;
+      qs("w2-desc").textContent = T.d2 + txt;
+      qs("w2-tdesc").textContent = T.d2t + txt;
     }
     draw();
   })();
@@ -196,16 +249,13 @@
         setKpi("w3-K", nf(R0.K, 2) + " → –"); setKpi("w3-S", nf(R0.S, 2) + " → –"); setKpi("w3-c", nf(cOf(R0.S, A0), 2) + " → 0");
       }
       var txt;
-      if (!R) txt = "Die Zufluss-Kurve liegt überall unter der Abfluss-Geraden: Es gibt weder K noch S, nur Abstinenz.";
+      if (!R) txt = T.gone;
       else {
         var dK = R.K - R0.K, dS = R.S - R0.S;
-        if (Math.abs(dK) < 0.005 && Math.abs(dS) < 0.005) txt = "Ausgangslage: K = " + nf(R.K, 2) + ", S = " + nf(R.S, 2) + ".";
-        else txt = "K " + (dK > 0 ? "steigt" : "sinkt") + " auf " + nf(R.K, 2) + ": Man wird " + (dK > 0 ? "seltener" : "leichter") + " abhängig. S " +
-          (dS > 0 ? "steigt" : "sinkt") + " auf " + nf(R.S, 2) + ": Abhängige rauchen " + (dS > 0 ? "mehr" : "weniger") + ". " +
-          (dK > 0 && dS < 0 ? "K und S rücken zusammen." : (dK < 0 && dS > 0 ? "K und S rücken auseinander." : ""));
+        txt = Math.abs(dK) < 0.005 && Math.abs(dS) < 0.005 ? T.baseTxt(nf(R.K, 2), nf(R.S, 2)) : T.cs(dK, nf(R.K, 2), dS, nf(R.S, 2));
       }
       qs("w3-out").textContent = txt;
-      qs("w3-desc").textContent = "Phasendiagramm, blass die Ausgangslage. " + txt;
+      qs("w3-desc").textContent = T.d3 + txt;
     }
     draw();
   })();
@@ -233,20 +283,19 @@
       var th = g.th(), a = Math.round(g.a()), r = rational(th, a), m = myopic(th), t, rp = [], mp = [];
       for (t = tMin; t <= tMax; t++) { rp.push([t, r.at(t)]); mp.push([t, m(t)]); }
       var ymin = Math.min(r.LR, -1) * 1.12;
-      var F = frame(qs("w4-plot"), [tMin - 0.5, tMax + 0.5], [ymin, 0.3], "Periode (Steuer gilt ab 0)", "Änderung des Konsums");
-      if (a > 0) { path(F, [[-a, ymin], [-a, 0.3]], "marker-line"); label(F, -a - 0.1, 0.12, "angekündigt", "", "end"); }
-      path(F, [[0, ymin], [0, 0.3]], "marker-line"); label(F, 0.1, 0.12, "Steuer gilt");
+      var F = frame(qs("w4-plot"), [tMin - 0.5, tMax + 0.5], [ymin, 0.3], T.x4, T.y4);
+      if (a > 0) { path(F, [[-a, ymin], [-a, 0.3]], "marker-line"); label(F, -a - 0.1, 0.12, T.ann, "", "end"); }
+      path(F, [[0, ymin], [0, 0.3]], "marker-line"); label(F, 0.1, 0.12, T.inForce);
       path(F, [[tMin - 0.5, r.LR], [tMax + 0.5, r.LR]], "rest-line");
-      label(F, tMax + 0.3, r.LR - (0.3 - ymin) * 0.05, "langfristig", "", "end");
+      label(F, tMax + 0.3, r.LR - (0.3 - ymin) * 0.05, T.lr, "", "end");
       path(F, mp, "myopic-line"); path(F, rp, "path-line");
       rp.forEach(function (p) { dot(F, p[0], p[1], "ref", 2.8); });
-      label(F, 3.2, m(3) + (0.3 - ymin) * 0.07, "kurzsichtig", "myopic-label");
-      label(F, 0.7, r.at(1), "vorausschauend", "strong", "end");
-      setKpi("w4-ann", a > 0 ? nf(r.at(-1), 2) : "–", a > 0 ? "Vorausschauend, in der Periode vor der Steuer (kurzsichtig: 0)" : "Ohne Ankündigung reagiert niemand vorher");
+      label(F, 3.2, m(3) + (0.3 - ymin) * 0.07, T.myo, "myopic-label");
+      label(F, 0.7, r.at(1), T.fwd, "strong", "end");
+      setKpi("w4-ann", a > 0 ? nf(r.at(-1), 2) : "–", a > 0 ? T.annYes : T.annNo);
       setKpi("w4-sr", nf(r.at(0), 2) + " / " + nf(m(0), 2));
       setKpi("w4-lr", nf(r.LR, 2));
-      qs("w4-desc").textContent = "Änderung des Konsums vor und nach einer Steuererhöhung in Periode 0, angekündigt " + a + (a === 1 ? " Periode" : " Perioden") + " vorher. Vorausschauend: " +
-        nf(r.at(-1), 2) + " in der Periode davor, " + nf(r.at(0), 2) + " im ersten Jahr, langfristig " + nf(r.LR, 2) + ".";
+      qs("w4-desc").textContent = T.d4(a, nf(r.at(-1), 2), nf(r.at(0), 2), nf(r.LR, 2));
     }
     draw();
   })();
