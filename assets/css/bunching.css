@@ -1,0 +1,20 @@
+/* Bunching page: steps with text and small simulations (used with bunching.js). */
+.bu-step { margin-top: 2.5rem; }
+.bu-widget { margin: 0.5rem 0 0.5rem; }
+.bu-try li { margin-bottom: 0.35rem; }
+.bu-check { display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.9rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem; }
+.bu-check input { accent-color: var(--accent); }
+.bunch .calc p:empty { display: none; }
+.plot .bar { fill: #1f4e8c; fill-opacity: 0.45; }
+.plot .h0 { fill: none; stroke: #3c4043; stroke-width: 2; stroke-dasharray: 6 4; }
+.plot .grey-area { fill: #5f6368; fill-opacity: 0.3; }
+.plot path.budget { fill: none; }
+.plot .budget-cf { fill: none; stroke: #9aa0a6; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.plot .indiff.before { stroke-dasharray: 5 4; opacity: 0.75; }
+.plot .pt.open { fill: #fff; stroke: #1f3a5f; stroke-width: 1.6; }
+.plot .kline { stroke: #b3261e; stroke-width: 1; stroke-dasharray: 3 3; }
+.plot .window { fill: #c26a00; fill-opacity: 0.1; }
+.plot .band { fill: #9aa0a6; fill-opacity: 0.35; stroke: none; }
+.plot .fit { fill: none; stroke: #3c4043; stroke-width: 2; }
+.plot .dot { fill: #1f4e8c; }
+.plot .dot.hl { fill: #c26a00; }

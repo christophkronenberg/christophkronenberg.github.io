@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+<title id="t">Preview of the bunching page</title>
+<desc id="d">Income distribution with a hump of bunchers at the kink k above a dashed counterfactual density, next to a budget line with a kink and an indifference curve touching it at the kink.</desc>
+<rect width="640" height="360" fill="#f5f7fa"/>
+<rect x="20" y="14" width="400" height="332" rx="6" fill="#ffffff" stroke="#e3e5e8"/>
+<line x1="70" x2="400" y1="255.2" y2="255.2" stroke="#eceef1"/>
+<line x1="70" x2="400" y1="210.4" y2="210.4" stroke="#eceef1"/>
+<line x1="70" x2="400" y1="165.5" y2="165.5" stroke="#eceef1"/>
+<line x1="70" x2="400" y1="120.7" y2="120.7" stroke="#eceef1"/>
+<line x1="70" x2="400" y1="75.9" y2="75.9" stroke="#eceef1"/>
+<rect x="70.5" y="152.2" width="7.0" height="147.8" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="78.5" y="155.8" width="7.0" height="144.2" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="86.6" y="159.4" width="7.0" height="140.6" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="94.6" y="162.9" width="7.0" height="137.1" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="102.7" y="166.3" width="7.0" height="133.7" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="110.7" y="169.6" width="7.0" height="130.4" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="118.8" y="172.8" width="7.0" height="127.2" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="126.8" y="175.9" width="7.0" height="124.1" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="134.9" y="179.0" width="7.0" height="121.0" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="142.9" y="182.0" width="7.0" height="118.0" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="151.0" y="184.9" width="7.0" height="115.1" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="159.0" y="187.7" width="7.0" height="112.3" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="167.1" y="190.5" width="7.0" height="109.5" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="175.1" y="193.2" width="7.0" height="106.8" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="183.2" y="195.8" width="7.0" height="104.2" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="191.2" y="198.4" width="7.0" height="101.6" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="199.3" y="200.9" width="7.0" height="99.1" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="207.3" y="199.8" width="7.0" height="100.2" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="215.4" y="173.3" width="7.0" height="126.7" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="223.4" y="105.6" width="7.0" height="194.4" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="231.5" y="59.3" width="7.0" height="240.7" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="239.5" y="179.7" width="7.0" height="120.3" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="247.6" y="220.4" width="7.0" height="79.6" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="255.6" y="221.7" width="7.0" height="78.3" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="263.7" y="223.7" width="7.0" height="76.3" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="271.7" y="225.6" width="7.0" height="74.4" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="279.8" y="227.6" width="7.0" height="72.4" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="287.8" y="229.4" width="7.0" height="70.6" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="295.9" y="231.2" width="7.0" height="68.8" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="303.9" y="233.6" width="7.0" height="66.4" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="312.0" y="234.7" width="7.0" height="65.3" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="320.0" y="236.4" width="7.0" height="63.6" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="328.1" y="238.0" width="7.0" height="62.0" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="336.1" y="239.6" width="7.0" height="60.4" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="344.2" y="241.1" width="7.0" height="58.9" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="352.2" y="242.7" width="7.0" height="57.3" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="360.3" y="244.7" width="7.0" height="55.3" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="368.3" y="245.5" width="7.0" height="54.5" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="376.4" y="246.9" width="7.0" height="53.1" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="384.4" y="248.3" width="7.0" height="51.7" fill="#1f4e8c" fill-opacity="0.45"/>
+<rect x="392.5" y="249.6" width="7.0" height="50.4" fill="#1f4e8c" fill-opacity="0.45"/>
+<polyline points="70.0,150.3 75.5,152.9 81.0,155.4 86.5,157.8 92.0,160.2 97.5,162.6 103.0,164.9 108.5,167.2 114.0,169.5 119.5,171.7 125.0,173.8 130.5,176.0 136.0,178.1 141.5,180.1 147.0,182.2 152.5,184.2 158.0,186.1 163.5,188.1 169.0,190.0 174.5,191.8 180.0,193.7 185.5,195.5 191.0,197.2 196.5,199.0 202.0,200.7 207.5,202.4 213.0,204.0 218.5,205.6 224.0,207.2 229.5,208.8 235.0,210.4 240.5,211.9 246.0,213.4 251.5,214.8 257.0,216.3 262.5,217.7 268.0,219.1 273.5,220.5 279.0,221.8 284.5,223.1 290.0,224.4 295.5,225.7 301.0,227.0 306.5,228.2 312.0,229.4 317.5,230.6 323.0,231.8 328.5,233.0 334.0,234.1 339.5,235.2 345.0,236.3 350.5,237.4 356.0,238.4 361.5,239.5 367.0,240.5 372.5,241.5 378.0,242.5 383.5,243.5 389.0,244.4 394.5,245.4 400.0,246.3" fill="none" stroke="#3c4043" stroke-width="2.4" stroke-dasharray="7 5"/>
+<line x1="235.0" x2="235.0" y1="34" y2="300" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="241.0" y="48" font-family="sans-serif" font-size="16" font-weight="700" fill="#3c4043">k</text>
+<line x1="70" x2="400" y1="300" y2="300" stroke="#8a9099"/><line x1="70" x2="70" y1="30" y2="300" stroke="#8a9099"/>
+<text x="235" y="328" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#3c4043">Taxable income z</text>
+<rect x="436" y="14" width="184" height="332" rx="6" fill="#ffffff" stroke="#e3e5e8"/>
+<polyline points="530.0,170.0 604.0,66.7" fill="none" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="456.0,273.3 530.0,170.0 604.0,84.5" fill="none" stroke="#1f3a5f" stroke-width="3"/>
+<polyline points="456.0,227.5 457.9,226.7 459.7,225.9 461.6,225.1 463.4,224.3 465.2,223.4 467.1,222.5 468.9,221.5 470.8,220.6 472.6,219.6 474.5,218.6 476.4,217.5 478.2,216.4 480.1,215.3 481.9,214.2 483.8,213.0 485.6,211.8 487.4,210.5 489.3,209.2 491.1,207.9 493.0,206.5 494.9,205.1 496.7,203.7 498.6,202.2 500.4,200.7 502.2,199.1 504.1,197.5 505.9,195.9 507.8,194.2 509.6,192.4 511.5,190.7 513.4,188.8 515.2,186.9 517.0,185.0 518.9,183.0 520.8,181.0 522.6,178.9 524.5,176.8 526.3,174.6 528.1,172.3 530.0,170.0 531.9,167.6 533.7,165.2 535.5,162.7 537.4,160.2 539.2,157.6 541.1,154.9 543.0,152.1 544.8,149.3 546.6,146.4 548.5,143.5 550.4,140.5 552.2,137.4 554.0,134.2 555.9,131.0 557.8,127.6 559.6,124.2 561.5,120.8 563.3,117.2 565.1,113.6 567.0,109.8 568.9,106.0 570.7,102.1 572.5,98.2 574.4,94.1 576.2,89.9 578.1,85.7 580.0,81.3 581.8,76.8 583.6,72.3 585.5,67.6 587.4,62.9 589.2,58.0 591.0,53.1 592.9,48.0 594.8,42.8" fill="none" stroke="#c26a00" stroke-width="2.6"/>
+<circle cx="530.0" cy="170.0" r="6" fill="#1f3a5f"/>
+<line x1="456" x2="604" y1="300" y2="300" stroke="#8a9099"/><line x1="456" x2="456" y1="30" y2="300" stroke="#8a9099"/>
+<text x="530.0" y="320" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#3c4043">k</text>
+</svg>

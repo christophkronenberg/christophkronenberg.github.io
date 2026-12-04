@@ -17,3 +17,10 @@
       lang: de
     - name: Social Security and Taxation I
   languages: German and English
+- title: Bunching, step by step
+  url: /teaching/tools/bunching/
+  image: /assets/img/tools/bunching.svg
+  description: "How a kink in the income tax schedule reveals the elasticity of taxable income, in four steps with a small simulation each: one taxpayer's choice at the kink, bunching in the income distribution, optimization frictions, and estimation with a counterfactual polynomial and a bunching window. The estimation step uses simulated data modeled on the Dutch top threshold in Bosch, Dekker and Strohmaier (2020)."
+  courses:
+    - name: Social Security and Taxation I
+  languages: English
