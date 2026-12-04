@@ -81,6 +81,16 @@
       lead: "Auf einem Markt wird eine Mengensteuer von t Euro je Einheit erhoben. Wer trägt sie, wie viel Aufkommen bringt sie, und was geht dabei verloren? Ändern Sie die Elastizitäten und den Steuersatz. Mit einem externen Schaden m wird die Steuer zur Lenkungssteuer.",
       controls: "Annahmen", preset: "Fallbeispiele", results: "Ergebnis", custom: "Eigene Werte",
       group_illus: "Zahlenbeispiele", group_emp: "Empirische Beispiele",
+      tasks_h: "Aufgaben", calc_h: "Rechenweg",
+      tasks_intro: "Lösen Sie die Aufgaben mit dem Simulator. Laden Sie bei Bedarf die Startwerte und prüfen Sie Ihre Antwort.",
+      calc_share: "Käuferanteil = ε<sub>A</sub> / (ε<sub>A</sub> + ε<sub>N</sub>) = {es} / ({es} + {ed}) = {sb}",
+      calc_prices: "Käuferpreis = {p0} + {sb} × {t} = {pb}; Verkäuferpreis = {pb} − {t} = {ps}",
+      calc_rev: "Aufkommen = t × Menge = {t} × {q} = {rev}",
+      calc_dwl: "Zusatzlast = ½ × t × Mengenrückgang = ½ × {t} × {dq} = {dwl}",
+      calc_loss: "Wohlfahrtsverlust = ½ × |t − m| × |Menge − Q*| = ½ × {tm} × {dqs} = {loss}",
+      q_share: "Welchen Anteil der Steuer tragen die Käufer?",
+      q_pigou: "Bei welcher Steuer t bleibt kein Wohlfahrtsverlust?",
+      pp: "Prozentpunkte",
       ed_label: "Preiselastizität der Nachfrage (Betrag)",
       es_label: "Preiselastizität des Angebots",
       t_label: "Steuer t (Euro je Einheit)",
@@ -119,6 +129,16 @@
       lead: "A market is subject to a per-unit tax of t euros. Who bears it, how much revenue does it raise, and what is lost? Change the elasticities and the tax. With an external damage m, the tax becomes a corrective tax.",
       controls: "Assumptions", preset: "Cases", results: "Result", custom: "Custom values",
       group_illus: "Numerical examples", group_emp: "Empirical examples",
+      tasks_h: "Tasks", calc_h: "Calculation",
+      tasks_intro: "Solve the tasks with the simulator. Load the starting values if needed and check your answer.",
+      calc_share: "Buyers' share = ε<sub>S</sub> / (ε<sub>S</sub> + ε<sub>D</sub>) = {es} / ({es} + {ed}) = {sb}",
+      calc_prices: "Buyers' price = {p0} + {sb} × {t} = {pb}; sellers' price = {pb} − {t} = {ps}",
+      calc_rev: "Revenue = t × quantity = {t} × {q} = {rev}",
+      calc_dwl: "Excess burden = ½ × t × fall in quantity = ½ × {t} × {dq} = {dwl}",
+      calc_loss: "Welfare loss = ½ × |t − m| × |quantity − Q*| = ½ × {tm} × {dqs} = {loss}",
+      q_share: "What share of the tax do buyers bear?",
+      q_pigou: "At which tax t does no welfare loss remain?",
+      pp: "percentage points",
       ed_label: "Price elasticity of demand (absolute value)",
       es_label: "Price elasticity of supply",
       t_label: "Tax t (euros per unit)",
@@ -167,6 +187,58 @@
     '<li>Stacey, N., Mudara, C., Ng, S. W., van Walbeek, C., Hofman, K., &amp; Edoka, I. (2019). Sugar-based beverage taxes and beverage prices: Evidence from South Africa\'s Health Promotion Levy. <em>Social Science &amp; Medicine</em>, 238, 112465. <a href="https://doi.org/10.1016/j.socscimed.2019.112465">doi:10.1016/j.socscimed.2019.112465</a></li>' +
     '</ul>';
   }
+
+  /* ---------- Tasks ---------- */
+
+  var TASKS = [
+    { type: "state",
+      text: { de: "Wählen Sie Elastizitäten, bei denen die <b>Verkäufer 80 %</b> der Steuer tragen (t &gt; 0, m = 0).",
+              en: "Choose elasticities at which <b>sellers bear 80%</b> of the tax (t &gt; 0, m = 0)." },
+      check: function (S, P) { return S.valid && !S.noTrade && P.t > 0 && P.m === 0 && Math.abs(1 - S.buyerShare - 0.8) <= 0.005; },
+      hint: { de: "Die Verkäufer tragen ε<sub>N</sub> / (ε<sub>A</sub> + ε<sub>N</sub>). Die Nachfrage muss also viermal so elastisch sein wie das Angebot.",
+              en: "Sellers bear ε<sub>D</sub> / (ε<sub>S</sub> + ε<sub>D</sub>). Demand must therefore be four times as elastic as supply." },
+      ok: { de: "Die Nachfrage ist viermal so elastisch wie das Angebot, also tragen die Verkäufer vier Fünftel.",
+            en: "Demand is four times as elastic as supply, so sellers bear four fifths." } },
+    { type: "number", setup: { ed: 0.5, es: 1.5, t: 2, m: 0 }, answer: 4, tol: 0.05,
+      text: { de: "Ausgangsfall: Verdoppeln Sie t von 2 auf 4. Um welchen <b>Faktor</b> steigt die Zusatzlast?",
+              en: "Baseline: double t from 2 to 4. By what <b>factor</b> does the excess burden rise?" },
+      hint: { de: "Lesen Sie die Zusatzlast bei t = 2 und bei t = 4 ab und teilen Sie.",
+              en: "Read off the excess burden at t = 2 and at t = 4 and divide." },
+      ok: { de: "Faktor 4. Die Zusatzlast ist ½ × t × Mengenrückgang, und der Mengenrückgang wächst selbst mit t. Deshalb steigt sie mit dem Quadrat der Steuer.",
+            en: "A factor of 4. The excess burden is ½ × t × fall in quantity, and the fall in quantity itself grows with t. So it rises with the square of the tax." } },
+    { type: "number", setup: { ed: 0.5, es: 1.5, t: 2, m: 0 }, answer: 0, tol: 0.005,
+      unit: { de: "Euro", en: "euros" },
+      text: { de: "Ausgangsfall: Wechseln Sie, wer die Steuer an das Finanzamt abführt. Um wie viel Euro ändert sich der Preis, den die Käufer insgesamt zahlen?",
+              en: "Baseline: switch who remits the tax to the tax authority. By how many euros does the total price buyers pay change?" },
+      hint: { de: "Vergleichen Sie die Angabe „Käufer zahlen“ im Diagramm vor und nach dem Wechsel.",
+              en: "Compare “Buyers pay” in the chart before and after the switch." },
+      ok: { de: "0 Euro. Eine andere Kurve verschiebt sich, aber Preise und Menge bleiben gleich. Wer die Steuer abführt, bestimmt nicht, wer sie trägt.",
+            en: "0 euros. A different curve shifts, but prices and quantity stay the same. Who remits the tax does not determine who bears it." } },
+    { type: "state",
+      text: { de: "Wählen Sie Werte, bei denen trotz einer Steuer t &gt; 0 <b>keine Zusatzlast</b> entsteht (m = 0).",
+              en: "Choose values at which a tax t &gt; 0 causes <b>no excess burden</b> (m = 0)." },
+      check: function (S, P) { return S.valid && !S.noTrade && P.t > 0 && P.m === 0 && S.k === 0; },
+      hint: { de: "Die Zusatzlast entsteht, weil die Menge sinkt. Wann sinkt sie nicht?",
+              en: "The excess burden arises because quantity falls. When does it not fall?" },
+      ok: { de: "Reagiert eine Seite gar nicht auf den Preis, bleibt die Menge gleich, und die Steuer verzerrt nichts. Diese Seite trägt dann die ganze Steuer.",
+            en: "If one side does not respond to the price at all, quantity stays the same and the tax distorts nothing. That side then bears the whole tax." } },
+    { type: "number", setup: { ed: 1, es: 2, t: 2, m: 0 }, answer: 7.5, tol: 0.1,
+      unit: { de: "Euro je Einheit", en: "euros per unit" },
+      text: { de: "ε<sub>N</sub> = 1, ε<sub>A</sub> = 2: Bei welcher Steuer t ist das <b>Aufkommen am größten</b>?",
+              en: "ε<sub>D</sub> = 1, ε<sub>S</sub> = 2: at which tax t is <b>revenue highest</b>?" },
+      hint: { de: "Probieren Sie verschiedene t und beobachten Sie das Aufkommen. Ein höheres t bringt mehr je Einheit, aber es werden weniger Einheiten gehandelt.",
+              en: "Try different values of t and watch revenue. A higher t raises more per unit, but fewer units are traded." },
+      ok: { de: "t = 7,50 Euro. Darüber sinkt das Aufkommen wieder (Laffer-Kurve), während die Zusatzlast weiter steigt.",
+            en: "t = 7.50 euros. Beyond that, revenue falls again (the Laffer curve), while the excess burden keeps rising." } },
+    { type: "state", setup: { ed: 0.5, es: 1.5, t: 0, m: 3 },
+      text: { de: "Externer Schaden: Laden Sie die Startwerte (m = 3) und wählen Sie t so, dass <b>kein Wohlfahrtsverlust</b> bleibt.",
+              en: "External damage: load the starting values (m = 3) and choose t so that <b>no welfare loss</b> remains." },
+      check: function (S, P) { return S.valid && P.m > 0 && S.k > 0 && Math.abs(P.t - P.m) < 0.05; },
+      hint: { de: "Der Markt soll die sozialen Grenzkosten A + m berücksichtigen. Wie hoch muss die Steuer dafür sein?",
+              en: "The market should account for social marginal cost S + m. How high must the tax be for that?" },
+      ok: { de: "Die Pigou-Steuer t = m. Käufer und Verkäufer tragen jetzt die vollen sozialen Kosten, und die Menge ist sozial optimal.",
+            en: "The Pigouvian tax t = m. Buyers and sellers now face the full social cost, and quantity is socially optimal." } }
+  ];
 
   /* ---------- State and DOM ---------- */
 
@@ -223,6 +295,7 @@
     custom.value = "custom"; custom.textContent = dict.custom;
     sel.appendChild(custom);
     sel.value = cur;
+    if (learn) learn.relabel();
     document.title = (lang === "de" ? "Steuerinzidenz und Zusatzlast: Simulator" : "Tax incidence and excess burden simulator") + " | Christoph Kronenberg";
     updatePresetNote();
     render();
@@ -419,6 +492,8 @@
       ["kpi-share-label", "kpi-rev-label", "kpi-dwl-label"].forEach(function (id) { qs(id).textContent = ""; });
       ex.hidden = true;
       clearSvg(qs("market-plot"));
+      renderCalc(S);
+      if (learn) learn.update(S, P, stateKey());
       return;
     }
     warn.hidden = true;
@@ -456,12 +531,62 @@
     ex.innerHTML = fill(text, map);
     ex.hidden = false;
     drawMarket(S);
+    renderCalc(S);
+    if (learn) learn.update(S, P, stateKey());
   }
+
+  function stateKey() { return [P.ed, P.es, P.t, P.m, P.who].join("|"); }
+
+  /* ---------- Learning features ---------- */
+
+  function applyValues(v) {
+    Object.keys(v).forEach(function (k) { P[k] = v[k]; });
+    syncInputs();
+    qs("preset").value = "custom";
+    updatePresetNote();
+    render();
+  }
+
+  function question(S) {
+    var dict = T[lang];
+    if (!S.valid || S.noTrade) return null;
+    if (P.m > 0 && S.k > 0) {
+      return { text: { de: T.de.q_pigou, en: T.en.q_pigou }, min: 0, max: 10, step: 0.1, start: 0,
+               unit: { de: "€", en: "€" }, answer: P.m, tol: 0.1,
+               show: function (v) { return eur(v); }, gap: function (d) { return eur(d); } };
+    }
+    if (P.t <= 0) return null;
+    return { text: { de: T.de.q_share, en: T.en.q_share }, min: 0, max: 100, step: 1, start: 50,
+             unit: { de: "%", en: "%" }, answer: 100 * S.buyerShare, tol: 5,
+             show: function (v) { return fmtPct(v / 100, 1); },
+             gap: function (d) { return fmt(d, 1) + " " + dict.pp; } };
+  }
+
+  function renderCalc(S) {
+    var box = qs("calc"), dict = T[lang];
+    if (!S.valid || S.noTrade || P.t <= 0) { box.hidden = true; return; }
+    box.hidden = false;
+    var map = {
+      es: fmt(P.es, 2), ed: fmt(P.ed, 2), sb: fmtPct(S.buyerShare, 1), p0: eur(P0), t: eur(P.t),
+      pb: eur(S.pb), ps: eur(S.ps), q: fmt(S.q, 2), rev: eur(S.rev), dq: fmt(Q0 - S.q, 2), dwl: eur(S.loss),
+      tm: eur(Math.abs(P.t - P.m)), dqs: fmt(Math.abs(S.q - S.qOpt), 2), loss: eur(S.loss)
+    };
+    var lines = [dict.calc_share, dict.calc_prices, dict.calc_rev, P.m > 0 ? dict.calc_loss : dict.calc_dwl];
+    qs("calc-lines").innerHTML = lines.map(function (l) { return "<p>" + fill(l, map) + "</p>"; }).join("");
+  }
+
+  var learn = null;
 
   /* ---------- Start ---------- */
   lang = initLang();
   syncInputs();
   bindInputs();
+  learn = window.ToolLearn ? window.ToolLearn({
+    prefix: "ti", lang: function () { return lang; },
+    body: qs("ti-body"), bar: qs("ti-bar"), box: qs("ti-box"), taskList: qs("ti-tasks"),
+    question: question, tasks: TASKS, apply: applyValues, rerender: function () { render(); },
+    state: function () { return { S: solve(P), P: P }; }
+  }) : null;
   qs("preset").value = "base";
   applyLang();
 })();

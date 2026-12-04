@@ -77,21 +77,35 @@ description: Interactive supply and demand model for teaching tax incidence, exc
 
 <section class="tool-results" aria-labelledby="res-h">
   <h2 id="res-h" data-i18n="results">Ergebnis</h2>
+  <div class="predict-bar" id="ti-bar"></div>
+  <div class="predict-box" id="ti-box" hidden></div>
+  <div id="ti-body">
   <div class="kpis" aria-live="polite">
     <div class="kpi"><span class="kpi-value" id="kpi-share">&ndash;</span><span class="kpi-label" id="kpi-share-label"></span></div>
     <div class="kpi"><span class="kpi-value" id="kpi-rev">&ndash;</span><span class="kpi-label" id="kpi-rev-label"></span></div>
     <div class="kpi"><span class="kpi-value" id="kpi-dwl">&ndash;</span><span class="kpi-label" id="kpi-dwl-label"></span></div>
   </div>
   <p class="explain" id="explain"></p>
+  <div class="calc" id="calc">
+    <h3 data-i18n="calc_h">Rechenweg</h3>
+    <div id="calc-lines"></div>
+  </div>
 
   <figure class="plot">
     <figcaption data-i18n="fig1">Angebot und Nachfrage mit Steuer</figcaption>
     <svg id="market-plot" viewBox="0 0 520 400" role="img" aria-labelledby="market-desc"><desc id="market-desc"></desc></svg>
     <p class="legend" data-i18n-html="fig1_legend"></p>
   </figure>
+  </div>
 </section>
 
 </div>
+
+<section class="tool-tasks" aria-labelledby="tasks-h">
+  <h2 id="tasks-h" data-i18n="tasks_h">Aufgaben</h2>
+  <p class="hint" data-i18n="tasks_intro">Lösen Sie die Aufgaben mit dem Simulator. Laden Sie bei Bedarf die Startwerte und prüfen Sie Ihre Antwort.</p>
+  <ol class="task-list" id="ti-tasks"></ol>
+</section>
 
 <section class="tool-notes" aria-labelledby="model-h">
   <h2 id="model-h" data-i18n="model_h">Das Modell</h2>
@@ -102,4 +116,6 @@ description: Interactive supply and demand model for teaching tax incidence, exc
 
 </div>
 
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<script src="{{ '/assets/js/tool-learn.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/tax-incidence.js' | relative_url }}"></script>
