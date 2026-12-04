@@ -1,7 +1,9 @@
 /* Tax incidence, excess burden and Pigouvian taxes with linear supply and demand.
-   Both curves pass through the no-tax equilibrium (Q0, P0) and have the chosen
-   price elasticities there. A per-unit tax t drives a wedge between the price
-   buyers pay and the price sellers receive; m is a constant external damage per unit. */
+   Notation follows the lectures: demand D(p) at consumer price p, supply S(q) at
+   producer price q, p = q + t. Both curves pass through the no-tax equilibrium A
+   (x0*, p0*) and have the chosen price elasticities there. The demand elasticity
+   is shown with its negative sign but stored as an absolute value (P.ed).
+   m is a constant external damage per unit. */
 (function () {
   "use strict";
 
@@ -10,11 +12,11 @@
   /* ---------- Model ---------- */
 
   function solve(P) {
-    var b = P.ed * Q0 / P0;          // demand: Q = Q0 - b (p - P0)
-    var d = P.es * Q0 / P0;          // supply: Q = Q0 + d (p - P0)
+    var b = P.ed * Q0 / P0;          // demand: x = x0* - b (p - p0*)
+    var d = P.es * Q0 / P0;          // supply: x = x0* + d (q - p0*)
     if (b + d === 0) return { valid: false, reason: "both_zero" };
-    var k = b * d / (b + d);         // quantity response per euro of wedge
-    var buyerShare = d / (b + d);
+    var k = b * d / (b + d);         // -dx*/dt
+    var buyerShare = d / (b + d);    // dp/dt
     var q = Q0 - k * P.t;
     var noTrade = false, pb, ps;
     if (q <= 0) {
@@ -25,8 +27,8 @@
       ps = pb - P.t;
     }
     var qOpt = Math.max(0, Q0 - k * P.m);
-    // Net social surplus W(Q) = integral of demand price minus supply price minus m.
-    function W(Q) { return k > 0 ? (Q0 / k - P.m) * Q - Q * Q / (2 * k) : 0; }
+    // Net social surplus W(x) = integral of demand price minus supply price minus m.
+    function W(x) { return k > 0 ? (Q0 / k - P.m) * x - x * x / (2 * k) : 0; }
     var loss = k > 0 ? W(qOpt) - W(q) : 0;
     var lossNoTax = k > 0 ? W(qOpt) - W(Q0) : 0;
     return {
@@ -42,133 +44,143 @@
   var PRESETS = [
     { id: "base", set: BASE,
       name: { de: "Ausgangsfall", en: "Baseline" },
-      note: { de: "Die Nachfrage reagiert schwächer auf den Preis als das Angebot. Die Zahlenbeispiele dienen der Veranschaulichung; die empirischen Beispiele stützen sich auf Studien.",
-              en: "Demand responds less to the price than supply. The numerical examples are for illustration; the empirical examples draw on studies." } },
+      note: { de: "ε_D = −0,5, ε_S = 1,5, t = 2 Euro: Die Nachfrage reagiert schwächer auf den Preis als das Angebot. Die Zahlenbeispiele dienen der Veranschaulichung; die empirischen Beispiele stützen sich auf Studien.",
+              en: "ε_D = −0.5, ε_S = 1.5, t = 2 euros: demand responds less to the price than supply. The numerical examples are for illustration; the empirical examples draw on studies." } },
     { id: "equal", set: { ed: 1, es: 1, t: 2, m: 0 },
       name: { de: "Gleich elastisch", en: "Equal elasticities" },
-      note: { de: "Beide Seiten reagieren gleich stark: Käufer und Verkäufer tragen je die Hälfte.",
-              en: "Both sides respond equally: buyers and sellers bear half each." } },
+      note: { de: "ε_D = −1, ε_S = 1: Beide Marktseiten reagieren gleich stark und tragen je die Hälfte.",
+              en: "ε_D = −1, ε_S = 1: both sides of the market respond equally and bear half each." } },
     { id: "inelD", set: { ed: 0.1, es: 1.5, t: 2, m: 0 },
       name: { de: "Sehr unelastische Nachfrage", en: "Very inelastic demand" },
-      note: { de: "Die Käufer können kaum ausweichen und tragen fast die ganze Steuer. Die Menge sinkt kaum, die Zusatzlast ist klein.",
-              en: "Buyers can hardly avoid the tax and bear almost all of it. Quantity barely falls, so the excess burden is small." } },
+      note: { de: "Die Konsumenten können kaum ausweichen und tragen fast die ganze Steuer. Die Menge sinkt kaum, die Zusatzlast ist klein.",
+              en: "Consumers can hardly avoid the tax and bear almost all of it. Quantity barely falls, so the excess burden is small." } },
     { id: "inelS", set: { ed: 1, es: 0.1, t: 2, m: 0 },
       name: { de: "Sehr unelastisches Angebot", en: "Very inelastic supply" },
-      note: { de: "Das Angebot ist fast fest, wie bei Boden. Die Verkäufer tragen fast die ganze Steuer.",
-              en: "Supply is almost fixed, as with land. Sellers bear almost all of the tax." } },
+      note: { de: "Das Angebot ist fast fest, wie bei Boden. Die Produzenten tragen fast die ganze Steuer.",
+              en: "Supply is almost fixed, as with land. Producers bear almost all of the tax." } },
     { id: "pigou", set: { ed: 0.5, es: 1.5, t: 0, m: 3 },
       name: { de: "Externer Schaden (Lenkungssteuer)", en: "External damage (corrective tax)" },
       note: { de: "Jede Einheit verursacht einen Schaden von 3 Euro bei Dritten. Erhöhen Sie t schrittweise bis 3 und darüber hinaus.",
               en: "Each unit causes damage of 3 euros to third parties. Raise t step by step to 3 and beyond." } },
+    { id: "us_gas", group: "emp", set: { ed: 0.15, es: 0.35, t: 0.4, m: 0 },
+      name: { de: "USA: Benzin, Aussetzung der Sales Tax 2000", en: "US: gasoline sales tax suspension 2000" },
+      note: { de: "Indiana und Illinois setzten im Juli 2000 die Sales Tax auf Benzin aus. Doyle und Samphantharak (2008) finden, dass rund 70 % der Steuersenkung bei den Konsumenten ankamen; bei der Wiedereinführung in Indiana waren es 100 %. Sie verweisen auf Schätzungen der Nachfrageelastizität für Benzin zwischen −0,05 und −0,25; hier ε_D = −0,15. ε_S ist so gewählt, dass die Konsumenten 70 % tragen. t = 0,4 entspricht 4 % des Preises; bei voller Weitergabe hätten sich die Preise in Indiana um 4,0 % ändern müssen. Eine Steuersenkung wirkt im Modell spiegelbildlich.",
+              en: "Indiana and Illinois suspended the sales tax on gasoline in July 2000. Doyle and Samphantharak (2008) find that about 70% of the tax cut reached consumers; when Indiana reinstated the tax, 100% was passed through. They point to estimates of the demand elasticity for gasoline between −0.05 and −0.25; here ε_D = −0.15. ε_S is set so that consumers bear 70%. t = 0.4 is 4% of the price; with full pass-through, prices in Indiana would have changed by 4.0%. In the model, a tax cut is the mirror image of a tax increase." } },
+    { id: "us_cig", group: "emp", set: { ed: 0.4, es: 20, t: 2, m: 0 },
+      name: { de: "USA: Zigarettensteuern der Bundesstaaten", en: "US: state cigarette taxes" },
+      note: { de: "Evans, Ringel und Stech (1999) finden für die US-Bundesstaaten, dass Zigarettensteuern zu 100 % an die Konsumenten weitergegeben werden: Ein Dollar Steuer erhöhte den Preis um 1,01 Dollar (real 0,92 Dollar). Sie schätzen eine Nachfrageelastizität von −0,30 bis −0,50; hier ε_D = −0,4. Volle Weitergabe bedeutet im Modell ε_S → ∞; hier ε_S = 20, das ergibt 98 %. Ein so elastisches Angebot ist innerhalb eines Bundesstaats plausibel, weil Anbieter in andere Staaten ausweichen können, auf Bundesebene weniger.",
+              en: "Evans, Ringel and Stech (1999) find for US states that cigarette taxes are passed through 100% to consumers: a $1 tax raised the price by $1.01 ($0.92 in real terms). They estimate a demand elasticity of −0.30 to −0.50; here ε_D = −0.4. Full pass-through means ε_S → ∞ in the model; here ε_S = 20, which gives 98%. Such elastic supply is plausible within a state, because suppliers can sell in other states, but less so at the federal level." } },
     { id: "de_fuel", group: "emp", set: { ed: 0.3, es: 1.4, t: 0.8, m: 0 },
       name: { de: "Deutschland: Tankrabatt 2026 (Diesel)", en: "Germany: fuel tax cut 2026 (diesel)" },
-      note: { de: "Seit dem 1. Oktober 2026 ist die Energiesteuer auf Kraftstoffe gesenkt, mit Mehrwertsteuer um rund 17 Cent je Liter. Nach dem ifo-Tankrabatt-Tracker kamen bei Diesel im Oktober rund 14 der 17 Cent an (82 %), bei Super E5 zuletzt die vollen 17 Cent. Die Elastizitäten sind so gewählt, dass die Käufer 82 % tragen; ihre Höhe ist nicht geschätzt. t = 0,8 entspricht etwa 17 Cent bei einem Literpreis von gut 2 Euro. Eine Steuersenkung wirkt im Modell spiegelbildlich. Zur Diskussion: Liegt die unvollständige Weitergabe an einem elastischen Angebot oder an Marktmacht der Tankstellen?",
-              en: "Since 1 October 2026, Germany has cut the energy tax on motor fuels, by about 17 cents per litre including VAT. According to the ifo fuel discount tracker, about 14 of the 17 cents reached diesel buyers in October (82%), and the full 17 cents reached buyers of E5 petrol in the latest week. The elasticities are set so that buyers bear 82%; their levels are not estimates. t = 0.8 corresponds to about 17 cents at a price of just over 2 euros per litre. In the model, a tax cut is the mirror image of a tax increase. For discussion: is incomplete pass-through due to elastic supply or to the market power of petrol stations?" } },
+      note: { de: "Seit dem 1. Oktober 2026 ist die Energiesteuer auf Kraftstoffe gesenkt, mit Mehrwertsteuer um rund 17 Cent je Liter. Nach dem ifo-Tankrabatt-Tracker kamen bei Diesel im Oktober rund 14 der 17 Cent bei den Konsumenten an (82 %), bei Super E5 zuletzt die vollen 17 Cent. Die Elastizitäten sind so gewählt, dass die Konsumenten 82 % tragen; ihre Höhe ist nicht geschätzt. t = 0,8 entspricht etwa 17 Cent bei einem Literpreis von gut 2 Euro. Zur Diskussion: Liegt die unvollständige Weitergabe an einem elastischen Angebot oder an Marktmacht der Tankstellen?",
+              en: "Since 1 October 2026, Germany has cut the energy tax on motor fuels, by about 17 cents per litre including VAT. According to the ifo fuel discount tracker, about 14 of the 17 cents reached diesel consumers in October (82%), and the full 17 cents reached buyers of E5 petrol in the latest week. The elasticities are set so that consumers bear 82%; their levels are not estimates. t = 0.8 corresponds to about 17 cents at a price of just over 2 euros per litre. For discussion: is incomplete pass-through due to elastic supply or to the market power of petrol stations?" } },
     { id: "bd_cig", group: "emp", set: { ed: 0.17, es: 3, t: 2, m: 0 },
       name: { de: "Bangladesch: günstige Zigaretten", en: "Bangladesh: low-price cigarettes" },
-      note: { de: "Die Elastizität der Nachfrage von 0,17 ist die geschätzte Gesamtelastizität des Konsums günstiger Zigaretten in Bangladesch (Shimul, Hussain & Nargis 2024, ITC-Befragungen 2009–2015). Für das Angebot gibt es keine Schätzung; es ist hier elastisch angenommen (3), wie in Simulationen, die volle Überwälzung unterstellen. Weil die Nachfrage so unelastisch ist, tragen die Käufer fast die ganze Steuer, und die Zusatzlast bleibt klein. In Bangladesch hängt der Steuersatz von der Preisstufe ab; bei teuren Marken lagen die Marktpreise über den behördlich empfohlenen Preisen, günstige Marken blieben relativ billig (Nargis et al. 2020). Das kann ein Modell mit einem einzigen Markt nicht abbilden.",
-              en: "The demand elasticity of 0.17 is the estimated total elasticity of consumption of low-price cigarettes in Bangladesh (Shimul, Hussain & Nargis 2024, ITC surveys 2009–2015). There is no estimate for supply; it is assumed elastic here (3), as in simulations that assume full pass-through. Because demand is so inelastic, buyers bear almost the whole tax and the excess burden stays small. In Bangladesh the tax rate depends on the price tier; for high-price brands, market prices were above the government's recommended prices, while low-price brands stayed relatively cheap (Nargis et al. 2020). A model with a single market cannot capture this." } },
+      note: { de: "ε_D = −0,17 ist die geschätzte Gesamtelastizität des Konsums günstiger Zigaretten in Bangladesch (Shimul, Hussain & Nargis 2024, ITC-Befragungen 2009–2015). Für das Angebot gibt es keine Schätzung; es ist hier elastisch angenommen (ε_S = 3), wie in Simulationen, die volle Überwälzung unterstellen. Weil die Nachfrage so unelastisch ist, tragen die Konsumenten fast die ganze Steuer, und die Zusatzlast bleibt klein. In Bangladesch hängt der Steuersatz von der Preisstufe ab; bei teuren Marken lagen die Marktpreise über den behördlich empfohlenen Preisen, günstige Marken blieben relativ billig (Nargis et al. 2020). Das kann ein Modell mit einem einzigen Markt nicht abbilden.",
+              en: "ε_D = −0.17 is the estimated total elasticity of consumption of low-price cigarettes in Bangladesh (Shimul, Hussain & Nargis 2024, ITC surveys 2009–2015). There is no estimate for supply; it is assumed elastic here (ε_S = 3), as in simulations that assume full pass-through. Because demand is so inelastic, consumers bear almost the whole tax and the excess burden stays small. In Bangladesh the tax rate depends on the price tier; for high-price brands, market prices were above the government's recommended prices, while low-price brands stayed relatively cheap (Nargis et al. 2020). A model with a single market cannot capture this." } },
     { id: "za_ssb", group: "emp", set: { ed: 1, es: 2.1, t: 1, m: 0 },
       name: { de: "Südafrika: Zuckerabgabe auf Softdrinks", en: "South Africa: sugar levy on soft drinks" },
-      note: { de: "Seit April 2018 erhebt Südafrika die Health Promotion Levy: 0,021 Rand je Gramm Zucker oberhalb von 4 g je 100 ml. Stacey et al. (2019) schätzen, dass bei zuckerreichen kohlensäurehaltigen Getränken rund 68 % der Abgabe an die Käufer weitergegeben wurden, bei Gebinden unter 400 ml etwa 100 %, bei größeren nur 51 bis 56 %. Die Elastizitäten sind so gewählt, dass die Käufer 68 % tragen; ihre Höhe ist nicht geschätzt, und t ist zur Veranschaulichung gesetzt. Frage: Welche Elastizitäten passen zu den kleinen Gebinden?",
-              en: "Since April 2018, South Africa has levied the Health Promotion Levy: 0.021 rand per gram of sugar above 4 g per 100 ml. Stacey et al. (2019) estimate that about 68% of the levy on high-sugar carbonated drinks was passed on to buyers: about 100% for containers under 400 ml, but only 51 to 56% for larger ones. The elasticities are set so that buyers bear 68%; their levels are not estimates, and t is set for illustration. Question: which elasticities fit the small containers?" } }
+      note: { de: "Seit April 2018 erhebt Südafrika die Health Promotion Levy: 0,021 Rand je Gramm Zucker oberhalb von 4 g je 100 ml. Stacey et al. (2019) schätzen, dass bei zuckerreichen kohlensäurehaltigen Getränken rund 68 % der Abgabe an die Konsumenten weitergegeben wurden, bei Gebinden unter 400 ml etwa 100 %, bei größeren nur 51 bis 56 %. Die Elastizitäten sind so gewählt, dass die Konsumenten 68 % tragen; ihre Höhe ist nicht geschätzt, und t ist zur Veranschaulichung gesetzt. Frage: Welche Elastizitäten passen zu den kleinen Gebinden?",
+              en: "Since April 2018, South Africa has levied the Health Promotion Levy: 0.021 rand per gram of sugar above 4 g per 100 ml. Stacey et al. (2019) estimate that about 68% of the levy on high-sugar carbonated drinks was passed on to consumers: about 100% for containers under 400 ml, but only 51 to 56% for larger ones. The elasticities are set so that consumers bear 68%; their levels are not estimates, and t is set for illustration. Question: which elasticities fit the small containers?" } }
   ];
 
   var T = {
     de: {
       back: "Zurück zur Lehre",
       title: "Steuerinzidenz und Zusatzlast",
-      lead: "Auf einem Markt wird eine Mengensteuer von t Euro je Einheit erhoben. Wer trägt sie, wie viel Aufkommen bringt sie, und was geht dabei verloren? Ändern Sie die Elastizitäten und den Steuersatz. Mit einem externen Schaden m wird die Steuer zur Lenkungssteuer.",
+      lead: "Der Staat erhebt eine Mengensteuer von t Euro je Einheit. Wer trägt die Steuerlast, wie viel Aufkommen entsteht, und wie groß ist die Zusatzlast? Ändern Sie die Elastizitäten, den Steuersatz und die statutorische Inzidenz. Mit einem externen Schaden m wird die Steuer zur Lenkungssteuer.",
       controls: "Annahmen", preset: "Fallbeispiele", results: "Ergebnis", custom: "Eigene Werte",
       group_illus: "Zahlenbeispiele", group_emp: "Empirische Beispiele",
       tasks_h: "Aufgaben", calc_h: "Rechenweg",
       tasks_intro: "Lösen Sie die Aufgaben mit dem Simulator. Laden Sie bei Bedarf die Startwerte und prüfen Sie Ihre Antwort.",
-      calc_share: "Käuferanteil = ε<sub>A</sub> / (ε<sub>A</sub> + ε<sub>N</sub>) = {es} / ({es} + {ed}) = {sb}",
-      calc_prices: "Käuferpreis = {p0} + {sb} × {t} = {pb}; Verkäuferpreis = {pb} − {t} = {ps}",
-      calc_rev: "Aufkommen = t × Menge = {t} × {q} = {rev}",
-      calc_dwl: "Zusatzlast = ½ × t × Mengenrückgang = ½ × {t} × {dq} = {dwl}",
-      calc_loss: "Wohlfahrtsverlust = ½ × |t − m| × |Menge − Q*| = ½ × {tm} × {dqs} = {loss}",
-      q_share: "Welchen Anteil der Steuer tragen die Käufer?",
-      q_pigou: "Bei welcher Steuer t bleibt kein Wohlfahrtsverlust?",
-      pp: "Prozentpunkte",
-      ed_label: "Preiselastizität der Nachfrage (Betrag)",
-      es_label: "Preiselastizität des Angebots",
-      t_label: "Steuer t (Euro je Einheit)",
-      who_label: "Wer führt die Steuer an das Finanzamt ab?",
-      who_sellers: "Verkäufer", who_buyers: "Käufer",
+      ed_label: "Preiselastizität der Nachfrage ε<sub>D</sub>",
+      es_label: "Preiselastizität des Angebots ε<sub>S</sub>",
+      t_label: "Mengensteuer t (Euro je Einheit)",
+      who_label: "Wer ist gesetzlich zur Zahlung verpflichtet (statutorische Inzidenz)?",
+      who_consumers: "Konsumenten", who_producers: "Produzenten",
       m_label: "Externer Schaden m (Euro je Einheit)",
       m_hint: "Bei m = 0 gibt es keinen externen Effekt. Mit m > 0 schadet jede gehandelte Einheit Dritten, etwa durch Emissionen.",
-      share_label: "der Steuer tragen die Käufer. Sie zahlen {db} mehr, die Verkäufer erhalten {ds} weniger.",
-      share_label_nt: "Kein Handel: Die Verteilung der Last lässt sich nicht angeben.",
-      rev_label: "Steueraufkommen: t mal Menge {q} (ohne Steuer {q0})",
-      dwl_label: "Zusatzlast, das sind {r} des Aufkommens",
-      dwl_label_nt: "Zusatzlast: Der gesamte Überschuss des Marktes geht verloren",
-      gain_label: "Wohlfahrtsänderung durch die Steuer, einschließlich des vermiedenen Schadens",
-      both_zero: "Wenn beide Elastizitäten 0 sind, ist die Verteilung der Steuerlast nicht bestimmt. Setzen Sie mindestens eine Elastizität über 0.",
-      explain_none: "Ohne Steuer liegt das Gleichgewicht in E<sub>0</sub>: Preis {p0}, Menge {q0}. Erhöhen Sie die Steuer t.",
-      explain_inc: "Die Käufer tragen {sb}, die Verkäufer {ss} der Steuer. Entscheidend ist, wer weniger elastisch reagiert, nicht wer die Steuer abführt: Wechseln Sie oben zwischen Verkäufern und Käufern, Preise und Mengen bleiben gleich. Die Zusatzlast (orange) entsteht, weil Käufe unterbleiben, die beiden Seiten genützt hätten. Sie wächst mit dem Quadrat der Steuer: Bei doppeltem t vervierfacht sie sich.",
-      explain_fixed: "Eine Seite reagiert gar nicht auf den Preis (Elastizität 0). Diese Seite trägt die ganze Steuer, die Menge bleibt gleich, und es entsteht keine Zusatzlast.",
-      explain_fixed_m: "Eine Seite reagiert gar nicht auf den Preis (Elastizität 0). Die Steuer ändert die Menge nicht und kann den externen Schaden daher nicht verringern; sie bringt nur Aufkommen.",
-      explain_notrade: "Die Steuer ist so hoch, dass kein Handel mehr stattfindet. Das Aufkommen ist null, und der gesamte Überschuss des Marktes geht verloren.",
-      explain_low: "Käufer und Verkäufer berücksichtigen den Schaden m nicht. Ohne Steuer wird {q0} gehandelt statt der sozial optimalen Menge Q* = {qs}. Bei t = {t} ist die Menge noch zu hoch; der orange Bereich ist der verbleibende Wohlfahrtsverlust. Setzen Sie t = m: Das ist die Pigou-Steuer.",
-      explain_exact: "Pigou-Steuer: t entspricht dem externen Schaden. Käufer und Verkäufer tragen jetzt die vollen sozialen Kosten, die Menge ist sozial optimal, und es bleibt kein Wohlfahrtsverlust. Die Steuer erhöht die Wohlfahrt um {g} und bringt dazu Aufkommen.",
-      explain_high: "Die Steuer ist höher als der externe Schaden. Jetzt wird weniger gehandelt als sozial optimal, und es entsteht wieder ein Wohlfahrtsverlust (orange).",
-      fig1: "Angebot und Nachfrage mit Steuer",
-      fig1_legend: "<b>N</b>: Nachfrage, <b>A</b>: Angebot, gestrichelt die um t verschobene Kurve der Seite, die die Steuer abführt. Blau und grün: Steueraufkommen, getragen von Käufern (blau) und Verkäufern (grün). Orange: Zusatzlast bzw. Wohlfahrtsverlust. Rot gepunktet: soziale Grenzkosten A + m.",
-      ax_x: "Menge", ax_y: "Preis (Euro)",
-      lD: "N", lS: "A", lDt: "N − t", lSt: "A + t", lSm: "A + m",
-      pb: "Käufer zahlen {v}", ps: "Verkäufer erhalten {v}", e0: "E₀", qstar: "Q*",
-      desc: "Diagramm: Menge auf der x-Achse, Preis auf der y-Achse. Ohne Steuer Preis {p0} und Menge {q0}. Mit Steuer zahlen Käufer {pb}, Verkäufer erhalten {ps}, Menge {q}.",
+      share_label: "der Steuerlast tragen die Konsumenten (dp/dt = {dp}). Der Konsumentenpreis steigt um {db}, der Produzentenpreis sinkt um {ds}.",
+      share_label_nt: "Kein Handel: Die Verteilung der Steuerlast lässt sich nicht angeben.",
+      rev_label: "Steueraufkommen t · x₁* (x₁* = {q}; ohne Steuer x₀* = {q0})",
+      dwl_label: "Zusatzlast (Dreieck ABC), das sind {r} des Aufkommens",
+      dwl_label_nt: "Zusatzlast: Die gesamte Konsumenten- und Produzentenrente geht verloren",
+      gain_label: "Wohlfahrtsänderung durch die Steuer, einschließlich des vermiedenen externen Schadens",
+      both_zero: "Wenn ε_D und ε_S beide 0 sind, ist die Verteilung der Steuerlast nicht bestimmt. Setzen Sie mindestens eine Elastizität ungleich 0.",
+      explain_none: "Ohne Steuer liegt das Gleichgewicht in A: p₀* = q₀* = {p0}, x₀* = {q0}. Erhöhen Sie die Steuer t.",
+      explain_inc: "Die Konsumenten tragen {sb}, die Produzenten {ss} der Steuerlast: Die unelastischere Marktseite trägt den größeren Teil. Wer gesetzlich zur Zahlung verpflichtet ist, spielt keine Rolle. Wechseln Sie oben die statutorische Inzidenz: x₁*, p₁* und q₁* bleiben gleich. Die Zusatzlast ABC (grün) entsteht, weil die Menge von x₀* auf x₁* sinkt. Sie steigt mit dem Quadrat des Steuersatzes: Bei doppeltem t vervierfacht sie sich.",
+      explain_fixed: "Eine Marktseite reagiert nicht auf den Preis (Elastizität 0). Sie trägt die ganze Steuer, die Menge ändert sich nicht, und es entsteht keine Zusatzlast.",
+      explain_fixed_m: "Eine Marktseite reagiert nicht auf den Preis (Elastizität 0). Die Steuer ändert die Menge nicht und kann den externen Schaden daher nicht verringern; sie bringt nur Aufkommen.",
+      explain_notrade: "Die Steuer ist so hoch, dass kein Handel mehr stattfindet. Das Aufkommen ist null, und die gesamte Konsumenten- und Produzentenrente geht verloren.",
+      explain_low: "Konsumenten und Produzenten berücksichtigen den Schaden m nicht. Ohne Steuer wird x₀* = {q0} gehandelt statt der sozial optimalen Menge x<sup>opt</sup> = {qs}. Bei t = {t} ist die Menge noch zu hoch; die grüne Fläche ist der verbleibende Wohlfahrtsverlust. Setzen Sie t = m: Das ist die Pigou-Steuer.",
+      explain_exact: "Pigou-Steuer: t entspricht dem externen Schaden. Konsumenten und Produzenten tragen jetzt die vollen sozialen Kosten, die Menge ist sozial optimal, und es bleibt kein Wohlfahrtsverlust. Die Steuer erhöht die Wohlfahrt um {g} und bringt dazu Aufkommen.",
+      explain_high: "Die Steuer ist höher als der externe Schaden. Jetzt wird weniger gehandelt als sozial optimal, und es entsteht wieder ein Wohlfahrtsverlust (grün).",
+      fig1: "Marktgleichgewicht mit Steuer",
+      fig1_legend: "<b>D</b>: Nachfrage, <b>S</b>: Angebot; gestrichelt die um t verschobene Kurve der Marktseite, die die Steuer zahlt. <b>A</b>: Gleichgewicht ohne Steuer; <b>B</b> und <b>C</b>: Produzenten- und Konsumentenpreis mit Steuer. Blau: Steuerlast der Konsumenten, (p₁* − p₀*) · x₁*; rot: Steuerlast der Produzenten, (q₀* − q₁*) · x₁*; zusammen das Steueraufkommen t · x₁*. Grün: Zusatzlast ABC bzw. Wohlfahrtsverlust. Lila gepunktet: soziale Grenzkosten S + m.",
+      ax_x: "Menge x", ax_y: "Preis (Euro)",
+      lD: "D", lS: "S", lDt: "D − t", lSt: "S + t", lSm: "S + m",
+      pb: "p₁* = {v}", ps: "q₁* = {v}", qopt: "x",
+      desc: "Diagramm: Menge auf der x-Achse, Preis auf der y-Achse. Ohne Steuer p₀* = {p0} und x₀* = {q0}. Mit Steuer Konsumentenpreis p₁* = {pb}, Produzentenpreis q₁* = {ps}, Menge x₁* = {q}.",
+      calc_dp: "dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>) = {es} / ({es} − ({ed})) = {dp}; dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>) = {dq}",
+      calc_prices: "p₁* = p₀* + dp/dt · t = {p0} + {dp} · {t} = {pb}; q₁* = p₁* − t = {pb} − {t} = {ps}",
+      calc_rev: "Steueraufkommen = t · x₁* = {t} · {q} = {rev}",
+      calc_dx: "dx*/dt = (x*/p) · ε<sub>D</sub> ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>) = (100/10) · ({ed} · {es}) / ({es} − ({ed})) = {dxdt}",
+      calc_dwl: "Zusatzlast ABC = −½ · dx*/dt · t² = −½ · ({dxdt}) · {t2}² = {dwl}",
+      calc_loss: "Wohlfahrtsverlust = ½ · |t − m| · |x₁* − x<sup>opt</sup>| = ½ · {tm} · {dqs} = {loss}",
+      q_share: "Welchen Anteil der Steuerlast tragen die Konsumenten (dp/dt in %)?",
+      q_pigou: "Bei welcher Steuer t bleibt kein Wohlfahrtsverlust?",
+      pp: "Prozentpunkte",
       model_h: "Das Modell",
-      model_text: "<p>Nachfrage und Angebot sind Geraden durch das Gleichgewicht ohne Steuer, Preis 10 Euro und Menge 100. Dort haben sie die gewählten Preiselastizitäten &epsilon;<sub>N</sub> und &epsilon;<sub>A</sub>. Die Steuer t treibt einen Keil zwischen den Preis, den die Käufer zahlen, und den Preis, den die Verkäufer erhalten. Der Anteil der Käufer an der Steuerlast ist</p><p class=\"formula\">&epsilon;<sub>A</sub> / (&epsilon;<sub>A</sub> + &epsilon;<sub>N</sub>)</p><p>Es trägt also die Seite mehr, die weniger elastisch reagiert. Ob die Verkäufer oder die Käufer die Steuer abführen, ändert daran nichts. Die Zusatzlast ist das Dreieck zwischen den Kurven von der neuen bis zur alten Menge (Harberger-Dreieck). Bei linearen Kurven ist sie proportional zu t<sup>2</sup>.</p><p>Mit einem externen Schaden m je Einheit liegen die sozialen Grenzkosten um m über der Angebotskurve. Ohne Eingriff wird mehr gehandelt als sozial optimal. Eine Steuer t = m (Pigou-Steuer) lässt Käufer und Verkäufer die vollen Kosten tragen und führt zur optimalen Menge. Gerade Linien sind eine Vereinfachung; bei großen Steuern hängt das Ergebnis von der Form der Kurven ab.</p>",
+      model_text: "<p>Die Konsumenten fragen D(p) nach, die Produzenten bieten S(q) an; p ist der Konsumentenpreis, q der Produzentenpreis. Mit einer Mengensteuer t gilt p = q + t, und das Gleichgewicht ist durch S(q) = D(q + t) bestimmt. Im Simulator sind beide Kurven Geraden durch das Gleichgewicht ohne Steuer A (p₀* = q₀* = 10 Euro, x₀* = 100) und haben dort die Elastizitäten ε<sub>D</sub> &lt; 0 und ε<sub>S</sub> &gt; 0. Die Inzidenz folgt aus</p><p class=\"formula\">dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>) &nbsp;&nbsp; und &nbsp;&nbsp; dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>)</p><p>Die unelastischere Marktseite trägt den größeren Teil der Steuerlast. Die Formeln sind dieselben, wenn die Produzenten gesetzlich zur Zahlung verpflichtet sind: Die ökonomische Inzidenz hängt nicht von der statutorischen Inzidenz ab. Die Zusatzlast ist das Dreieck ABC, EB = −½ · (dx*/dt) · t² mit dx*/dt = (x*/p) · ε<sub>D</sub> ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>). Bei linearen Kurven ist dx*/dt konstant, die Formeln gelten hier also für jedes t exakt.</p><p>Mit einem externen Schaden m je Einheit liegen die sozialen Grenzkosten um m über der Angebotskurve. Ohne Eingriff wird mehr gehandelt als sozial optimal. Eine Steuer t = m (Pigou-Steuer) lässt Konsumenten und Produzenten die vollen Kosten tragen und führt zur optimalen Menge.</p><p>Annahmen wie in der Vorlesung: partielles Gleichgewicht und vollkommener Wettbewerb. Bei Marktmacht kann eine Steuer zu mehr als 100 % überwälzt werden (Overshifting), und Mengen- und Wertsteuer sind nicht mehr gleichwertig; das bildet der Simulator nicht ab.</p>",
       refs_h: "Literatur"
     },
     en: {
       back: "Back to teaching",
       title: "Tax incidence and excess burden",
-      lead: "A market is subject to a per-unit tax of t euros. Who bears it, how much revenue does it raise, and what is lost? Change the elasticities and the tax. With an external damage m, the tax becomes a corrective tax.",
+      lead: "The government levies an excise tax of t euros per unit. Who bears the burden of the tax, how much revenue does it raise, and how large is the excess burden? Change the elasticities, the tax and the statutory incidence. With an external damage m, the tax becomes a corrective tax.",
       controls: "Assumptions", preset: "Cases", results: "Result", custom: "Custom values",
       group_illus: "Numerical examples", group_emp: "Empirical examples",
       tasks_h: "Tasks", calc_h: "Calculation",
       tasks_intro: "Solve the tasks with the simulator. Load the starting values if needed and check your answer.",
-      calc_share: "Buyers' share = ε<sub>S</sub> / (ε<sub>S</sub> + ε<sub>D</sub>) = {es} / ({es} + {ed}) = {sb}",
-      calc_prices: "Buyers' price = {p0} + {sb} × {t} = {pb}; sellers' price = {pb} − {t} = {ps}",
-      calc_rev: "Revenue = t × quantity = {t} × {q} = {rev}",
-      calc_dwl: "Excess burden = ½ × t × fall in quantity = ½ × {t} × {dq} = {dwl}",
-      calc_loss: "Welfare loss = ½ × |t − m| × |quantity − Q*| = ½ × {tm} × {dqs} = {loss}",
-      q_share: "What share of the tax do buyers bear?",
-      q_pigou: "At which tax t does no welfare loss remain?",
-      pp: "percentage points",
-      ed_label: "Price elasticity of demand (absolute value)",
-      es_label: "Price elasticity of supply",
-      t_label: "Tax t (euros per unit)",
-      who_label: "Who remits the tax to the tax authority?",
-      who_sellers: "Sellers", who_buyers: "Buyers",
+      ed_label: "Price elasticity of demand ε<sub>D</sub>",
+      es_label: "Price elasticity of supply ε<sub>S</sub>",
+      t_label: "Excise tax t (euros per unit)",
+      who_label: "Who is legally obliged to pay the tax (statutory incidence)?",
+      who_consumers: "Consumers", who_producers: "Producers",
       m_label: "External damage m (euros per unit)",
       m_hint: "With m = 0 there is no externality. With m > 0, each unit traded harms third parties, for example through emissions.",
-      share_label: "of the tax is borne by buyers. They pay {db} more, sellers receive {ds} less.",
-      share_label_nt: "No trade: the split of the burden is not defined.",
-      rev_label: "Tax revenue: t times quantity {q} (without tax {q0})",
-      dwl_label: "Excess burden, which is {r} of revenue",
-      dwl_label_nt: "Excess burden: the market's entire surplus is lost",
-      gain_label: "Change in welfare from the tax, including the damage avoided",
-      both_zero: "If both elasticities are 0, the split of the tax burden is not determined. Set at least one elasticity above 0.",
-      explain_none: "Without a tax the market is in equilibrium at E<sub>0</sub>: price {p0}, quantity {q0}. Raise the tax t.",
-      explain_inc: "Buyers bear {sb} of the tax, sellers {ss}. What matters is who responds less, not who remits the tax: switch between sellers and buyers above, and prices and quantities stay the same. The excess burden (orange) arises because purchases that would have benefited both sides no longer take place. It grows with the square of the tax: doubling t quadruples it.",
-      explain_fixed: "One side does not respond to the price at all (elasticity 0). That side bears the whole tax, quantity does not change, and there is no excess burden.",
-      explain_fixed_m: "One side does not respond to the price at all (elasticity 0). The tax does not change quantity and therefore cannot reduce the external damage; it only raises revenue.",
-      explain_notrade: "The tax is so high that trade stops. Revenue is zero, and the market's entire surplus is lost.",
-      explain_low: "Buyers and sellers ignore the damage m. Without a tax, {q0} is traded instead of the socially optimal quantity Q* = {qs}. At t = {t}, quantity is still too high; the orange area is the remaining welfare loss. Set t = m: this is the Pigouvian tax.",
-      explain_exact: "Pigouvian tax: t equals the external damage. Buyers and sellers now face the full social cost, quantity is socially optimal, and no welfare loss remains. The tax raises welfare by {g} and also raises revenue.",
-      explain_high: "The tax exceeds the external damage. Now less is traded than is socially optimal, and a welfare loss (orange) appears again.",
-      fig1: "Supply and demand with a tax",
-      fig1_legend: "<b>D</b>: demand, <b>S</b>: supply; dashed, the curve of the side that remits the tax, shifted by t. Blue and green: tax revenue, borne by buyers (blue) and sellers (green). Orange: excess burden or welfare loss. Red dotted: social marginal cost S + m.",
-      ax_x: "Quantity", ax_y: "Price (euros)",
+      share_label: "of the tax burden is borne by consumers (dp/dt = {dp}). The consumer price rises by {db}, the producer price falls by {ds}.",
+      share_label_nt: "No trade: the split of the tax burden is not defined.",
+      rev_label: "Tax revenue t · x₁* (x₁* = {q}; without tax x₀* = {q0})",
+      dwl_label: "Excess burden (triangle ABC), which is {r} of revenue",
+      dwl_label_nt: "Excess burden: all consumer and producer surplus is lost",
+      gain_label: "Change in welfare from the tax, including the external damage avoided",
+      both_zero: "If ε_D and ε_S are both 0, the split of the tax burden is not determined. Set at least one elasticity different from 0.",
+      explain_none: "Without a tax the market is in equilibrium at A: p₀* = q₀* = {p0}, x₀* = {q0}. Raise the tax t.",
+      explain_inc: "Consumers bear {sb} of the tax burden, producers {ss}: the less elastic side of the market bears the larger part. Who is legally obliged to pay does not matter. Switch the statutory incidence above: x₁*, p₁* and q₁* stay the same. The excess burden ABC (green) arises because quantity falls from x₀* to x₁*. It rises with the square of the tax: doubling t quadruples it.",
+      explain_fixed: "One side of the market does not respond to the price (elasticity 0). It bears the whole tax, quantity does not change, and there is no excess burden.",
+      explain_fixed_m: "One side of the market does not respond to the price (elasticity 0). The tax does not change quantity and therefore cannot reduce the external damage; it only raises revenue.",
+      explain_notrade: "The tax is so high that trade stops. Revenue is zero, and all consumer and producer surplus is lost.",
+      explain_low: "Consumers and producers ignore the damage m. Without a tax, x₀* = {q0} is traded instead of the socially optimal quantity x<sup>opt</sup> = {qs}. At t = {t}, quantity is still too high; the green area is the remaining welfare loss. Set t = m: this is the Pigouvian tax.",
+      explain_exact: "Pigouvian tax: t equals the external damage. Consumers and producers now face the full social cost, quantity is socially optimal, and no welfare loss remains. The tax raises welfare by {g} and also raises revenue.",
+      explain_high: "The tax exceeds the external damage. Now less is traded than is socially optimal, and a welfare loss (green) appears again.",
+      fig1: "Market equilibrium with a tax",
+      fig1_legend: "<b>D</b>: demand, <b>S</b>: supply; dashed, the curve of the side of the market that pays the tax, shifted by t. <b>A</b>: equilibrium without tax; <b>B</b> and <b>C</b>: producer and consumer price with tax. Blue: tax burden of consumers, (p₁* − p₀*) · x₁*; red: tax burden of producers, (q₀* − q₁*) · x₁*; together the tax revenue t · x₁*. Green: excess burden ABC or welfare loss. Purple dotted: social marginal cost S + m.",
+      ax_x: "Quantity x", ax_y: "Price (euros)",
       lD: "D", lS: "S", lDt: "D − t", lSt: "S + t", lSm: "S + m",
-      pb: "Buyers pay {v}", ps: "Sellers receive {v}", e0: "E₀", qstar: "Q*",
-      desc: "Chart: quantity on the x axis, price on the y axis. Without the tax, price {p0} and quantity {q0}. With the tax, buyers pay {pb}, sellers receive {ps}, quantity {q}.",
+      pb: "p₁* = {v}", ps: "q₁* = {v}", qopt: "x",
+      desc: "Chart: quantity on the x axis, price on the y axis. Without the tax p₀* = {p0} and x₀* = {q0}. With the tax, consumer price p₁* = {pb}, producer price q₁* = {ps}, quantity x₁* = {q}.",
+      calc_dp: "dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>) = {es} / ({es} − ({ed})) = {dp}; dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>) = {dq}",
+      calc_prices: "p₁* = p₀* + dp/dt · t = {p0} + {dp} · {t} = {pb}; q₁* = p₁* − t = {pb} − {t} = {ps}",
+      calc_rev: "Tax revenue = t · x₁* = {t} · {q} = {rev}",
+      calc_dx: "dx*/dt = (x*/p) · ε<sub>D</sub> ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>) = (100/10) · ({ed} · {es}) / ({es} − ({ed})) = {dxdt}",
+      calc_dwl: "Excess burden ABC = −½ · dx*/dt · t² = −½ · ({dxdt}) · {t2}² = {dwl}",
+      calc_loss: "Welfare loss = ½ · |t − m| · |x₁* − x<sup>opt</sup>| = ½ · {tm} · {dqs} = {loss}",
+      q_share: "What share of the tax burden do consumers bear (dp/dt in %)?",
+      q_pigou: "At which tax t does no welfare loss remain?",
+      pp: "percentage points",
       model_h: "The model",
-      model_text: "<p>Demand and supply are straight lines through the no-tax equilibrium, a price of 10 euros and a quantity of 100. There they have the chosen price elasticities &epsilon;<sub>D</sub> and &epsilon;<sub>S</sub>. The tax t drives a wedge between the price buyers pay and the price sellers receive. Buyers' share of the burden is</p><p class=\"formula\">&epsilon;<sub>S</sub> / (&epsilon;<sub>S</sub> + &epsilon;<sub>D</sub>)</p><p>So the side that responds less bears more. Whether sellers or buyers remit the tax makes no difference. The excess burden is the triangle between the curves from the new to the old quantity (the Harberger triangle). With straight lines it is proportional to t<sup>2</sup>.</p><p>With an external damage m per unit, social marginal cost lies m above the supply curve. Without intervention, more is traded than is socially optimal. A tax t = m (the Pigouvian tax) makes buyers and sellers bear the full cost and leads to the optimal quantity. Straight lines are a simplification; for large taxes the result depends on the shape of the curves.</p>",
+      model_text: "<p>Consumers demand D(p) and producers supply S(q); p is the consumer price and q the producer price. With an excise tax t, p = q + t, and the equilibrium is given by S(q) = D(q + t). In the simulator both curves are straight lines through the equilibrium without tax A (p₀* = q₀* = 10 euros, x₀* = 100) and have the elasticities ε<sub>D</sub> &lt; 0 and ε<sub>S</sub> &gt; 0 there. Incidence follows from</p><p class=\"formula\">dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>) &nbsp;&nbsp; and &nbsp;&nbsp; dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>)</p><p>The less elastic side of the market bears the larger part of the tax burden. The formulas are the same if producers are legally obliged to pay: economic incidence does not depend on statutory incidence. The excess burden is the triangle ABC, EB = −½ · (dx*/dt) · t² with dx*/dt = (x*/p) · ε<sub>D</sub> ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>). With straight lines dx*/dt is constant, so the formulas hold exactly for every t here.</p><p>With an external damage m per unit, social marginal cost lies m above the supply curve. Without intervention, more is traded than is socially optimal. A tax t = m (the Pigouvian tax) makes consumers and producers bear the full cost and leads to the optimal quantity.</p><p>Assumptions as in the lecture: partial equilibrium and perfect competition. With market power a tax can be passed on by more than 100% (overshifting), and excise and ad valorem taxes are no longer equivalent; the simulator does not show this.</p>",
       refs_h: "References"
     }
   };
@@ -180,6 +192,8 @@
     '<li>Hines, J. R. (1999). Three Sides of Harberger Triangles. <em>Journal of Economic Perspectives</em>, 13(2), 167&ndash;188. <a href="https://doi.org/10.1257/jep.13.2.167">doi:10.1257/jep.13.2.167</a></li>' +
     '<li>Pigou, A. C. (1920). <em>The Economics of Welfare</em>. London: Macmillan.</li>' +
     '</ul><h3>' + (de ? "Quellen der empirischen Beispiele" : "Sources for the empirical examples") + '</h3><ul class="notes">' +
+    '<li>Doyle, J. J., &amp; Samphantharak, K. (2008). $2.00 Gas! Studying the effects of a gas tax moratorium. <em>Journal of Public Economics</em>, 92(3&ndash;4), 869&ndash;884. <a href="https://doi.org/10.1016/j.jpubeco.2007.05.011">doi:10.1016/j.jpubeco.2007.05.011</a></li>' +
+    '<li>Evans, W. N., Ringel, J. S., &amp; Stech, D. (1999). Tobacco Taxes and Public Policy to Discourage Smoking. <em>Tax Policy and the Economy</em>, 13, 1&ndash;55. <a href="https://doi.org/10.1086/tpe.13.20061866">doi:10.1086/tpe.13.20061866</a></li>' +
     '<li>ifo Institut (2026). <a href="https://www.ifo.de/en/fuel-discount-tracker">ifo Fuel Discount Tracker</a>; ' +
     '<a href="https://www.ifo.de/en/press-release/2026-10-22/fuel-discount-passed-germany-gasoline-only-partly-diesel">Fuel Discount Passed On in Germany for Gasoline, but Only Partly for Diesel</a>, ' + (de ? "Pressemitteilung vom 22. Oktober 2026." : "press release, 22 October 2026.") + '</li>' +
     '<li>Nargis, N., Hussain, A. K. M. G., Goodchild, M., Quah, A. C. K., &amp; Fong, G. T. (2020). Tobacco industry pricing undermines tobacco tax policy: A tale from Bangladesh. <em>Preventive Medicine</em>, 132, 105991. <a href="https://doi.org/10.1016/j.ypmed.2020.105991">doi:10.1016/j.ypmed.2020.105991</a></li>' +
@@ -191,53 +205,61 @@
   /* ---------- Tasks ---------- */
 
   var TASKS = [
+    { type: "number", setup: { ed: 0.5, es: 1.5, t: 2, m: 0 }, answer: 1.5, tol: 0.01,
+      unit: { de: "Euro", en: "euros" },
+      text: { de: "Rechnen Sie zuerst ohne Simulator: ε<sub>D</sub> = −0,5, ε<sub>S</sub> = 1,5, t = 2 Euro. Um wie viel Euro <b>steigt der Konsumentenpreis</b>? Prüfen Sie Ihr Ergebnis danach im Simulator.",
+              en: "Calculate first without the simulator: ε<sub>D</sub> = −0.5, ε<sub>S</sub> = 1.5, t = 2 euros. By how many euros does the <b>consumer price rise</b>? Then check your result in the simulator." },
+      hint: { de: "dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>); die Preisänderung ist dp/dt · t.",
+              en: "dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>); the price change is dp/dt · t." },
+      ok: { de: "dp/dt = 1,5 / (1,5 − (−0,5)) = 0,75, also steigt p um 0,75 · 2 = 1,50 Euro, und q sinkt um 0,50 Euro.",
+            en: "dp/dt = 1.5 / (1.5 − (−0.5)) = 0.75, so p rises by 0.75 · 2 = 1.50 euros, and q falls by 0.50 euros." } },
     { type: "state",
-      text: { de: "Wählen Sie Elastizitäten, bei denen die <b>Verkäufer 80 %</b> der Steuer tragen (t &gt; 0, m = 0).",
-              en: "Choose elasticities at which <b>sellers bear 80%</b> of the tax (t &gt; 0, m = 0)." },
+      text: { de: "Wählen Sie ε<sub>D</sub> und ε<sub>S</sub> so, dass die <b>Produzenten 80 %</b> der Steuerlast tragen, also dq/dt = −0,8 (t &gt; 0, m = 0).",
+              en: "Choose ε<sub>D</sub> and ε<sub>S</sub> so that <b>producers bear 80%</b> of the tax burden, i.e. dq/dt = −0.8 (t &gt; 0, m = 0)." },
       check: function (S, P) { return S.valid && !S.noTrade && P.t > 0 && P.m === 0 && Math.abs(1 - S.buyerShare - 0.8) <= 0.005; },
-      hint: { de: "Die Verkäufer tragen ε<sub>N</sub> / (ε<sub>A</sub> + ε<sub>N</sub>). Die Nachfrage muss also viermal so elastisch sein wie das Angebot.",
-              en: "Sellers bear ε<sub>D</sub> / (ε<sub>S</sub> + ε<sub>D</sub>). Demand must therefore be four times as elastic as supply." },
-      ok: { de: "Die Nachfrage ist viermal so elastisch wie das Angebot, also tragen die Verkäufer vier Fünftel.",
-            en: "Demand is four times as elastic as supply, so sellers bear four fifths." } },
+      hint: { de: "dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>). Die Nachfrage muss dem Betrag nach viermal so elastisch sein wie das Angebot.",
+              en: "dq/dt = ε<sub>D</sub> / (ε<sub>S</sub> − ε<sub>D</sub>). Demand must be four times as elastic as supply in absolute terms." },
+      ok: { de: "|ε<sub>D</sub>| = 4 · ε<sub>S</sub>: Die Produzenten sind die unelastischere Marktseite und tragen vier Fünftel.",
+            en: "|ε<sub>D</sub>| = 4 · ε<sub>S</sub>: producers are the less elastic side of the market and bear four fifths." } },
     { type: "number", setup: { ed: 0.5, es: 1.5, t: 2, m: 0 }, answer: 4, tol: 0.05,
       text: { de: "Ausgangsfall: Verdoppeln Sie t von 2 auf 4. Um welchen <b>Faktor</b> steigt die Zusatzlast?",
               en: "Baseline: double t from 2 to 4. By what <b>factor</b> does the excess burden rise?" },
       hint: { de: "Lesen Sie die Zusatzlast bei t = 2 und bei t = 4 ab und teilen Sie.",
               en: "Read off the excess burden at t = 2 and at t = 4 and divide." },
-      ok: { de: "Faktor 4. Die Zusatzlast ist ½ × t × Mengenrückgang, und der Mengenrückgang wächst selbst mit t. Deshalb steigt sie mit dem Quadrat der Steuer.",
-            en: "A factor of 4. The excess burden is ½ × t × fall in quantity, and the fall in quantity itself grows with t. So it rises with the square of the tax." } },
+      ok: { de: "Faktor 4, denn EB = −½ · dx*/dt · t²: Die Zusatzlast steigt mit dem Quadrat des Steuersatzes.",
+            en: "A factor of 4, because EB = −½ · dx*/dt · t²: the excess burden rises with the square of the tax." } },
     { type: "number", setup: { ed: 0.5, es: 1.5, t: 2, m: 0 }, answer: 0, tol: 0.005,
       unit: { de: "Euro", en: "euros" },
-      text: { de: "Ausgangsfall: Wechseln Sie, wer die Steuer an das Finanzamt abführt. Um wie viel Euro ändert sich der Preis, den die Käufer insgesamt zahlen?",
-              en: "Baseline: switch who remits the tax to the tax authority. By how many euros does the total price buyers pay change?" },
-      hint: { de: "Vergleichen Sie die Angabe „Käufer zahlen“ im Diagramm vor und nach dem Wechsel.",
-              en: "Compare “Buyers pay” in the chart before and after the switch." },
-      ok: { de: "0 Euro. Eine andere Kurve verschiebt sich, aber Preise und Menge bleiben gleich. Wer die Steuer abführt, bestimmt nicht, wer sie trägt.",
-            en: "0 euros. A different curve shifts, but prices and quantity stay the same. Who remits the tax does not determine who bears it." } },
+      text: { de: "Ausgangsfall: Wechseln Sie die statutorische Inzidenz von den Konsumenten zu den Produzenten. Um wie viel Euro ändert sich der <b>Konsumentenpreis p₁*</b>?",
+              en: "Baseline: switch the statutory incidence from consumers to producers. By how many euros does the <b>consumer price p₁*</b> change?" },
+      hint: { de: "Vergleichen Sie p₁* im Diagramm vor und nach dem Wechsel.",
+              en: "Compare p₁* in the chart before and after the switch." },
+      ok: { de: "0 Euro. Statt der Nachfragekurve verschiebt sich die Angebotskurve, aber x₁*, p₁* und q₁* bleiben gleich: Die ökonomische Inzidenz hängt nicht davon ab, wer gesetzlich zahlt.",
+            en: "0 euros. The supply curve shifts instead of the demand curve, but x₁*, p₁* and q₁* stay the same: economic incidence does not depend on who is legally obliged to pay." } },
     { type: "state",
       text: { de: "Wählen Sie Werte, bei denen trotz einer Steuer t &gt; 0 <b>keine Zusatzlast</b> entsteht (m = 0).",
               en: "Choose values at which a tax t &gt; 0 causes <b>no excess burden</b> (m = 0)." },
       check: function (S, P) { return S.valid && !S.noTrade && P.t > 0 && P.m === 0 && S.k === 0; },
-      hint: { de: "Die Zusatzlast entsteht, weil die Menge sinkt. Wann sinkt sie nicht?",
-              en: "The excess burden arises because quantity falls. When does it not fall?" },
-      ok: { de: "Reagiert eine Seite gar nicht auf den Preis, bleibt die Menge gleich, und die Steuer verzerrt nichts. Diese Seite trägt dann die ganze Steuer.",
-            en: "If one side does not respond to the price at all, quantity stays the same and the tax distorts nothing. That side then bears the whole tax." } },
+      hint: { de: "Die Zusatzlast entsteht durch die Ausweichreaktion, also weil die Menge sinkt. Wann sinkt sie nicht?",
+              en: "The excess burden comes from the behavioral response, i.e. because quantity falls. When does it not fall?" },
+      ok: { de: "Ist eine Marktseite vollkommen unelastisch, etwa das Angebot, ändert sich die Menge nicht, und es gibt keine Zusatzlast. Diese Seite trägt die ganze Steuer.",
+            en: "If one side of the market is perfectly inelastic, for example supply, quantity does not change and there is no excess burden. That side bears the whole tax." } },
     { type: "number", setup: { ed: 1, es: 2, t: 2, m: 0 }, answer: 7.5, tol: 0.1,
       unit: { de: "Euro je Einheit", en: "euros per unit" },
-      text: { de: "ε<sub>N</sub> = 1, ε<sub>A</sub> = 2: Bei welcher Steuer t ist das <b>Aufkommen am größten</b>?",
-              en: "ε<sub>D</sub> = 1, ε<sub>S</sub> = 2: at which tax t is <b>revenue highest</b>?" },
-      hint: { de: "Probieren Sie verschiedene t und beobachten Sie das Aufkommen. Ein höheres t bringt mehr je Einheit, aber es werden weniger Einheiten gehandelt.",
-              en: "Try different values of t and watch revenue. A higher t raises more per unit, but fewer units are traded." },
+      text: { de: "ε<sub>D</sub> = −1, ε<sub>S</sub> = 2: Bei welcher Steuer t ist das <b>Steueraufkommen am größten</b>?",
+              en: "ε<sub>D</sub> = −1, ε<sub>S</sub> = 2: at which tax t is <b>tax revenue highest</b>?" },
+      hint: { de: "Probieren Sie verschiedene t und beobachten Sie das Aufkommen t · x₁*. Ein höheres t bringt mehr je Einheit, aber x₁* sinkt.",
+              en: "Try different values of t and watch revenue t · x₁*. A higher t raises more per unit, but x₁* falls." },
       ok: { de: "t = 7,50 Euro. Darüber sinkt das Aufkommen wieder (Laffer-Kurve), während die Zusatzlast weiter steigt.",
             en: "t = 7.50 euros. Beyond that, revenue falls again (the Laffer curve), while the excess burden keeps rising." } },
     { type: "state", setup: { ed: 0.5, es: 1.5, t: 0, m: 3 },
       text: { de: "Externer Schaden: Laden Sie die Startwerte (m = 3) und wählen Sie t so, dass <b>kein Wohlfahrtsverlust</b> bleibt.",
               en: "External damage: load the starting values (m = 3) and choose t so that <b>no welfare loss</b> remains." },
       check: function (S, P) { return S.valid && P.m > 0 && S.k > 0 && Math.abs(P.t - P.m) < 0.05; },
-      hint: { de: "Der Markt soll die sozialen Grenzkosten A + m berücksichtigen. Wie hoch muss die Steuer dafür sein?",
+      hint: { de: "Der Markt soll die sozialen Grenzkosten S + m berücksichtigen. Wie hoch muss die Steuer dafür sein?",
               en: "The market should account for social marginal cost S + m. How high must the tax be for that?" },
-      ok: { de: "Die Pigou-Steuer t = m. Käufer und Verkäufer tragen jetzt die vollen sozialen Kosten, und die Menge ist sozial optimal.",
-            en: "The Pigouvian tax t = m. Buyers and sellers now face the full social cost, and quantity is socially optimal." } }
+      ok: { de: "Die Pigou-Steuer t = m. Konsumenten und Produzenten tragen jetzt die vollen sozialen Kosten, und die Menge ist sozial optimal.",
+            en: "The Pigouvian tax t = m. Consumers and producers now face the full social cost, and quantity is socially optimal." } }
   ];
 
   /* ---------- State and DOM ---------- */
@@ -245,19 +267,22 @@
   var root = document.getElementById("ti-tool");
   if (!root) return;
   var PARAMS = ["ed", "es", "t", "m"];
-  var P = { who: "sellers" };
+  var P = { who: "consumers" };
   Object.keys(BASE).forEach(function (k) { P[k] = BASE[k]; });
   var lang = "de";
 
   function qs(id) { return document.getElementById(id); }
   function fmt(x, d) {
+    if (Math.abs(x) < 0.5 * Math.pow(10, -d)) x = 0;
     return new Intl.NumberFormat(lang === "de" ? "de-DE" : "en-US",
-      { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
+      { minimumFractionDigits: d, maximumFractionDigits: d }).format(x).replace("-", "−");
   }
   function fmtPct(x, d) { return fmt(100 * x, d) + (lang === "de" ? " %" : "%"); }
   function eur(x) { return lang === "de" ? fmt(x, 2) + " €" : "€" + fmt(x, 2); }
   function eurSigned(x) { var s = x > 0.005 ? "+" : (x < -0.005 ? "−" : ""); return s + eur(Math.abs(x)); }
   function fill(s, map) { Object.keys(map).forEach(function (k) { s = s.split("{" + k + "}").join(map[k]); }); return s; }
+  // The demand elasticity is entered with its sign (≤ 0) and stored as |ε_D|.
+  function shown(k) { return k === "ed" ? (P.ed === 0 ? 0 : -P.ed) : P[k]; }
 
   function initLang() {
     var param = null;
@@ -309,9 +334,10 @@
 
   function syncInputs() {
     PARAMS.forEach(function (k) {
-      qs(k + "-range").value = P[k];
-      qs(k + "-num").value = P[k];
+      qs(k + "-range").value = shown(k);
+      qs(k + "-num").value = shown(k);
     });
+    root.querySelectorAll('input[name="who"]').forEach(function (r) { r.checked = r.value === P.who; });
   }
 
   function bindInputs() {
@@ -322,7 +348,7 @@
           var v = parseFloat(el.value);
           if (!isFinite(v)) return;
           v = Math.min(Math.max(v, parseFloat(el.min)), parseFloat(el.max));
-          P[k] = v;
+          P[k] = k === "ed" ? Math.abs(v) : v;
           if (kind === "range") qs(k + "-num").value = v; else qs(k + "-range").value = v;
           qs("preset").value = "custom";
           updatePresetNote();
@@ -412,13 +438,13 @@
       g.appendChild(el("polygon", { points: points.map(function (p) { return sx(p[0]).toFixed(1) + "," + sy(p[1]).toFixed(1); }).join(" "), "class": cls }));
     }
 
-    // Revenue rectangle, split at the no-tax price into the buyers' and the sellers' part.
+    // Tax revenue t · x1*, split at p0* into the consumers' and the producers' burden.
     if (P.t > 0 && S.q > 0) {
       polygon([[0, P0], [S.q, P0], [S.q, S.pb], [0, S.pb]], "rev-buyers");
       polygon([[0, S.ps], [S.q, S.ps], [S.q, P0], [0, P0]], "rev-sellers");
     }
 
-    // Welfare loss relative to the social optimum: between demand and social marginal cost from Q to Q*.
+    // Welfare loss relative to the social optimum: between demand and social marginal cost from x1* to x_opt.
     if (S.k > 0 && Math.abs(S.q - S.qOpt) > 1e-6) {
       var qa = S.q, qb = S.qOpt;
       polygon([[qa, demandP(qa)], [qa, supplyP(qa, P.m)], [qb, supplyP(qb, P.m)], [qb, demandP(qb)]], "loss");
@@ -428,11 +454,11 @@
     curve("S", 0, "supply");
     if (P.m > 0) curve("S", P.m, "smc");
     if (P.t > 0) {
-      if (P.who === "sellers") curve("S", P.t, "supply shifted");
+      if (P.who === "producers") curve("S", P.t, "supply shifted");
       else curve("D", P.t, "demand shifted");
     }
 
-    // Price lines.
+    // Price lines for p1* and q1*.
     if (P.t > 0 && S.q > 0) {
       g.appendChild(el("line", { x1: sx(0), x2: sx(S.q), y1: sy(S.pb), y2: sy(S.pb), "class": "price-line" }));
       g.appendChild(el("line", { x1: sx(0), x2: sx(S.q), y1: sy(S.ps), y2: sy(S.ps), "class": "price-line" }));
@@ -441,39 +467,46 @@
     svg.appendChild(g);
 
     var labels = el("g", { "class": "labels" });
-    function curveLabel(kind, shift, text, cls, below) {
+    // Label position per curve: x where the label sits and the side of the line it goes on.
+    // Each side is chosen so that the line moves away from its label.
+    function curveLabel(kind, shift, text, cls, x0, right, below) {
       var vertical = kind === "D" ? S.b === 0 : S.d === 0;
       var x, y;
-      if (vertical) { x = Q0; y = kind === "D" ? 1 : ymax - 1; }
+      if (vertical) { x = Q0; y = kind === "D" ? 1 : ymax - 1; right = true; below = false; }
       else {
-        x = 128;
-        y = kind === "D" ? demandP(x, shift) : supplyP(x, shift);
-        // Keep the label inside the plot: move along the curve if it leaves the frame.
+        x = x0;
         var f = kind === "D" ? demandP : supplyP;
+        y = f(x, shift);
+        // Keep the label inside the plot: move along the curve if it leaves the frame.
         for (var i = 0; i < 60 && (y < 0.8 || y > ymax - 0.8); i++) { x -= 2; y = f(x, shift); }
       }
-      // Demand falls to the right, supply rises: put the label on the side where the line moves away from it.
-      // The shifted demand curve lies below demand, so its label goes below the line, to the left.
-      var right = (kind === "D" || vertical) && !below;
       labels.appendChild(el("text", { x: sx(x) + (right ? 6 : -6), y: sy(y) + (below ? 17 : -7), "text-anchor": right ? "start" : "end", "class": "curve-label " + cls }, text));
     }
-    curveLabel("D", 0, dict.lD, "demand");
-    curveLabel("S", 0, dict.lS, "supply");
+    curveLabel("D", 0, dict.lD, "demand", 128, true, false);
+    curveLabel("S", 0, dict.lS, "supply", 128, true, true);
     if (P.t > 0) {
-      if (P.who === "sellers") curveLabel("S", P.t, dict.lSt, "supply");
-      else curveLabel("D", P.t, dict.lDt, "demand", true);
+      if (P.who === "producers") curveLabel("S", P.t, dict.lSt, "supply", 108, true, true);
+      else curveLabel("D", P.t, dict.lDt, "demand", 114, false, true);
     }
-    if (P.m > 0) curveLabel("S", P.m, dict.lSm, "smc");
+    if (P.m > 0) curveLabel("S", P.m, dict.lSm, "smc", 128, false, false);
 
-    labels.appendChild(el("circle", { cx: sx(Q0), cy: sy(P0), r: 4.5, "class": "pt ref" }));
-    labels.appendChild(el("text", { x: sx(Q0) + 8, y: sy(P0) + 4, "class": "pt-label" }, dict.e0));
+    function point(x, y, name, dx, dy, anchor) {
+      labels.appendChild(el("circle", { cx: sx(x), cy: sy(y), r: 4.5, "class": "pt ref" }));
+      labels.appendChild(el("text", { x: sx(x) + dx, y: sy(y) + dy, "text-anchor": anchor || "start", "class": "pt-label" }, name));
+    }
+    point(Q0, P0, "A", 9, 5);
     if (P.t > 0 && S.q > 0) {
+      point(S.q, S.ps, "B", -7, 15, "end");
+      point(S.q, S.pb, "C", -7, -7, "end");
       labels.appendChild(el("text", { x: box.l + 6, y: sy(S.pb) - 5, "class": "note-label" }, fill(dict.pb, { v: eur(S.pb) })));
       labels.appendChild(el("text", { x: box.l + 6, y: sy(S.ps) + 14, "class": "note-label" }, fill(dict.ps, { v: eur(S.ps) })));
     }
     if (P.m > 0 && S.k > 0) {
       labels.appendChild(el("line", { x1: sx(S.qOpt), x2: sx(S.qOpt), y1: sy(0), y2: sy(0) + 6, "class": "axis" }));
-      labels.appendChild(el("text", { x: sx(S.qOpt), y: box.b - 6, "text-anchor": "middle", "class": "note-label strong" }, dict.qstar));
+      var lab = el("text", { x: sx(S.qOpt), y: box.b - 6, "text-anchor": "middle", "class": "note-label strong" }, dict.qopt);
+      var sup = el("tspan", { "baseline-shift": "super", "font-size": "75%" }, "opt");
+      lab.appendChild(sup);
+      labels.appendChild(lab);
     }
     svg.appendChild(labels);
 
@@ -503,7 +536,7 @@
       qs("kpi-share-label").textContent = dict.share_label_nt;
     } else {
       qs("kpi-share").textContent = fmtPct(S.buyerShare, 1);
-      qs("kpi-share-label").textContent = fill(dict.share_label, { db: eur(S.pb - P0), ds: eur(P0 - S.ps) });
+      qs("kpi-share-label").textContent = fill(dict.share_label, { dp: fmt(S.buyerShare, 2), db: eur(S.pb - P0), ds: eur(P0 - S.ps) });
     }
     qs("kpi-rev").textContent = eur(S.rev);
     qs("kpi-rev-label").textContent = fill(dict.rev_label, { q: fmt(S.q, 1), q0: fmt(Q0, 0) });
@@ -567,11 +600,12 @@
     if (!S.valid || S.noTrade || P.t <= 0) { box.hidden = true; return; }
     box.hidden = false;
     var map = {
-      es: fmt(P.es, 2), ed: fmt(P.ed, 2), sb: fmtPct(S.buyerShare, 1), p0: eur(P0), t: eur(P.t),
-      pb: eur(S.pb), ps: eur(S.ps), q: fmt(S.q, 2), rev: eur(S.rev), dq: fmt(Q0 - S.q, 2), dwl: eur(S.loss),
+      es: fmt(P.es, 2), ed: fmt(-P.ed, 2), dp: fmt(S.buyerShare, 2), dq: fmt(S.buyerShare - 1, 2),
+      p0: eur(P0), t: eur(P.t), t2: fmt(P.t, 2), pb: eur(S.pb), ps: eur(S.ps), q: fmt(S.q, 2), rev: eur(S.rev),
+      dxdt: fmt(-S.k, 2), dwl: eur(S.loss),
       tm: eur(Math.abs(P.t - P.m)), dqs: fmt(Math.abs(S.q - S.qOpt), 2), loss: eur(S.loss)
     };
-    var lines = [dict.calc_share, dict.calc_prices, dict.calc_rev, P.m > 0 ? dict.calc_loss : dict.calc_dwl];
+    var lines = [dict.calc_dp, dict.calc_prices, dict.calc_rev, dict.calc_dx, P.m > 0 ? dict.calc_loss : dict.calc_dwl];
     qs("calc-lines").innerHTML = lines.map(function (l) { return "<p>" + fill(l, map) + "</p>"; }).join("");
   }
 
