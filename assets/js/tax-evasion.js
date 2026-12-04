@@ -50,7 +50,7 @@
     { id: "lecture", set: LECTURE,
       name: { de: "Beispiel aus der Vorlesung", en: "Lecture example" },
       note: { de: "p = 0,35, θ = 1, t = 0,3, Y = 10, ρ = 1: das Zahlenbeispiel aus Vorlesung 4 der Finanzwissenschaftlichen Steuerlehre. Die Vorlesung rechnet mit U = ln(Y − 2); mit Existenzminimum c = 2 (unter „Für Fortgeschrittene“) ergibt sich ihr Optimum mit 50 %.",
-              en: "p = 0.35, θ = 1, t = 0.3, Y = 10, ρ = 1: the worked example from lecture 4 of my public finance course. The lecture uses U = ln(Y − 2); with subsistence level c = 2 (under “Advanced”) you get its optimum of 50%." } },
+              en: "p = 0.35, θ = 1, t = 0.3, Y = 10, ρ = 1: the worked example from lecture 4 of my public economics course. The lecture uses U = ln(Y − 2); with subsistence level c = 2 (under “Advanced”) you get its optimum of 50%." } },
     { id: "de", set: { p: 0.016, theta: 0.18 },
       name: { de: "Deutschland", en: "Germany" },
       note: { de: "p = 1,6 %: Prüfungsquote der Betriebsprüfung 2024 (Kleinstbetriebe 0,7 %). θ = 0,18: Hinterziehungszinsen von 0,5 % pro Monat bei Entdeckung nach drei Jahren. Geld- oder Freiheitsstrafe kommt hinzu, θ ist also eine Untergrenze.",
