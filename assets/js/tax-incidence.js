@@ -42,8 +42,8 @@
   var PRESETS = [
     { id: "base", set: BASE,
       name: { de: "Ausgangsfall", en: "Baseline" },
-      note: { de: "Die Nachfrage reagiert schwächer auf den Preis als das Angebot. Alle Fälle sind Zahlenbeispiele zur Veranschaulichung, keine Schätzwerte.",
-              en: "Demand responds less to the price than supply. All cases are numerical examples for illustration, not estimates." } },
+      note: { de: "Die Nachfrage reagiert schwächer auf den Preis als das Angebot. Die Zahlenbeispiele dienen der Veranschaulichung; die empirischen Beispiele stützen sich auf Studien.",
+              en: "Demand responds less to the price than supply. The numerical examples are for illustration; the empirical examples draw on studies." } },
     { id: "equal", set: { ed: 1, es: 1, t: 2, m: 0 },
       name: { de: "Gleich elastisch", en: "Equal elasticities" },
       note: { de: "Beide Seiten reagieren gleich stark: Käufer und Verkäufer tragen je die Hälfte.",
@@ -59,7 +59,19 @@
     { id: "pigou", set: { ed: 0.5, es: 1.5, t: 0, m: 3 },
       name: { de: "Externer Schaden (Lenkungssteuer)", en: "External damage (corrective tax)" },
       note: { de: "Jede Einheit verursacht einen Schaden von 3 Euro bei Dritten. Erhöhen Sie t schrittweise bis 3 und darüber hinaus.",
-              en: "Each unit causes damage of 3 euros to third parties. Raise t step by step to 3 and beyond." } }
+              en: "Each unit causes damage of 3 euros to third parties. Raise t step by step to 3 and beyond." } },
+    { id: "de_fuel", group: "emp", set: { ed: 0.3, es: 1.4, t: 0.8, m: 0 },
+      name: { de: "Deutschland: Tankrabatt 2026 (Diesel)", en: "Germany: fuel tax cut 2026 (diesel)" },
+      note: { de: "Seit dem 1. Oktober 2026 ist die Energiesteuer auf Kraftstoffe gesenkt, mit Mehrwertsteuer um rund 17 Cent je Liter. Nach dem ifo-Tankrabatt-Tracker kamen bei Diesel im Oktober rund 14 der 17 Cent an (82 %), bei Super E5 zuletzt die vollen 17 Cent. Die Elastizitäten sind so gewählt, dass die Käufer 82 % tragen; ihre Höhe ist nicht geschätzt. t = 0,8 entspricht etwa 17 Cent bei einem Literpreis von gut 2 Euro. Eine Steuersenkung wirkt im Modell spiegelbildlich. Zur Diskussion: Liegt die unvollständige Weitergabe an einem elastischen Angebot oder an Marktmacht der Tankstellen?",
+              en: "Since 1 October 2026, Germany has cut the energy tax on motor fuels, by about 17 cents per litre including VAT. According to the ifo fuel discount tracker, about 14 of the 17 cents reached diesel buyers in October (82%), and the full 17 cents reached buyers of E5 petrol in the latest week. The elasticities are set so that buyers bear 82%; their levels are not estimates. t = 0.8 corresponds to about 17 cents at a price of just over 2 euros per litre. In the model, a tax cut is the mirror image of a tax increase. For discussion: is incomplete pass-through due to elastic supply or to the market power of petrol stations?" } },
+    { id: "bd_cig", group: "emp", set: { ed: 0.17, es: 3, t: 2, m: 0 },
+      name: { de: "Bangladesch: günstige Zigaretten", en: "Bangladesh: low-price cigarettes" },
+      note: { de: "Die Elastizität der Nachfrage von 0,17 ist die geschätzte Gesamtelastizität des Konsums günstiger Zigaretten in Bangladesch (Shimul, Hussain & Nargis 2024, ITC-Befragungen 2009–2015). Für das Angebot gibt es keine Schätzung; es ist hier elastisch angenommen (3), wie in Simulationen, die volle Überwälzung unterstellen. Weil die Nachfrage so unelastisch ist, tragen die Käufer fast die ganze Steuer, und die Zusatzlast bleibt klein. In Bangladesch hängt der Steuersatz von der Preisstufe ab; bei teuren Marken lagen die Marktpreise über den behördlich empfohlenen Preisen, günstige Marken blieben relativ billig (Nargis et al. 2020). Das kann ein Modell mit einem einzigen Markt nicht abbilden.",
+              en: "The demand elasticity of 0.17 is the estimated total elasticity of consumption of low-price cigarettes in Bangladesh (Shimul, Hussain & Nargis 2024, ITC surveys 2009–2015). There is no estimate for supply; it is assumed elastic here (3), as in simulations that assume full pass-through. Because demand is so inelastic, buyers bear almost the whole tax and the excess burden stays small. In Bangladesh the tax rate depends on the price tier; for high-price brands, market prices were above the government's recommended prices, while low-price brands stayed relatively cheap (Nargis et al. 2020). A model with a single market cannot capture this." } },
+    { id: "za_ssb", group: "emp", set: { ed: 1, es: 2.1, t: 1, m: 0 },
+      name: { de: "Südafrika: Zuckerabgabe auf Softdrinks", en: "South Africa: sugar levy on soft drinks" },
+      note: { de: "Seit April 2018 erhebt Südafrika die Health Promotion Levy: 0,021 Rand je Gramm Zucker oberhalb von 4 g je 100 ml. Stacey et al. (2019) schätzen, dass bei zuckerreichen kohlensäurehaltigen Getränken rund 68 % der Abgabe an die Käufer weitergegeben wurden, bei Gebinden unter 400 ml etwa 100 %, bei größeren nur 51 bis 56 %. Die Elastizitäten sind so gewählt, dass die Käufer 68 % tragen; ihre Höhe ist nicht geschätzt, und t ist zur Veranschaulichung gesetzt. Frage: Welche Elastizitäten passen zu den kleinen Gebinden?",
+              en: "Since April 2018, South Africa has levied the Health Promotion Levy: 0.021 rand per gram of sugar above 4 g per 100 ml. Stacey et al. (2019) estimate that about 68% of the levy on high-sugar carbonated drinks was passed on to buyers: about 100% for containers under 400 ml, but only 51 to 56% for larger ones. The elasticities are set so that buyers bear 68%; their levels are not estimates, and t is set for illustration. Question: which elasticities fit the small containers?" } }
   ];
 
   var T = {
@@ -68,6 +80,7 @@
       title: "Steuerinzidenz und Zusatzlast",
       lead: "Auf einem Markt wird eine Mengensteuer von t Euro je Einheit erhoben. Wer trägt sie, wie viel Aufkommen bringt sie, und was geht dabei verloren? Ändern Sie die Elastizitäten und den Steuersatz. Mit einem externen Schaden m wird die Steuer zur Lenkungssteuer.",
       controls: "Annahmen", preset: "Fallbeispiele", results: "Ergebnis", custom: "Eigene Werte",
+      group_illus: "Zahlenbeispiele", group_emp: "Empirische Beispiele",
       ed_label: "Preiselastizität der Nachfrage (Betrag)",
       es_label: "Preiselastizität des Angebots",
       t_label: "Steuer t (Euro je Einheit)",
@@ -105,6 +118,7 @@
       title: "Tax incidence and excess burden",
       lead: "A market is subject to a per-unit tax of t euros. Who bears it, how much revenue does it raise, and what is lost? Change the elasticities and the tax. With an external damage m, the tax becomes a corrective tax.",
       controls: "Assumptions", preset: "Cases", results: "Result", custom: "Custom values",
+      group_illus: "Numerical examples", group_emp: "Empirical examples",
       ed_label: "Price elasticity of demand (absolute value)",
       es_label: "Price elasticity of supply",
       t_label: "Tax t (euros per unit)",
@@ -139,11 +153,20 @@
     }
   };
 
-  var REFS = '<ul class="notes">' +
+  function refsHTML(lang) {
+    var de = lang === "de";
+    return '<ul class="notes">' +
     '<li>Fullerton, D., &amp; Metcalf, G. E. (2002). Tax incidence. In A. J. Auerbach &amp; M. Feldstein (Eds.), <em>Handbook of Public Economics</em>, Vol. 4, 1787&ndash;1872. <a href="https://doi.org/10.1016/S1573-4420(02)80005-2">doi:10.1016/S1573-4420(02)80005-2</a></li>' +
     '<li>Hines, J. R. (1999). Three Sides of Harberger Triangles. <em>Journal of Economic Perspectives</em>, 13(2), 167&ndash;188. <a href="https://doi.org/10.1257/jep.13.2.167">doi:10.1257/jep.13.2.167</a></li>' +
     '<li>Pigou, A. C. (1920). <em>The Economics of Welfare</em>. London: Macmillan.</li>' +
+    '</ul><h3>' + (de ? "Quellen der empirischen Beispiele" : "Sources for the empirical examples") + '</h3><ul class="notes">' +
+    '<li>ifo Institut (2026). <a href="https://www.ifo.de/en/fuel-discount-tracker">ifo Fuel Discount Tracker</a>; ' +
+    '<a href="https://www.ifo.de/en/press-release/2026-10-22/fuel-discount-passed-germany-gasoline-only-partly-diesel">Fuel Discount Passed On in Germany for Gasoline, but Only Partly for Diesel</a>, ' + (de ? "Pressemitteilung vom 22. Oktober 2026." : "press release, 22 October 2026.") + '</li>' +
+    '<li>Nargis, N., Hussain, A. K. M. G., Goodchild, M., Quah, A. C. K., &amp; Fong, G. T. (2020). Tobacco industry pricing undermines tobacco tax policy: A tale from Bangladesh. <em>Preventive Medicine</em>, 132, 105991. <a href="https://doi.org/10.1016/j.ypmed.2020.105991">doi:10.1016/j.ypmed.2020.105991</a></li>' +
+    '<li>Shimul, S. N., Hussain, A. K. M. G., &amp; Nargis, N. (2024). Estimating own-price and cross-price elasticity of cigarette consumption by price tiers in Bangladesh. <em>Tobacco Control</em>, 33(Suppl 2), s44&ndash;s50. <a href="https://doi.org/10.1136/tc-2022-057679">doi:10.1136/tc-2022-057679</a></li>' +
+    '<li>Stacey, N., Mudara, C., Ng, S. W., van Walbeek, C., Hofman, K., &amp; Edoka, I. (2019). Sugar-based beverage taxes and beverage prices: Evidence from South Africa\'s Health Promotion Levy. <em>Social Science &amp; Medicine</em>, 238, 112465. <a href="https://doi.org/10.1016/j.socscimed.2019.112465">doi:10.1016/j.socscimed.2019.112465</a></li>' +
     '</ul>';
+  }
 
   /* ---------- State and DOM ---------- */
 
@@ -181,7 +204,7 @@
     });
     root.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-html");
-      if (key === "refs_text") el.innerHTML = REFS;
+      if (key === "refs_text") el.innerHTML = refsHTML(lang);
       else if (dict[key] !== undefined) el.innerHTML = dict[key];
     });
     root.querySelectorAll(".lang-toggle button").forEach(function (b) {
@@ -189,10 +212,13 @@
     });
     var sel = qs("preset"), cur = sel.value || "base";
     sel.innerHTML = "";
+    var groups = { illus: document.createElement("optgroup"), emp: document.createElement("optgroup") };
+    groups.illus.label = dict.group_illus; groups.emp.label = dict.group_emp;
     PRESETS.forEach(function (pr) {
       var o = document.createElement("option");
-      o.value = pr.id; o.textContent = pr.name[lang]; sel.appendChild(o);
+      o.value = pr.id; o.textContent = pr.name[lang]; groups[pr.group || "illus"].appendChild(o);
     });
+    sel.appendChild(groups.illus); sel.appendChild(groups.emp);
     var custom = document.createElement("option");
     custom.value = "custom"; custom.textContent = dict.custom;
     sel.appendChild(custom);
