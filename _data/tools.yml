@@ -24,8 +24,8 @@
   courses:
     - name: Social Security and Taxation I
   languages: English
-- title: Rationale Sucht nach Becker und Murphy
-  url: /teaching/tools/rational-addiction/
+- title: Rational addiction, step by step
+  url: /teaching/tools/rational-addiction/en/
   image: /assets/img/tools/rational-addiction.svg
   description: "Becker and Murphy's model of rational addiction in four steps with a small simulation each, following the lecture: addiction capital as a bathtub, the tipping point between abstinence and addiction, how taxes, depreciation and income move it, and why an announced tobacco tax lowers consumption before it takes effect."
   courses:
