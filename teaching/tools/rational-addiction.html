@@ -1,0 +1,264 @@
+---
+layout: default
+title: Rationale Sucht nach Becker und Murphy
+seo_title: "Rationale Sucht nach Becker und Murphy, Schritt für Schritt | Christoph Kronenberg"
+permalink: /teaching/tools/rational-addiction/
+show_title: false
+wide: true
+description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Schritten mit je einer kleinen Simulation, von der Badewanne des Suchtkapitals über den Kipppunkt bis zu angekündigten Tabaksteuern.
+---
+
+<div class="tool bunch" id="ra-tool" lang="de">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools">Zurück zur Lehre</a></p>
+
+<div class="tool-head">
+  <h1>Rationale Sucht: das Modell von Becker und Murphy</h1>
+</div>
+
+<div class="tool-notes">
+<p class="tool-lead">Becker und Murphy (1988) modellieren Sucht als vorausschauende, rationale Entscheidung. Den Genuss eines Suchtguts muss man lernen: Wer konsumiert, baut Suchtkapital auf, und wer mehr Suchtkapital hat, will mehr konsumieren. Diese Seite entwickelt das Modell aus Vorlesung 3 in vier Schritten. Jeder Schritt hat eine kleine Simulation; bewegen Sie die Regler und folgen Sie den Vorschlägen darunter.</p>
+<h2>Drei Begriffe vorab</h2>
+<ul>
+  <li><b>Suchtkapital s:</b> wie stark man sich an ein Gut gewöhnt hat. Es wächst durch Konsum und baut sich mit der Zeit ab, wie Wasser in einer Badewanne.</li>
+  <li><b>Ruhepunkt (Gleichgewicht):</b> ein Zustand, der sich von selbst nicht mehr ändert.</li>
+  <li><b>Stabil oder instabil:</b> Zu einem stabilen Ruhepunkt kehrt man nach einer kleinen Störung zurück (Mulde). Von einem instabilen entfernt man sich (Kuppe).</li>
+</ul>
+<p>Anna und Ben haben gleiche Vorlieben und gleiches Einkommen. Anna raucht auf ein paar Partys mit, Ben raucht in der Prüfungsphase viel. Wird einer von beiden abhängig, und warum?</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s1-h">
+<div class="tool-notes">
+<h2 id="s1-h">1. Suchtkapital füllt sich wie eine Badewanne</h2>
+<p>Was man raucht, fließt zu; jede Periode fließt der Anteil δ des Suchtkapitals ab:</p>
+<p class="formula">s<sub>t+1</sub> = (1 − δ) · s<sub>t</sub> + c<sub>t</sub></p>
+<p>Der Wasserstand bleibt gleich, wenn Zufluss und Abfluss gleich sind: c = δ · s. Bei festem Konsum c strebt das Suchtkapital deshalb zum Ruhepunkt c / δ, von unten wie von oben.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w1-c-range">Konsum pro Periode, c</label>
+      <div class="slider-row">
+        <input type="range" id="w1-c-range" min="0" max="4" step="0.1" value="2">
+        <input type="number" id="w1-c-num" min="0" max="4" step="0.1" value="2" aria-label="Konsum pro Periode">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-d-range">Abbaurate δ</label>
+      <div class="slider-row">
+        <input type="range" id="w1-d-range" min="0.1" max="1" step="0.05" value="0.5">
+        <input type="number" id="w1-d-num" min="0.1" max="1" step="0.05" value="0.5" aria-label="Abbaurate">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-s-range">Suchtkapital am Anfang</label>
+      <div class="slider-row">
+        <input type="range" id="w1-s-range" min="0" max="8" step="0.1" value="0">
+        <input type="number" id="w1-s-num" min="0" max="8" step="0.1" value="0" aria-label="Suchtkapital am Anfang">
+      </div>
+    </div>
+    <label class="bu-check"><input type="checkbox" id="w1-stop" checked> Ben hört auf zu rauchen</label>
+    <div class="slider">
+      <label for="w1-T-range">… ab Periode</label>
+      <div class="slider-row">
+        <input type="range" id="w1-T-range" min="1" max="19" step="1" value="6">
+        <input type="number" id="w1-T-num" min="1" max="19" step="1" value="6" aria-label="Periode, ab der Ben aufhört">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w1-rp">–</span><span class="kpi-label" id="w1-rp-label">Ruhepunkt c / δ</span></div>
+      <div class="kpi"><span class="kpi-value" id="w1-flow">–</span><span class="kpi-label" id="w1-flow-label">Zufluss / Abfluss am Anfang</span></div>
+    </div>
+    <p class="explain" id="w1-out" aria-live="polite"></p>
+    <figure class="plot">
+      <svg id="w1-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w1-desc"><desc id="w1-desc"></desc></svg>
+      <p class="legend">Punkte: Suchtkapital in jeder Periode. Gestrichelt: Ruhepunkt c / δ. Grau hinterlegt: Perioden ohne Konsum.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Probieren Sie</h3>
+<ul class="bu-try">
+  <li>Abstimmung 1 aus der Vorlesung: Setzen Sie das Suchtkapital am Anfang auf 6 und schalten Sie „Ben hört auf“ aus. Der Abfluss (3) ist größer als der Zufluss (2), also sinkt s, bis es bei 4 ankommt.</li>
+  <li>Verdoppeln Sie c: Der Ruhepunkt verdoppelt sich.</li>
+  <li>Erhöhen Sie δ: Der Ruhepunkt sinkt, und das Suchtkapital erreicht ihn schneller.</li>
+  <li>Hört Ben auf, halbiert sich s bei δ = 0,5 jede Periode.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s2-h">
+<div class="tool-notes">
+<h2 id="s2-h">2. Mehr Suchtkapital, mehr Konsum: der Kipppunkt</h2>
+<p>„Abhängig machend“ heißt: Vergangener Konsum erhöht den heutigen, ∂c<sub>t</sub>/∂s<sub>t</sub> &gt; 0. Wer mehr Suchtkapital mitbringt, raucht mehr; die blaue Kurve c(s) steigt, flacht aber ab. Unter der Schwelle s<sup>0</sup> wird nicht geraucht, denn Genuss muss man erst lernen. Konsum füllt die Wanne, und eine vollere Wanne erhöht den Konsum: Beides verstärkt sich gegenseitig.</p>
+<p>Das Phasendiagramm vergleicht für jedes s den Zufluss c(s) mit dem Abfluss δ · s. Liegt die Kurve über der Geraden, wächst s; liegt sie darunter, schrumpft s. Die Schnittpunkte sind die Ruhepunkte: Abstinenz 0 und Sucht-Gleichgewicht S sind stabil, der Kipppunkt K dazwischen ist instabil. Anna und Ben starten bei 0 und erleben einen Anstoß von außen: Einige Perioden lang rauchen sie zusätzlich.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <p class="ra-buttons"><button type="button" class="btn btn-secondary" id="w2-anna">Anna: ein paar Partys</button> <button type="button" class="btn btn-secondary" id="w2-ben">Ben: Prüfungsphase</button></p>
+    <div class="slider">
+      <label for="w2-e-range">Zusätzlicher Konsum pro Periode während des Anstoßes</label>
+      <div class="slider-row">
+        <input type="range" id="w2-e-range" min="0" max="2" step="0.05" value="1">
+        <input type="number" id="w2-e-num" min="0" max="2" step="0.05" value="1" aria-label="Zusätzlicher Konsum pro Periode">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w2-T-range">Dauer des Anstoßes (Perioden)</label>
+      <div class="slider-row">
+        <input type="range" id="w2-T-range" min="0" max="10" step="1" value="3">
+        <input type="number" id="w2-T-num" min="0" max="10" step="1" value="3" aria-label="Dauer des Anstoßes in Perioden">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <p class="explain" id="w2-out" aria-live="polite"></p>
+    <figure class="plot">
+      <svg id="w2-phase" viewBox="0 0 520 350" role="img" aria-labelledby="w2-desc"><desc id="w2-desc"></desc></svg>
+      <p class="legend">Phasendiagramm. Blau: Zufluss c(s), so viel raucht man bei Suchtkapital s. Grau: Abfluss δ · s mit δ = 0,75 wie in der Vorlesung. Schwarz: stabile Ruhepunkte 0 und S; rot und hohl: Kipppunkt K.</p>
+    </figure>
+    <figure class="plot">
+      <svg id="w2-time" viewBox="0 0 520 280" role="img" aria-labelledby="w2-tdesc"><desc id="w2-tdesc"></desc></svg>
+      <p class="legend">Suchtkapital über die Zeit. Grau hinterlegt: Perioden mit Anstoß.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Probieren Sie</h3>
+<ul class="bu-try">
+  <li>Klicken Sie auf „Anna“ und dann auf „Ben“: gleiche Vorlieben, andere Vorgeschichte. Anna bleibt unter K und kehrt zur Abstinenz zurück. Ben überschreitet K und rutscht bis S (Abstimmung 2).</li>
+  <li>Setzen Sie die Dauer auf 1 und suchen Sie den kleinsten Anstoß, der abhängig macht. Er liegt knapp über K.</li>
+  <li>Ein kleiner, aber langer Anstoß: Bei 0,3 pro Periode reicht auch die längste Dauer nicht, bei 0,7 genügen schon zwei Perioden.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s3-h">
+<div class="tool-notes">
+<h2 id="s3-h">3. Steuern, schnellerer Abbau und Einkommen verschieben K und S</h2>
+<p>Preise und Einkommen bestimmen die Lage der Zufluss-Kurve; hier steht A für ihre Höhe. Eine Tabaksteuer senkt die Kurve: Bei jedem Suchtkapital wird weniger gekauft. Mehr Einkommen hebt sie. Ein schnellerer Abbau, hypothetisch etwa durch eine Therapie, macht die Abfluss-Gerade steiler. Die Fallbeispiele verwenden die Werte aus der Vorlesung.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <p class="ra-buttons"><button type="button" class="btn btn-secondary" id="w3-base">Ausgangslage</button> <button type="button" class="btn btn-secondary" id="w3-tax">Tabaksteuer</button> <button type="button" class="btn btn-secondary" id="w3-dep">Schnellerer Abbau</button> <button type="button" class="btn btn-secondary" id="w3-inc">Mehr Einkommen</button></p>
+    <div class="slider">
+      <label for="w3-A-range">Höhe der Zufluss-Kurve A (sinkt mit dem Preis, steigt mit dem Einkommen)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-A-range" min="1.5" max="4.5" step="0.05" value="3.4">
+        <input type="number" id="w3-A-num" min="1.5" max="4.5" step="0.05" value="3.4" aria-label="Höhe der Zufluss-Kurve">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-d-range">Abbaurate δ (Steigung der Abfluss-Geraden)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-d-range" min="0.4" max="1" step="0.01" value="0.75">
+        <input type="number" id="w3-d-num" min="0.4" max="1" step="0.01" value="0.75" aria-label="Abbaurate">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w3-K">–</span><span class="kpi-label" id="w3-K-label">Kipppunkt K: vorher → jetzt</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-S">–</span><span class="kpi-label" id="w3-S-label">Sucht-Gleichgewicht S: vorher → jetzt</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-c">–</span><span class="kpi-label" id="w3-c-label">Konsum im Sucht-Gleichgewicht: vorher → jetzt</span></div>
+    </div>
+    <p class="explain" id="w3-out" aria-live="polite"></p>
+    <figure class="plot">
+      <svg id="w3-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w3-desc"><desc id="w3-desc"></desc></svg>
+      <p class="legend">Blass: Ausgangslage. Kräftig: mit den gewählten Werten. Rot und hohl: Kipppunkt K; schwarz: stabile Ruhepunkte.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Probieren Sie</h3>
+<ul class="bu-try">
+  <li>Abstimmung 3: Klicken Sie auf „Tabaksteuer“. K steigt und S sinkt: Abhängige rauchen weniger, und man wird seltener abhängig. Wer knapp über dem alten K lag, liegt jetzt darunter und kommt von selbst heraus.</li>
+  <li>„Schnellerer Abbau“ wirkt wie die Steuer, „Mehr Einkommen“ umgekehrt.</li>
+  <li>Senken Sie A weiter. Unterhalb von etwa A = 2,2 liegt die Kurve überall unter der Geraden: K und S verschwinden, und nur die Abstinenz bleibt.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s4-h">
+<div class="tool-notes">
+<h2 id="s4-h">4. Vorausschau: angekündigte Steuern, kurz- und langfristige Wirkung</h2>
+<p>Das Phasendiagramm sähe für einen kurzsichtigen Raucher genauso aus. Rationale Sucht heißt aber Gewohnheit <em>und</em> Vorausschau, und Vorausschau zeigt sich erst bei angekündigten Preisen. Dafür genügt eine lineare Vereinfachung, wie sie Becker, Grossman und Murphy (1994) schätzen. Der heutige Konsum hängt vom gestrigen und vom morgigen Konsum und vom heutigen Preis ab:</p>
+<p class="formula">c<sub>t</sub> = θ · c<sub>t−1</sub> + β · θ · c<sub>t+1</sub> − γ · p<sub>t</sub></p>
+<p>θ misst die Stärke der Gewohnheit, β = 0,9 ist der Diskontfaktor, und die direkte Preiswirkung γ ist auf 1 normiert. Weil weniger Konsum morgen auch heute weniger Konsum attraktiv macht, senkt eine angekündigte Steuer den Konsum schon vor ihrem Inkrafttreten. Zum Vergleich ein kurzsichtiger Raucher, der nur auf gestrigen Konsum und heutigen Preis reagiert, c<sub>t</sub> = θ(1 + β) · c<sub>t−1</sub> − γ · p<sub>t</sub>, mit derselben langfristigen Wirkung. Die Zahlen sind illustrativ.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w4-th-range">Stärke der Gewohnheit θ</label>
+      <div class="slider-row">
+        <input type="range" id="w4-th-range" min="0" max="0.45" step="0.01" value="0.35">
+        <input type="number" id="w4-th-num" min="0" max="0.45" step="0.01" value="0.35" aria-label="Stärke der Gewohnheit">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w4-a-range">Steuer angekündigt: Perioden vor Inkrafttreten</label>
+      <div class="slider-row">
+        <input type="range" id="w4-a-range" min="0" max="4" step="1" value="1">
+        <input type="number" id="w4-a-num" min="0" max="4" step="1" value="1" aria-label="Perioden zwischen Ankündigung und Inkrafttreten">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w4-ann">–</span><span class="kpi-label" id="w4-ann-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-sr">–</span><span class="kpi-label" id="w4-sr-label">Erste Periode der Steuer: vorausschauend / kurzsichtig</span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-lr">–</span><span class="kpi-label" id="w4-lr-label">Langfristig, für beide</span></div>
+    </div>
+    <figure class="plot">
+      <svg id="w4-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w4-desc"><desc id="w4-desc"></desc></svg>
+      <p class="legend">Durchgezogen mit Punkten: vorausschauender Raucher. Grau gestrichelt: kurzsichtiger Raucher. Schwarz gestrichelt: langfristige Wirkung.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h3>Probieren Sie</h3>
+<ul class="bu-try">
+  <li>Abstimmung 4: Mit Ankündigung raucht der vorausschauende Raucher schon vorher weniger; der kurzsichtige wartet ab. Hamsterkäufe (Antwort C) kommen in diesem Modell nicht vor.</li>
+  <li>Setzen Sie θ = 0: Ohne Gewohnheit reagiert niemand auf die Ankündigung, und die langfristige Wirkung entspricht der kurzfristigen.</li>
+  <li>Erhöhen Sie θ: Die langfristige Wirkung wächst stärker als die im ersten Jahr. Wer nach einem Jahr Bilanz zieht, unterschätzt die Wirkung einer Tabaksteuer.</li>
+  <li>Verlängern Sie die Zeit zwischen Ankündigung und Inkrafttreten: Die Reaktion beginnt früher, ist anfangs aber klein.</li>
+</ul>
+</div>
+</section>
+
+<section class="bu-step tool-notes" aria-labelledby="s5-h">
+<h2 id="s5-h">Zusammenfassung</h2>
+<ul>
+  <li>Bei Becker und Murphy ist Sucht ein stabiles Gleichgewicht eines vorausschauenden Plans. Zwischen Abstinenz und Sucht liegt ein Kipppunkt: Wo man startet, bestimmt, wo man landet.</li>
+  <li>Ein höherer Preis senkt den Konsum der Abhängigen und schiebt den Kipppunkt nach oben. Mehr Einkommen wirkt umgekehrt.</li>
+  <li>Rational heißt Gewohnheit und Vorausschau. Gewohnheit zeigen viele Güter; ein älterer Test hielt deshalb sogar Milch für süchtig machend. Vorausschau erkennt man an der Reaktion auf angekündigte Preise: bei Zigaretten ja, bei Milch, Eiern und Orangen nein (Auld und Grootendorst 2004; Gruber und Kőszegi 2001; Dragone und Raggi 2021).</li>
+  <li>Tabaksteuern wirken langfristig stärker als im ersten Jahr, und Ankündigungen wirken schon vorher.</li>
+</ul>
+<p>Die grafische Darstellung folgt J. Smith (University of Toronto, IHPME), <em>A Simplified Rational Addiction Model</em>, mit der Vereinfachung, dass jede Einheit Konsum voll zählt.</p>
+
+<h2>Literatur</h2>
+<ul class="notes">
+  <li>Auld, M. C., &amp; Grootendorst, P. (2004). An empirical analysis of milk addiction. <em>Journal of Health Economics</em>, 23(6), 1117&ndash;1133. <a href="https://doi.org/10.1016/j.jhealeco.2004.02.003">doi:10.1016/j.jhealeco.2004.02.003</a></li>
+  <li>Becker, G. S., Grossman, M., &amp; Murphy, K. M. (1994). An Empirical Analysis of Cigarette Addiction. <em>American Economic Review</em>, 84(3), 396&ndash;418. <a href="https://ideas.repec.org/a/aea/aecrev/v84y1994i3p396-418.html">RePEc</a></li>
+  <li>Becker, G. S., &amp; Murphy, K. M. (1988). A Theory of Rational Addiction. <em>Journal of Political Economy</em>, 96(4), 675&ndash;700. <a href="https://doi.org/10.1086/261558">doi:10.1086/261558</a></li>
+  <li>Dragone, D., &amp; Raggi, D. (2021). Resolving the milk addiction paradox. <em>Journal of Health Economics</em>, 77, 102452. <a href="https://doi.org/10.1016/j.jhealeco.2021.102452">doi:10.1016/j.jhealeco.2021.102452</a></li>
+  <li>Gruber, J., &amp; Kőszegi, B. (2001). Is Addiction "Rational"? Theory and Evidence. <em>Quarterly Journal of Economics</em>, 116(4), 1261&ndash;1303. <a href="https://doi.org/10.1162/003355301753265570">doi:10.1162/003355301753265570</a></li>
+</ul>
+</section>
+
+</div>
+
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/bunching.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/rational-addiction.css' | relative_url }}">
+<script src="{{ '/assets/js/rational-addiction.js' | relative_url }}"></script>

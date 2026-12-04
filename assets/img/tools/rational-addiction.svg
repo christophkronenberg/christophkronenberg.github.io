@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+<title id="t">Preview of the rational addiction page</title>
+<desc id="d">Phase diagram of the Becker and Murphy model: an S-shaped consumption curve crosses the depreciation line at a hollow red tipping point and a black addiction equilibrium.</desc>
+<rect width="640" height="360" fill="#f5f7fa"/>
+<rect x="20" y="14" width="600" height="332" rx="6" fill="#ffffff" stroke="#e3e5e8"/>
+<line x1="60" x2="600" y1="256.0" y2="256.0" stroke="#eceef1"/>
+<line x1="60" x2="600" y1="202.0" y2="202.0" stroke="#eceef1"/>
+<line x1="60" x2="600" y1="148.0" y2="148.0" stroke="#eceef1"/>
+<line x1="60" x2="600" y1="94.0" y2="94.0" stroke="#eceef1"/>
+<polyline points="60.0,310.0 600.0,42.7" fill="none" stroke="#80868b" stroke-width="3"/>
+<polyline points="60.0,310.0 109.1,310.0 109.1,310.0 117.3,295.9 125.5,282.9 133.6,270.8 141.8,259.7 150.0,249.5 158.2,240.0 166.4,231.3 174.5,223.2 182.7,215.8 190.9,208.9 199.1,202.6 207.3,196.7 215.5,191.3 223.6,186.3 231.8,181.7 240.0,177.4 248.2,173.5 256.4,169.9 264.5,166.6 272.7,163.5 280.9,160.6 289.1,158.0 297.3,155.6 305.5,153.3 313.6,151.2 321.8,149.3 330.0,147.6 338.2,145.9 346.4,144.4 354.5,143.1 362.7,141.8 370.9,140.6 379.1,139.5 387.3,138.5 395.5,137.6 403.6,136.7 411.8,135.9 420.0,135.2 428.2,134.5 436.4,133.9 444.5,133.3 452.7,132.8 460.9,132.3 469.1,131.8 477.3,131.4 485.5,131.0 493.6,130.7 501.8,130.3 510.0,130.0 518.2,129.8 526.4,129.5 534.5,129.3 542.7,129.0 550.9,128.8 559.1,128.7 567.3,128.5 575.5,128.3 583.6,128.2 591.8,128.0 600.0,127.9" fill="none" stroke="#283c96" stroke-width="3.6"/>
+<circle cx="60.0" cy="310.0" r="7" fill="#000"/>
+<circle cx="130.7" cy="275.0" r="7" fill="#fff" stroke="#be2828" stroke-width="3"/>
+<circle cx="411.7" cy="135.9" r="7.5" fill="#000"/>
+<text x="142.7" y="297.0" font-family="sans-serif" font-size="18" font-weight="700" fill="#be2828">K</text>
+<text x="421.7" y="159.9" font-family="sans-serif" font-size="18" font-weight="700" fill="#3c4043">S</text>
+<line x1="60" x2="600" y1="310" y2="310" stroke="#8a9099"/><line x1="60" x2="60" y1="30" y2="310" stroke="#8a9099"/>
+<text x="330" y="336" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#3c4043">Suchtkapital s</text>
+</svg>
