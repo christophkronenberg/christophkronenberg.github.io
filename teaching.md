@@ -18,7 +18,7 @@ Small simulations that let students change a model's assumptions and see the res
 <div class="tool-card-body">
 <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
 <p>{{ tool.description }}</p>
-<p class="meta">Course: <span lang="de">{{ tool.course }}</span> · {{ tool.languages }}</p>
+<p class="meta">Courses: {% for course in tool.courses %}{% if course.lang %}<span lang="{{ course.lang }}">{{ course.name }}</span>{% else %}{{ course.name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %} · {{ tool.languages }}</p>
 </div>
 </li>
 {% endfor %}
