@@ -16,10 +16,12 @@
 ## Pages
 
 - [Home](https://christophkronenberg.github.io/): short biography, news, media and contact
-- [Research](https://christophkronenberg.github.io/research/): publications and working papers with abstracts and DOIs
-- [Teaching](https://christophkronenberg.github.io/teaching/): courses at the University of Duisburg-Essen and the University of York
-- [Tax evasion simulator](https://christophkronenberg.github.io/teaching/tools/tax-evasion/): interactive Allingham–Sandmo model of income tax evasion for teaching, in German and English
-- [Tax incidence simulator](https://christophkronenberg.github.io/teaching/tools/tax-incidence/): interactive supply and demand model of tax incidence, excess burden and Pigouvian taxes for teaching, in German and English
+- [Research](https://christophkronenberg.github.io/research/): research statement, publications and working papers with abstracts, DOIs and PDF links
+- [Teaching](https://christophkronenberg.github.io/teaching/): teaching statement, courses at the University of Duisburg-Essen and the University of York with level and language of instruction, student evaluations and interactive teaching tools
+- [Tax evasion simulator](https://christophkronenberg.github.io/teaching/tools/tax-evasion/): interactive Allingham–Sandmo model of income tax evasion for teaching, bachelor's and master's level, in German and English
+- [Tax incidence simulator](https://christophkronenberg.github.io/teaching/tools/tax-incidence/): interactive supply and demand model of tax incidence, excess burden and Pigouvian taxes for teaching, bachelor's and master's level, in German and English
+- [Bunching, step by step](https://christophkronenberg.github.io/teaching/tools/bunching/): how a kink in the income tax schedule reveals the elasticity of taxable income, in four steps with small simulations, master's level, in English
+- [Rational addiction, step by step](https://christophkronenberg.github.io/teaching/tools/rational-addiction/en/): Becker and Murphy's model of rational addiction in four steps with small simulations, bachelor's level, in English and [German](https://christophkronenberg.github.io/teaching/tools/rational-addiction/)
 - [Economics of Mental Health Workshop](https://christophkronenberg.github.io/workshop/): format and call for papers
 - [Past workshops](https://christophkronenberg.github.io/workshop/archive/): hosts and keynote speakers, 2018 to 2026
 - [Funding for early-career researchers](https://christophkronenberg.github.io/funding/): the Applied Econ Collective and a list of fellowships and small grants
@@ -38,6 +40,13 @@
 - The impact of the UK National Minimum Wage on mental health. Kronenberg, C., Jacobs, R. and Zucchelli, E. (2017). SSM - Population Health. https://doi.org/10.1016/j.ssmph.2017.08.007
 - Identifying primary care quality indicators for people with serious mental illness: a systematic review. Kronenberg, C., et al. (2017). British Journal of General Practice. https://doi.org/10.3399/bjgp17X691721
 - Catastrophic healthcare expenditure – Drivers and protection: The Portuguese case. Kronenberg, C. and Barros, P. P. (2014). Health Policy. https://doi.org/10.1016/j.healthpol.2013.10.001
+
+## Working papers and work in progress
+
+- Supply Constraints and Negative Selection : Evidence from Mental Healthcare Markets. Kronenberg, C. and Miele, K. R. CINCH Working Paper 2026/01 and HEDG Working Paper 26/02. Submitted. https://doi.org/10.17185/duepublico/84929
+- Things fall apart? Missions, institutions, and interpersonal trust – A reproducibility and replicability assessment of Okoye (2021). Kronenberg, C., Neubauer, F., Bensch, G. and Rose, J. Work in progress.
+- Human capital and time preferences. Dragone, D., Kronenberg, C. and Zucchelli, E. Work in progress.
+- Where size matters: Evidence for a height premium in labour supply, but not in health. Katz, A. and Kronenberg, C. Work in progress.
 
 ## Other profiles
 

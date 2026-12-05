@@ -1,23 +1,23 @@
 /* Rational addiction page (used with rational-addiction.js and bunching.css). Colours as in the lecture:
    inflow blue, outflow grey, tipping point red and hollow, stable rest points black. */
 .ra-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-.plot .inflow { fill: none; stroke: #283c96; stroke-width: 2.6; }
-.plot .outflow { fill: none; stroke: #80868b; stroke-width: 2.2; }
+.plot .inflow { fill: none; stroke: var(--viz-blue); stroke-width: 2.6; }
+.plot .outflow { fill: none; stroke: var(--viz-grey); stroke-width: 2.2; }
 .plot .faded { opacity: 0.3; }
 .plot .pt.stable { fill: #000; }
-.plot .pt.tip { fill: #fff; stroke: #be2828; stroke-width: 2; }
-.plot .tip-label { fill: #be2828; font-weight: 700; }
-.plot .inflow-label { fill: #283c96; font-weight: 700; }
+.plot .pt.tip { fill: #fff; stroke: var(--viz-red); stroke-width: 2; }
+.plot .tip-label { fill: var(--viz-red); font-weight: 700; }
+.plot .inflow-label { fill: var(--viz-blue); font-weight: 700; }
 .plot .outflow-label { fill: #5f6368; font-weight: 700; }
-.plot .rest-line { fill: none; stroke: #3c4043; stroke-width: 1.4; stroke-dasharray: 6 4; }
-.plot .k-line { fill: none; stroke: #be2828; stroke-width: 1.4; stroke-dasharray: 6 4; }
-.plot .path-line { fill: none; stroke: #1f3a5f; stroke-width: 2; }
-.plot .myopic-line { fill: none; stroke: #80868b; stroke-width: 2.2; stroke-dasharray: 7 5; }
+.plot .rest-line { fill: none; stroke: var(--viz-dark); stroke-width: 1.4; stroke-dasharray: 6 4; }
+.plot .k-line { fill: none; stroke: var(--viz-red); stroke-width: 1.4; stroke-dasharray: 6 4; }
+.plot .path-line { fill: none; stroke: var(--viz-navy); stroke-width: 2; }
+.plot .myopic-line { fill: none; stroke: var(--viz-grey); stroke-width: 2.2; stroke-dasharray: 7 5; }
 .plot .myopic-label { fill: #5f6368; }
 .plot .marker-line { fill: none; stroke: #5f6368; stroke-width: 1.2; stroke-dasharray: 2 3; }
 .plot .stop-area, .plot .push-area { fill: #9aa0a6; fill-opacity: 0.18; }
-.plot .move-arrow { stroke: #3c4043; stroke-width: 2; }
-.plot .move-head { fill: #3c4043; }
+.plot .move-arrow { stroke: var(--viz-dark); stroke-width: 2; }
+.plot .move-head { fill: var(--viz-dark); }
 .lang-toggle a { padding: 0.35rem 0.8rem; background: #fff; color: var(--link); text-decoration: none; }
 .lang-toggle a[aria-current="page"] { background: var(--accent); color: #fff; }
 .lang-toggle a:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
