@@ -130,8 +130,8 @@
       ic(z1, cK(z1), "indiff");
       kMarker(F, k, "k", 0);
       if (dz > 1) kMarker(F, k + dz, "k + dz", 1);
-      if (moved) F.top.appendChild(el("circle", { cx: F.sx(z0), cy: F.sy(cL(z0)), r: 5, "class": "pt open" }));
-      F.top.appendChild(el("circle", { cx: F.sx(z1), cy: F.sy(cK(z1)), r: 5.5, "class": "pt ref" }));
+      if (moved) F.top.appendChild(el("circle", { cx: F.sx(z0), cy: F.sy(cL(z0)), r: 5, "class": "pt opt open" }));
+      F.top.appendChild(el("circle", { cx: F.sx(z1), cy: F.sy(cK(z1)), r: 5.5, "class": "pt opt" }));
       var txt;
       if (z0 <= k) txt = "Without the kink this taxpayer earns " + fx(z0) + " euros, below k. The kink changes nothing: the taxpayer stays at " + fx(z0) + " euros, like taxpayer L in the lecture.";
       else if (z0 <= k + dz) txt = "Without the kink: " + fx(z0) + " euros. With the kink, the taxpayer reduces taxable income to k = " + fx(k) + " euros and bunches. Everyone between k and k + dz = " + fx(k + dz) + " euros does the same.";
