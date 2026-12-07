@@ -46,18 +46,18 @@ description: Interactive supply and demand model for teaching tax incidence, exc
   <p class="preset-note" id="preset-note" aria-live="polite"></p>
 
   <div class="slider">
-    <label for="ed-range"><span data-i18n-html="ed_label">Preiselastizität der Nachfrage ε<sub>D</sub></span></label>
+    <label for="ed-range"><span id="ed-label-text" data-i18n-html="ed_label">Preiselastizität der Nachfrage ε<sub>D</sub></span></label>
     <div class="slider-row">
       <input type="range" id="ed-range" min="-3" max="0" step="0.01">
-      <input type="number" id="ed-num" min="-20" max="0" step="0.01" aria-label="ε_D">
+      <input type="number" id="ed-num" min="-20" max="0" step="0.01" aria-labelledby="ed-label-text">
     </div>
   </div>
 
   <div class="slider">
-    <label for="es-range"><span data-i18n-html="es_label">Preiselastizität des Angebots ε<sub>S</sub></span></label>
+    <label for="es-range"><span id="es-label-text" data-i18n-html="es_label">Preiselastizität des Angebots ε<sub>S</sub></span></label>
     <div class="slider-row">
       <input type="range" id="es-range" min="0" max="3" step="0.01">
-      <input type="number" id="es-num" min="0" max="50" step="0.01" aria-label="ε_S">
+      <input type="number" id="es-num" min="0" max="50" step="0.01" aria-labelledby="es-label-text">
     </div>
   </div>
 

@@ -11,7 +11,7 @@ description: The Applied Econ Collective and a searchable list of fellowships, s
 <p>Applicants need an expense tied to a specific research project. The collective funds requests that meet three criteria: the cost is directly related to applied economics research, alternative funding is not readily available, and the applicant has not received funding from the collective in the last 12 months. Applicants from any country are eligible. Requests and donations go through the <a href="https://opencollective.com/applied-econ-collective">collective's Open Collective page</a>, which also shows all donations and payouts and whether requests are currently open.</p>
 
 <h2>Funders for PhD students and early-career researchers</h2>
-<p>The collective covers small costs. For larger funding, the list below covers fellowships, scholarships and starting grants, and small grants for conference travel, research stays and data costs, by country. Funder names link to the programme page.</p>
+<p>The collective covers small costs. For larger funding, the list below covers fellowships, scholarships and starting grants, and small grants for conference travel, research stays and data costs, by country. Funder names link to the program page.</p>
 <ul class="notes">
   <li>Status as of 28 October 2026. Most schemes run annually, so check the funder's page for current deadlines and rules.</li>
   <li>Amounts in $, € or £ are shown as published. All other currencies are converted to € at ECB reference rates of 27 October 2026 (1 € = 11.0795 SEK = 7.4742 DKK = 10.3885 NOK = 0.9239 CHF = 1.5636 CAD = 1.5856 AUD = 175.97 JPY), rounded.</li>
@@ -43,7 +43,7 @@ description: The Applied Econ Collective and a searchable list of fellowships, s
 <table class="funders" id="funders">
   <thead>
     <tr>
-      <th scope="col" data-key="funder">Funder / programme</th>
+      <th scope="col" data-key="funder">Funder / program</th>
       <th scope="col" data-key="country">Country</th>
       <th scope="col" data-key="type">Type</th>
       <th scope="col" data-key="eligibility">Eligibility</th>
@@ -54,7 +54,7 @@ description: The Applied Econ Collective and a searchable list of fellowships, s
   <tbody>
     {% for f in site.data.funders %}
     <tr data-index="{{ forloop.index0 }}">
-      <td data-label="Funder / programme"><a href="{{ f.url }}">{{ f.funder | escape }}</a></td>
+      <td data-label="Funder / program"><a href="{{ f.url }}">{{ f.funder | escape }}</a></td>
       <td data-label="Country">{{ f.country | escape }}</td>
       <td data-label="Type">{{ f.type }}</td>
       <td data-label="Eligibility">{{ f.eligibility | escape }}</td>

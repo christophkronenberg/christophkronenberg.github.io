@@ -33,3 +33,11 @@
 .tool-howto li { margin-bottom: 0.35rem; }
 /* Text that exists in one language only, inside a tool with a language toggle. */
 .tool[lang="de"] [data-only="en"], .tool[lang="en"] [data-only="de"] { display: none; }
+/* Narrow screens: the first chart sits above the controls and stays on screen while scrolling (see tool-learn.js). */
+.plot-pin { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--rule); padding: 0.3rem 0 0.2rem; }
+.plot-pin .plot { margin: 0; }
+.plot-pin figcaption, .plot-pin .legend { display: none; }
+.plot-pin svg { display: block; width: 100%; max-height: 40vh; }
+.pinned-legend { margin: 1rem 0 1.5rem; }
+.pinned-caption { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--accent); margin: 0 0 0.35rem; }
+.pinned-legend .legend { font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0 0; max-width: 40rem; }

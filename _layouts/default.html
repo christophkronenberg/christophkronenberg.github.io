@@ -9,6 +9,7 @@
   <meta name="author" content="{{ site.author }}">
   <meta name="google-site-verification" content="zISwA9fNtmay1hKvcQi9n_e3JBYMx8odWY_WW1GXVqw">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% for alt in page.alternates %}<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url | absolute_url }}">{% endfor %}
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ page.description | default: site.description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">

@@ -99,7 +99,50 @@
       o.box.appendChild(mk("p", { "class": "hint" }, t().again));
     }
 
+    /* On narrow screens the first chart moves above the controls and stays on screen
+       (position: sticky), so students see the chart while they move a slider. Its legend
+       stays where the chart was. */
+    var pin = null, fig = o.body.querySelector("figure.plot"), grid = o.body.closest(".tool-grid");
+    var mark = null, legendCopy = null;
+    function placeChart(narrow) {
+      if (!fig || !grid) return;
+      if (narrow && !pin) {
+        mark = document.createComment("chart");
+        fig.parentNode.insertBefore(mark, fig);
+        legendCopy = mk("div", { "class": "pinned-legend" });
+        fig.querySelectorAll("figcaption, .legend").forEach(function (n) {
+          var c = n.cloneNode(true);
+          var p = mk("p", { "class": n.tagName.toLowerCase() === "figcaption" ? "pinned-caption" : "legend" });
+          Array.prototype.forEach.call(c.attributes, function (a) { if (a.name !== "class") p.setAttribute(a.name, a.value); });
+          p.innerHTML = c.innerHTML;
+          legendCopy.appendChild(p);
+        });
+        mark.parentNode.insertBefore(legendCopy, mark);
+        pin = mk("div", { "class": "plot-pin" });
+        pin.appendChild(fig);
+        grid.insertBefore(pin, grid.firstChild);
+        pin.hidden = o.body.hidden;
+      } else if (!narrow && pin) {
+        mark.parentNode.insertBefore(fig, mark);
+        mark.parentNode.removeChild(mark);
+        legendCopy.parentNode.removeChild(legendCopy);
+        pin.parentNode.removeChild(pin);
+        pin = null; mark = null; legendCopy = null;
+      }
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(max-width: 820px)");
+      placeChart(mq.matches);
+      var onChange = function (e) { placeChart(e.matches); if (o.rerender) o.rerender(); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+    }
+
     function update(S, P, newKey) {
+      updateInner(S, P, newKey);
+      if (pin) pin.hidden = o.body.hidden;
+    }
+
+    function updateInner(S, P, newKey) {
       toggle.textContent = t().toggle;
       toggleHint.textContent = t().toggle_hint;
       if (!mode) { o.body.hidden = false; o.box.hidden = true; return; }

@@ -2,7 +2,7 @@
 layout: default
 title: Teaching
 permalink: /teaching/
-description: Courses taught by Christoph Kronenberg in public finance, taxation and health economics at the University of Duisburg-Essen, and earlier at the University of York.
+description: Courses taught by Christoph Kronenberg in public economics, taxation and health economics at the University of Duisburg-Essen, and earlier at the University of York.
 ---
 
 I teach economics as a tool for answering policy questions. Students should leave my courses able to reason about a tax, a regulation or a social insurance rule with economic theory, and then confront that reasoning with data. I teach theory and evidence together and treat causal inference as a skill every student can learn, whatever their mathematical background. In lectures I use peer instruction: students answer a conceptual question, discuss it in pairs and answer again, which shows me misconceptions while there is still time to address them. Students get low-stakes feedback on problem sets before any graded exam. Many students at the University of Duisburg-Essen are the first in their family to attend university, so I draw on examples from their own region and lives, and I show the researchers behind the papers we discuss, because role models shape who chooses to study economics. I teach in German at bachelor's level and mostly in English at master's level.
@@ -28,10 +28,10 @@ Small simulations that let students change a model's assumptions and see the res
 ## University of Duisburg-Essen
 
 <ul class="papers">
-<li><span class="title" lang="de">Finanzwissenschaftliche Steuerlehre</span> (Public Finance: Taxation)<br><span class="meta">Lecturer, 2026&ndash;present</span></li>
-<li><span class="title" lang="de">Fachseminar Finanzwissenschaft</span> (Seminar in Public Finance)<br><span class="meta">Lecturer, 2026&ndash;present</span></li>
-<li><span class="title">Social Security and Taxation I &amp; II</span> (Public Finance)<br><span class="meta">Lecturer, 2025&ndash;present</span></li>
-<li><span class="title" lang="de">Einführung in die Gesundheitsökonomik - Theorie und Politik</span> (Introduction to Health Economics: Theory and Policy)<br><span class="meta">Lecturer, 2017&ndash;present</span></li>
+<li><span class="title" lang="de">Finanzwissenschaftliche Steuerlehre</span> (Public Economics: Taxation)<br><span class="meta">Lecturer, 2026&ndash;present · Bachelor&rsquo;s level, taught in German</span></li>
+<li><span class="title" lang="de">Fachseminar Finanzwissenschaft</span> (Seminar in Public Economics)<br><span class="meta">Lecturer, 2026&ndash;present · Bachelor&rsquo;s level, taught in German</span></li>
+<li><span class="title">Social Security and Taxation I &amp; II</span> (Public Economics)<br><span class="meta">Lecturer, 2025&ndash;present · Master&rsquo;s level, taught in English</span></li>
+<li><span class="title" lang="de">Einführung in die Gesundheitsökonomik - Theorie und Politik</span> (Introduction to Health Economics: Theory and Policy)<br><span class="meta">Lecturer, 2017&ndash;present · Bachelor&rsquo;s level, taught in German</span></li>
 <li><span class="title">Bachelor and Master theses</span><br><span class="meta">Supervisor, 2017&ndash;present</span></li>
 </ul>
 
@@ -57,6 +57,6 @@ Small simulations that let students change a model's assumptions and see the res
 ## University of York
 
 <ul class="papers">
-<li><span class="title">Economics of Health Care Systems</span>, distance-learning MSc in Economic Evaluation for Health Technology Assessment<br><span class="meta">Module tutor, 2015</span></li>
-<li><span class="title">Analysing Patient-Level Data Using Hospital Episode Statistics</span>, Centre for Health Economics short course<br><span class="meta">Teaching assistant, 2013&ndash;2016</span></li>
+<li><span class="title">Economics of Health Care Systems</span>, distance-learning MSc in Economic Evaluation for Health Technology Assessment<br><span class="meta">Module tutor, 2015 · Master&rsquo;s level, taught in English</span></li>
+<li><span class="title">Analysing Patient-Level Data Using Hospital Episode Statistics</span>, Centre for Health Economics short course<br><span class="meta">Teaching assistant, 2013&ndash;2016 · Non-degree short course, taught in English</span></li>
 </ul>
