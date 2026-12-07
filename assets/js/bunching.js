@@ -108,6 +108,17 @@
   }
   function setKpi(id, value, label) { qs(id).textContent = value; if (label !== undefined) qs(id + "-label").innerHTML = label; }
 
+  // Per step: the current values P, the results S of the last draw, set(values) and redraw(),
+  // used by the prediction mode and the tasks at the end of this file.
+  var W = {};
+  function done(p, S, P) { var w = W[p]; w.S = S; w.P = P; if (w.learn) w.learn.update(S, P, JSON.stringify(P)); }
+  function setInputs(p, v) {
+    Object.keys(v).forEach(function (k) {
+      var n = qs(p + "-" + k + "-num"), r = qs(p + "-" + k + "-range");
+      if (n) { n.value = v[k]; r.value = v[k]; }
+    });
+  }
+
   /* ---------- Step 1: one taxpayer ---------- */
 
   (function () {
@@ -138,7 +149,15 @@
       else txt = "Without the kink: " + fx(z0) + " euros. With the kink: " + fx(z1) + " euros. The taxpayer earns less but stays above k, because " + fx(z0) + " euros is above k + dz = " + fx(k + dz) + " euros.";
       qs("w1-out").textContent = txt;
       qs("w1-desc").textContent = "Budget set with a kink at k = " + fx(k) + " euros. " + txt;
+      var r = Math.pow((1 - t1) / (1 - t2), e);
+      qs("w1-calc").textContent = "dz = k · (((1 − τ₁) / (1 − τ₂))^e − 1) = " + fx(k) + " · ((" + nf(1 - t1, 2) + " / " + nf(1 - t2, 2) + ")^" + nf(e, 2) +
+        " − 1) = " + fx(k) + " · (" + nf(r, 4) + " − 1) = " + fx(dz) + " euros, so the marginal buncher earns k + dz = " + fx(k + dz) + " euros without the kink. " +
+        (z0 <= k ? "z₀ = " + fx(z0) + " ≤ k: the choice stays at z₀." :
+         z0 <= k + dz ? "k < z₀ = " + fx(z0) + " ≤ k + dz: the taxpayer chooses k." :
+         "z₀ = " + fx(z0) + " > k + dz: z = z₀ · ((1 − τ₂) / (1 − τ₁))^e = " + fx(z0) + " · " + nf(1 / r, 4) + " = " + fx(z1) + " euros.");
+      done("w1", { z0: z0, t2: t2, e: e, dz: dz, z1: z1 }, { z0: z0, t2: t2, e: e });
     }
+    W.w1 = { set: function (v) { setInputs("w1", v); draw(); }, redraw: function () { draw(); } };
     draw();
   })();
 
@@ -178,7 +197,11 @@
       }
       qs(p + "-calc").textContent = (frictions ? "From the observed bunchers: " : "") + calc;
       qs(p + "-desc").textContent = "Income distribution with a kink at k = " + fx(k) + " euros: " + fx(Bobs) + " taxpayers bunch around k.";
+      var P = { e: e, t2: t2 };
+      if (frictions) { P.s = g.s(); P.a = g.a(); }
+      done(p, { e: e, t2: t2, s: s, a: a, dz: R.dz, B: Bobs, ehat: ehat }, P);
     }
+    W[p] = { set: function (v) { setInputs(p, v); draw(); }, redraw: function () { draw(); } };
     draw();
   }
   densityWidget("w2", false);
@@ -288,10 +311,136 @@
       qs("w4-calc").textContent = "b̂ = B̂ / average N̂ⱼ in the window = " + fx(est.B) + " / " + fx(est.avg) + " = " + nf(est.b, 2) +
         ". ê = b̂ · 138 / (k · log(0.58 / 0.48)) = " + nf(est.b, 2) + " · 138 / " + fx(denom) + " = " + nf(est.e, 4) + ".";
       qs("w4-rep").textContent = "Across 200 simulated samples with these settings: mean ê = " + nf(mean, 4) + ", standard deviation " + nf(sd, 4) + ". True e = " + nf(e, 3) + ".";
-      qs("w4-sugg").textContent = !band.checked ? "" : (sugg ? "Bins next to k above the band: from " + sugg[0] + " to " + sugg[1] + ". Together they suggest the bunching window." :
+      qs("w4-sugg").textContent = !band.checked ? "" : (sugg ? "Bins next to k above the band: from " + nf(sugg[0], 0) + " to " + nf(sugg[1], 0) + ". Together they suggest the bunching window." :
         "The bin at k is not above the band, so the band suggests no bunching window for this sample.");
       qs("w4-desc").textContent = "Simulated taxpayers per bin around k = " + fx(k) + " euros with a fitted polynomial of order " + q + " and a bunching window from " + l + " to " + u + " bins. Estimated elasticity " + nf(est.e, 4) + ".";
+      done("w4", { e: e, l: l, u: u, q: q, B: est.B, b: est.b, ehat: est.e, mean: mean, sd: sd, sugg: sugg, band: band.checked },
+        { l: l, u: u, q: q, e: e, s: g.s(), a: g.a(), band: band.checked, seed: seed });
     }
+    W.w4 = { set: function (v) {
+      setInputs("w4", v);
+      if ("band" in v) band.checked = !!v.band;
+      if ("seed" in v) seed = v.seed;
+      draw();
+    }, redraw: function () { draw(); } };
     draw();
   })();
+
+  /* ---------- Prediction mode and tasks for each step ---------- */
+
+  function en(x) { return { en: x }; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function dz1(t2, e) { return dzOf(50000, 0.42, t2, e); }
+  // The same model as steps 2 and 3: bunchers B and the elasticity computed from them.
+  function density(e, t2, s, a) {
+    var k = 50000, w = 500, Zm = 20, nb = 2 * Zm + 1, lo = k - (Zm + 0.5) * w;
+    var h0 = function (z) { return 2 * Math.exp(-(z - k) / 20000); };
+    var R = masses({ k: k, t1: 0.42, t2: t2, e: e, s: s, a: a, h0: h0, lo: lo, w: w, nb: nb });
+    return { B: R.B, e: eFromDz(R.B / h0(k), k, 0.42, t2) };
+  }
+  function same(x, y) { return Math.abs(x - y) < 1e-9; }
+  function euros(x) { return fx(x) + " euros"; }
+  var LEARN = {
+    w1: {
+      question: function (S) {
+        return { text: en("Where does this taxpayer end up with the kink (taxable income in euros)?"), min: 41000, max: 59000, step: 100, start: S.z0,
+                 unit: en("euros"), answer: S.z1, tol: 150, show: euros, gap: euros };
+      },
+      tasks: [
+        { type: "number", v0: { t2: 0.52, e: 0.2 },
+          draw: function () { return { t2: pick([0.5, 0.52, 0.55, 0.6, 0.7]), e: pick([0.1, 0.2, 0.3, 0.5]) }; },
+          setup: function (v) { return { z0: 51000, t2: v.t2, e: v.e }; },
+          answer: function (v) { return dz1(v.t2, v.e); }, tol: 10, unit: en("euros"),
+          text: function (v) { return en("Calculate first with a calculator: τ₂ = " + nf(v.t2, 2) + " and e = " + nf(v.e, 2) + ". How large is <b>dz</b>, the income response of the marginal buncher?"); },
+          hint: en("dz = k · (((1 − τ₁) / (1 − τ₂))^e − 1) with k = 50,000 and τ₁ = 0.42."),
+          ok: function (v) { var d = dz1(v.t2, v.e); return en("dz = 50,000 · ((0.58 / " + nf(1 - v.t2, 2) + ")^" + nf(v.e, 2) + " − 1) = " + euros(d) + ". Everyone who would earn between 50,000 and " + fx(50000 + d) + " euros without the kink bunches at k."); } },
+        { type: "state", setup: { z0: 51000, t2: 0.52, e: 0.2 },
+          text: en("τ₂ = 0.52 and e = 0.2: set z₀ to the <b>marginal buncher</b>, the highest income without the kink at which the taxpayer still ends up at k (to within 100 euros)."),
+          check: function (S, P) { return same(P.t2, 0.52) && same(P.e, 0.2) && Math.abs(P.z0 - (50000 + S.dz)) <= 100; },
+          hint: en("Raise z₀ step by step and watch when the filled circle leaves the kink. The calculation box gives k + dz."),
+          ok: en("The marginal buncher earns k + dz ≈ " + fx(50000 + dz1(0.52, 0.2)) + " euros without the kink. This is taxpayer H in the lecture: the income response dz is what bunching measures.") }
+      ]
+    },
+    w2: {
+      question: function (S) {
+        return { text: en("How many taxpayers bunch at k, B?"), min: 0, max: 12000, step: 50, start: 2000,
+                 unit: en("taxpayers"), answer: S.B, tol: Math.max(100, 0.1 * S.B), show: fx, gap: fx };
+      },
+      tasks: [
+        { type: "number", v0: { e: 0.2, t2: 0.52 },
+          draw: function () { return { e: pick([0.1, 0.2, 0.3, 0.4]), t2: pick([0.52, 0.55, 0.6]) }; },
+          setup: function (v) { return { e: v.e, t2: v.t2 }; },
+          answer: function (v) { return 2 * dz1(v.t2, v.e); }, tol: function (v) { return 0.02 * 2 * dz1(v.t2, v.e); }, unit: en("taxpayers"),
+          text: function (v) { return en("e = " + nf(v.e, 2) + ", τ₂ = " + nf(v.t2, 2) + ", h₀(k) = 2 taxpayers per euro: use the lecture's approximation <b>B ≈ h₀(k) · dz</b>. How many taxpayers bunch?"); },
+          hint: en("First dz = k · (((1 − τ₁) / (1 − τ₂))^e − 1), then multiply by 2."),
+          ok: function (v) { var d = dz1(v.t2, v.e), b = density(v.e, v.t2, 0, 0).B; return en("B ≈ 2 · " + fx(d) + " = " + fx(2 * d) + ". The simulation counts " + fx(b) + ": slightly fewer, because the density falls above k, so the grey area is a little smaller than the rectangle h₀(k) · dz."); } },
+        { type: "choice", setup: { e: 0.2, t2: 0.52 },
+          options: [{ id: "double", en: "It roughly doubles." }, { id: "quad", en: "It roughly quadruples." }, { id: "same", en: "It stays the same." }],
+          answer: "double",
+          text: en("Load the starting values and double e from 0.2 to 0.4. What happens to the number of bunchers <b>B</b>?"),
+          hint: en("dz is roughly proportional to e, and B ≈ h₀(k) · dz."),
+          ok: en("For small kinks dz ≈ k · e · log((1 − τ₁) / (1 − τ₂)) is proportional to e, so B roughly doubles. That is why B reveals e.") }
+      ]
+    },
+    w3: {
+      question: function (S) {
+        return { text: en("Which elasticity does the lecture formula give from the observed bunchers? (The taxpayers who can adjust have e = " + nf(S.e, 2) + ".)"),
+                 min: 0, max: 1, step: 0.01, start: 0.1, answer: S.ehat, tol: 0.02, show: function (x) { return nf(x, 3); }, gap: function (x) { return nf(x, 3); } };
+      },
+      tasks: [
+        { type: "choice", setup: { e: 0.2, t2: 0.52, s: 0, a: 0 },
+          options: [{ id: "same", en: "It stays the same." }, { id: "down", en: "It falls." }, { id: "up", en: "It rises." }],
+          answer: "same",
+          text: en("Load the starting values (no frictions) and raise the imprecision from 0 to 8 %. What happens to the <b>number of bunchers observed around k</b>?"),
+          hint: en("Imprecision moves bunchers near k, but does it stop anyone from bunching?"),
+          ok: en("The bunchers are only spread out, so their number stays the same. To count them all, the bunching window has to be wide enough to hold the hump.") },
+        { type: "number", v0: { a: 40 },
+          draw: function () { return { a: pick([20, 30, 40, 50, 60]) }; },
+          setup: function (v) { return { e: 0.2, t2: 0.52, s: 5, a: v.a }; },
+          answer: function (v) { return density(0.2, 0.52, 0.05, v.a / 100).e; }, tol: 0.005,
+          text: function (v) { return en("e = 0.2 and τ₂ = 0.52, but " + v.a + " % of taxpayers cannot adjust. Predict first, then load the values: which <b>elasticity</b> does the lecture formula give from the observed bunchers (to three decimals)?"); },
+          hint: function (v) { return en("Only " + (100 - v.a) + " % of the would-be bunchers move to k. Without frictions the formula gives about " + nf(density(0.2, 0.52, 0.05, 0).e, 3) + "."); },
+          ok: function (v) { var e0 = density(0.2, 0.52, 0.05, 0).e; return en("About (1 − " + nf(v.a / 100, 2) + ") · " + nf(e0, 3) + " = " + nf(density(0.2, 0.52, 0.05, v.a / 100).e, 3) + ". Observed bunching measures the response reduced by frictions, not the e of those who can adjust (Chetty et al. 2011)."); } }
+      ]
+    },
+    w4: {
+      question: function (S) {
+        return { text: en("Which ê does this sample give? (The true e is " + nf(S.e, 3) + ".)"), min: 0, max: 0.1, step: 0.001, start: 0.02,
+                 answer: S.ehat, tol: 0.003, show: function (x) { return nf(x, 4); }, gap: function (x) { return nf(x, 4); } };
+      },
+      tasks: [
+        { type: "choice", setup: { l: -4, u: 2, q: 3, e: 0.023, s: 1, a: 0, band: false, seed: 1 },
+          options: [{ id: "small", en: "Too small" }, { id: "right", en: "About right" }, { id: "large", en: "Too large" }],
+          answer: "small",
+          text: en("Load the starting values and shrink the window to l = u = 0. Is ê now too small, about right or too large compared with the true e = 0.023?"),
+          hint: en("Bunchers in bins next to k now lie outside the window. What do they do to the fitted curve, and are they counted?"),
+          ok: en("Too small: the bunchers next to k are not counted, and they pull the fitted curve up, which shrinks the gap inside the window.") },
+        { type: "state", setup: { l: -4, u: 2, q: 3, e: 0.023, s: 3, a: 0, band: false, seed: 1 },
+          text: en("Load the starting values: the true e is 0.023, but the imprecision is now 3 %, so the hump is wider. Choose l, u and q so that the <b>mean of ê across the 200 samples</b> lies within 0.001 of 0.023 <b>and</b> its standard deviation stays below 0.004."),
+          check: function (S, P) { return same(P.e, 0.023) && same(P.s, 3) && same(P.a, 0) && Math.abs(S.mean - 0.023) <= 0.001 && S.sd < 0.004; },
+          hint: en("The window must hold the whole hump, but every extra bin makes the curve bridge a wider gap. A straight line (q = 1) cannot follow the curved density."),
+          ok: en("A window just wide enough for the hump and a polynomial flexible enough for the density give an estimate that is right on average and not too noisy. This trade-off is why Bosch, Dekker and Strohmaier (2020) choose the window from the data.") },
+        { type: "state", setup: { l: -4, u: 2, q: 3, e: 0.023, s: 1, a: 0, band: true, seed: 1 },
+          text: en("Load the starting values with the 95 % band switched on. Set the window to the bins the band suggests for this sample."),
+          check: function (S, P) { return S.band && S.sugg !== null && P.l === S.sugg[0] && P.u === S.sugg[1]; },
+          hint: en("The text below the estimate lists the bins next to k that lie above the band. The fit changes with the window, so check the suggestion again after each change."),
+          ok: en("Done. Bosch, Dekker and Strohmaier (2020) repeat this for many hidden regions and use the most frequent bounds, so the window comes from the data rather than from eyeballing.") }
+      ]
+    }
+  };
+  if (window.ToolLearn) {
+    Object.keys(LEARN).forEach(function (p) {
+      var w = W[p];
+      if (!w || !qs(p + "-tasks")) return;
+      w.learn = window.ToolLearn({
+        prefix: p, lang: function () { return "en"; },
+        body: qs(p + "-body"), bar: qs(p + "-bar"), box: qs(p + "-box"), taskList: qs(p + "-tasks"),
+        question: LEARN[p].question, tasks: LEARN[p].tasks,
+        apply: function (v) { w.set(v); }, rerender: function () { w.redraw(); },
+        state: function () { return { S: w.S, P: w.P }; }
+      });
+      w.learn.relabel();
+      w.redraw();
+    });
+  }
 })();

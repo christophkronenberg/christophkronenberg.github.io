@@ -51,11 +51,16 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
     </div>
   </div>
   <div class="tool-results">
+    <div class="predict-bar" id="w1-bar"></div>
+    <div class="predict-box" id="w1-box" hidden></div>
+    <div id="w1-body">
     <p class="explain" id="w1-out" aria-live="polite"></p>
+    <div class="calc"><p id="w1-calc"></p></div>
     <figure class="plot">
       <svg id="w1-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w1-desc"><desc id="w1-desc"></desc></svg>
       <p class="legend">Blue: budget line with the kink; dashed grey: without the kink. Orange: indifference curves, dashed before and solid after the kink is introduced. Open circle: choice without the kink; filled circle: choice with the kink.</p>
     </figure>
+    </div>
   </div>
 </div>
 
@@ -67,6 +72,8 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
   <li>Move z<sub>0</sub> beyond k + dz. The taxpayer earns less but stays above k. The taxpayer at exactly k + dz is the marginal buncher, like taxpayer H in the lecture; dz is the income response we want to measure.</li>
   <li>Raise e or τ<sub>2</sub>: dz grows.</li>
 </ul>
+<h3 id="w1-tasks-h">Tasks</h3>
+<ol class="task-list" id="w1-tasks" aria-labelledby="w1-tasks-h"></ol>
 </div>
 </section>
 
@@ -96,6 +103,9 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
     </div>
   </div>
   <div class="tool-results">
+    <div class="predict-bar" id="w2-bar"></div>
+    <div class="predict-box" id="w2-box" hidden></div>
+    <div id="w2-body">
     <div class="kpis" aria-live="polite">
       <div class="kpi"><span class="kpi-value" id="w2-dz">–</span><span class="kpi-label" id="w2-dz-label">dz: income response of the marginal buncher</span></div>
       <div class="kpi"><span class="kpi-value" id="w2-B">–</span><span class="kpi-label" id="w2-B-label">B: bunchers at k (the grey area)</span></div>
@@ -106,6 +116,7 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
       <svg id="w2-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w2-desc"><desc id="w2-desc"></desc></svg>
       <p class="legend">Bars: observed density h<sub>1</sub>(z) in bins of 500 euros. Dashed line: counterfactual density h<sub>0</sub>(z) without the kink. Grey: taxpayers between k and k + dz, who move to k.</p>
     </figure>
+    </div>
   </div>
 </div>
 
@@ -116,6 +127,8 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
   <li>Set τ<sub>2</sub> = τ<sub>1</sub> = 0.42. Without a kink there is no spike, and the elasticity cannot be computed: the denominator is zero.</li>
   <li>Raise τ<sub>2</sub>. A larger kink moves more taxpayers, but e stays the same: it describes the taxpayers, and the kink only makes it visible. For very large kinks the rectangle approximation gets worse, and the computed e falls further below the true one.</li>
 </ul>
+<h3 id="w2-tasks-h">Tasks</h3>
+<ol class="task-list" id="w2-tasks" aria-labelledby="w2-tasks-h"></ol>
 </div>
 </section>
 
@@ -157,6 +170,9 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
     </div>
   </div>
   <div class="tool-results">
+    <div class="predict-bar" id="w3-bar"></div>
+    <div class="predict-box" id="w3-box" hidden></div>
+    <div id="w3-body">
     <div class="kpis" aria-live="polite">
       <div class="kpi"><span class="kpi-value" id="w3-B">–</span><span class="kpi-label" id="w3-B-label">Bunchers observed around k</span></div>
       <div class="kpi"><span class="kpi-value" id="w3-e">–</span><span class="kpi-label" id="w3-e-label">e computed from the observed bunchers</span></div>
@@ -167,6 +183,7 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
       <svg id="w3-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w3-desc"><desc id="w3-desc"></desc></svg>
       <p class="legend">Bars: observed density h<sub>1</sub>(z) in bins of 500 euros. Dashed line: counterfactual density h<sub>0</sub>(z). Grey: taxpayers between k and k + dz.</p>
     </figure>
+    </div>
   </div>
 </div>
 
@@ -176,6 +193,8 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
   <li>Raise the imprecision. The spike turns into a hump, but the number of bunchers stays the same: they are only spread out. To count them, the bunching window must be wide enough to hold the hump.</li>
   <li>Raise the share who do not adjust. Fewer taxpayers bunch, and the elasticity computed from the observed bunchers falls below the true e. Observed bunching measures a response reduced by frictions, which is smaller than the response without frictions (Chetty et al. 2011).</li>
 </ul>
+<h3 id="w3-tasks-h">Tasks</h3>
+<ol class="task-list" id="w3-tasks" aria-labelledby="w3-tasks-h"></ol>
 </div>
 </section>
 
@@ -244,6 +263,9 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
     </details>
   </div>
   <div class="tool-results">
+    <div class="predict-bar" id="w4-bar"></div>
+    <div class="predict-box" id="w4-box" hidden></div>
+    <div id="w4-body">
     <div class="kpis" aria-live="polite">
       <div class="kpi"><span class="kpi-value" id="w4-B">–</span><span class="kpi-label" id="w4-B-label">B̂: bunchers, the gap inside the window</span></div>
       <div class="kpi"><span class="kpi-value" id="w4-b">–</span><span class="kpi-label" id="w4-b-label">b̂: bunchers relative to the average counterfactual count per bin</span></div>
@@ -254,6 +276,7 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
       <svg id="w4-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w4-desc"><desc id="w4-desc"></desc></svg>
       <p class="legend">Dots: taxpayers per bin. Line: fitted polynomial, the counterfactual N̂<sub>j</sub>. Shaded: bunching window. With the band switched on, orange dots are bins next to k above the band.</p>
     </figure>
+    </div>
   </div>
 </div>
 
@@ -266,6 +289,8 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
   <li>Switch on the 95 % band. Bins next to k above the band contain bunchers and suggest the window. Bosch, Dekker and Strohmaier (2020) repeat this for many hidden regions and take the most frequent bounds.</li>
   <li>Under “The simulated taxpayers”, raise the share who do not adjust. The estimation still works, but it recovers a smaller response than the true e.</li>
 </ul>
+<h3 id="w4-tasks-h">Tasks</h3>
+<ol class="task-list" id="w4-tasks" aria-labelledby="w4-tasks-h"></ol>
 </div>
 </section>
 
@@ -291,4 +316,5 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
 
 <link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/bunching.css' | relative_url }}">
+<script src="{{ '/assets/js/tool-learn.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/bunching.js' | relative_url }}"></script>
