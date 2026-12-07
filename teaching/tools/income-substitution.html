@@ -1,0 +1,112 @@
+---
+layout: default
+title: Income and substitution effect simulator
+seo_title: "Income and substitution effects of a tax: simulator | Christoph Kronenberg"
+permalink: /teaching/tools/income-substitution/
+show_title: false
+wide: true
+description: Interactive simulator for teaching the income and substitution effects of a commodity tax, the equivalent variation and why the excess burden is measured with the Hicksian demand curve. German and English.
+---
+
+<div class="tool" id="is-tool" lang="de">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools" data-i18n="back">Zurück zur Lehre</a></p>
+
+<div class="tool-head">
+  <h1 data-i18n="title">Einkommens- und Substitutionseffekt einer Steuer</h1>
+  <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</div>
+
+<p class="tool-lead" data-i18n-html="lead"></p>
+
+<section class="tool-notes" aria-labelledby="model-h">
+  <h2 id="model-h" data-i18n="model_h">Das Modell</h2>
+  <div data-i18n-html="model_text"></div>
+</section>
+
+<section class="tool-notes tool-howto" aria-labelledby="howto-h">
+  <h2 id="howto-h" data-i18n="howto_h">So nutzen Sie den Simulator</h2>
+  <div data-i18n-html="howto_text"></div>
+</section>
+
+<div class="tool-grid">
+
+<section class="tool-controls" aria-labelledby="ctrl-h">
+  <h2 id="ctrl-h" data-i18n="controls">Annahmen</h2>
+
+  <fieldset class="choice">
+    <legend data-i18n="pref_label">Präferenzen</legend>
+    <label><input type="radio" name="pref" value="cd" checked> <span data-i18n="pref_cd">Cobb-Douglas (mit Einkommenseffekt)</span></label>
+    <label><input type="radio" name="pref" value="ql"> <span data-i18n="pref_ql">quasilinear (ohne Einkommenseffekt)</span></label>
+  </fieldset>
+
+  <div class="slider">
+    <label for="a-range"><span data-i18n="a_label">Budgetanteil von x ohne Steuer, a</span></label>
+    <div class="slider-row">
+      <input type="range" id="a-range" min="0.05" max="0.55" step="0.01">
+      <input type="number" id="a-num" min="0.05" max="0.55" step="0.01" aria-label="a">
+    </div>
+  </div>
+
+  <div class="slider">
+    <label for="t-range"><span data-i18n="t_label">Mengensteuer t auf x (Euro je Einheit)</span></label>
+    <div class="slider-row">
+      <input type="range" id="t-range" min="0" max="1" step="0.01">
+      <input type="number" id="t-num" min="0" max="1" step="0.01" aria-label="t">
+    </div>
+    <p class="hint" data-i18n="fixed_hint">Fest: Einkommen I = 100 Euro, Produzentenpreis von x q = 1 Euro, Preis von y = 1 Euro.</p>
+  </div>
+</section>
+
+<section class="tool-results" aria-labelledby="res-h">
+  <h2 id="res-h" data-i18n="results">Ergebnis</h2>
+  <div class="predict-bar" id="is-bar"></div>
+  <div class="predict-box" id="is-box" hidden></div>
+  <div id="is-body">
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><span class="kpi-value" id="kpi-eb">&ndash;</span><span class="kpi-label" id="kpi-eb-label"></span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-m">&ndash;</span><span class="kpi-label" id="kpi-m-label"></span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-fx">&ndash;</span><span class="kpi-label" id="kpi-fx-label"></span></div>
+  </div>
+  <p class="explain" id="explain"></p>
+  <div class="calc" id="calc">
+    <h3 data-i18n="calc_h">Rechenweg</h3>
+    <div id="calc-lines"></div>
+  </div>
+
+  <figure class="plot">
+    <figcaption data-i18n="fig1">Güterraum: Budgetgeraden und Indifferenzkurven</figcaption>
+    <svg id="goods-plot" viewBox="0 0 520 400" role="img" aria-labelledby="goods-desc"><desc id="goods-desc"></desc></svg>
+    <p class="legend" data-i18n-html="fig1_legend"></p>
+  </figure>
+
+  <figure class="plot">
+    <figcaption data-i18n="fig2">Marshallsche und Hickssche Nachfrage nach x</figcaption>
+    <svg id="demand-plot" viewBox="0 0 520 380" role="img" aria-labelledby="demand-desc"><desc id="demand-desc"></desc></svg>
+    <p class="legend" data-i18n-html="fig2_legend"></p>
+  </figure>
+  </div>
+</section>
+
+</div>
+
+<section class="tool-tasks" aria-labelledby="tasks-h">
+  <h2 id="tasks-h" data-i18n="tasks_h">Aufgaben</h2>
+  <p class="hint" data-i18n="tasks_intro">Lösen Sie die Aufgaben mit dem Simulator. Laden Sie bei Bedarf die Startwerte und prüfen Sie Ihre Antwort.</p>
+  <ol class="task-list" id="is-tasks"></ol>
+</section>
+
+<section class="tool-notes" aria-labelledby="refs-h">
+  <h2 id="refs-h" data-i18n="refs_h">Literatur</h2>
+  <div data-i18n-html="refs_text"></div>
+</section>
+
+</div>
+
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/income-substitution.css' | relative_url }}">
+<script src="{{ '/assets/js/tool-learn.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/income-substitution.js' | relative_url }}"></script>
