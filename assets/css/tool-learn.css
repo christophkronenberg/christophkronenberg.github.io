@@ -31,3 +31,5 @@
 .task-done { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.82rem; font-weight: 600; color: #2f6b3a; white-space: nowrap; }
 .tool-howto ol { padding-left: 1.4rem; }
 .tool-howto li { margin-bottom: 0.35rem; }
+/* Text that exists in one language only, inside a tool with a language toggle. */
+.tool[lang="de"] [data-only="en"], .tool[lang="en"] [data-only="de"] { display: none; }
