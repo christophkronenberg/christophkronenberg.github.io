@@ -180,6 +180,17 @@
   }
   function dot(F, x, y, cls, r) { F.top.appendChild(el("circle", { cx: F.sx(x), cy: F.sy(y), r: r || 4.5, "class": "pt " + cls })); }
   function setKpi(id, value, lab) { qs(id).textContent = value; if (lab !== undefined) qs(id + "-label").innerHTML = lab; }
+
+  // Per step: the current values P, the results S of the last draw, set(values) and redraw(),
+  // used by the prediction mode and the tasks at the end of this file.
+  var W = {};
+  function done(p, S, P) { var w = W[p]; w.S = S; w.P = P; if (w.learn) w.learn.update(S, P, JSON.stringify(P)); }
+  function setInputs(p, v) {
+    Object.keys(v).forEach(function (k) {
+      var n = qs(p + "-" + k + "-num"), r = qs(p + "-" + k + "-range");
+      if (n) { n.value = v[k]; r.value = v[k]; }
+    });
+  }
   // Calculation box under the explanation (step 4: under the key figures); one paragraph per line, empty lines skipped.
   function calc(p, lines) {
     var box = qs(p + "-calc-lines");
@@ -246,7 +257,9 @@
         T.c1flow(nf(c, 2), nf(d, 2), nf(s0, 2), nf(x0, 2), Math.abs(x0) < 1e-9 ? 0 : x0),
         stop.checked && Ts <= N ? T.c1stop(Ts, n, nf(1 - d, 2), nf(s[Ts], 2), nf(s[N], s[N] > 0 && s[N] < 0.01 ? 4 : 2)) : ""
       ]);
+      done("w1", { c: c, d: d, s0: s0, rp: rp, path: s }, { c: c, d: d, s: s0, T: Ts, stop: stop.checked });
     }
+    W.w1 = { set: function (v) { setInputs("w1", v); if ("stop" in v) stop.checked = !!v.stop; draw(); }, redraw: function () { draw(); } };
     draw();
   })();
 
@@ -295,7 +308,9 @@
       qs("w2-out").textContent = txt;
       qs("w2-desc").textContent = T.d2 + txt;
       qs("w2-tdesc").textContent = T.d2t + txt;
+      done("w2", { e: e, Tp: Tp, sEnd: sEnd, sN: s[N], up: up, K: R.K, S: R.S }, { e: e, T: Tp });
     }
+    W.w2 = { set: function (v) { setInputs("w2", v); draw(); }, redraw: function () { draw(); } };
     draw();
   })();
 
@@ -335,7 +350,9 @@
         R ? T.c3rest(nf(R.K, 2), nf(R.S, 2)) : T.c3none,
         R ? T.c3cons(nf(d, 2), nf(R.S, 2), nf(d * R.S, 2)) : ""
       ]);
+      done("w3", { A: A, d: d, R: R, cS: R ? d * R.S : 0 }, { A: A, d: d });
     }
+    W.w3 = { set: function (v) { setInputs("w3", v); draw(); }, redraw: function () { draw(); } };
     draw();
   })();
 
@@ -382,7 +399,168 @@
         T.c4fwd(nf(th, 2), f3(r.at(-1)), f3(r.at(1)), f3(r.at(0))),
         a > 0 ? T.c4ann(nf(th, 2), f3(r.at(-2)), f3(r.at(0)), f3(r.at(-1))) : ""
       ]);
+      done("w4", { th: th, a: a, cm1: r.at(-1), c0: r.at(0), LR: r.LR }, { th: th, a: a });
     }
+    W.w4 = { set: function (v) { setInputs("w4", v); draw(); }, redraw: function () { draw(); } };
     draw();
   })();
+
+  /* ---------- Prediction mode and tasks for each step ---------- */
+
+  function tx(de, en) { return { de: de, en: en }; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function same(x, y) { return Math.abs(x - y) < 1e-9; }
+  function f2(x) { return nf(x, 2); }
+  var R0 = rest(A0, D0);
+  // Addiction capital in period Tp after a push of e per period during the first Tp periods (step 2).
+  function pushEnd(e, Tp) { var s = 0; for (var t = 0; t < Tp; t++) s = (1 - D0) * s + cOf(s, A0) + e; return s; }
+  function addicted(e, Tp) { return pushEnd(e, Tp) > R0.K; }
+  function minPush(Tp) { for (var i = 0; i <= 40; i++) if (addicted(i * 0.05, Tp)) return i * 0.05; return NaN; }
+  function longRun(th) { return -1 / (1 - th - 0.9 * th); }
+  var UPDOWN = [{ id: "up", de: "Er steigt.", en: "It rises." }, { id: "down", de: "Er sinkt.", en: "It falls." }, { id: "same", de: "Er bleibt gleich.", en: "It stays the same." }];
+  // The same for a neuter noun (das Sucht-Gleichgewicht, das Verhältnis).
+  var UPDOWN_N = [{ id: "up", de: "Es steigt.", en: "It rises." }, { id: "down", de: "Es sinkt.", en: "It falls." }, { id: "same", de: "Es bleibt gleich.", en: "It stays the same." }];
+
+  var LEARN = {
+    w1: {
+      question: function (S) {
+        return { text: tx("Bei welchem Wert kommt das Suchtkapital zur Ruhe, wenn Ben dauerhaft c konsumiert?", "At which level does addiction capital come to rest if Ben keeps consuming c?"),
+                 min: 0, max: 40, step: 0.1, start: 0, answer: S.rp, tol: 0.1, show: f2, gap: f2 };
+      },
+      tasks: [
+        { type: "number", v0: { c: 2, d: 0.5 },
+          draw: function () { return { c: pick([1, 1.5, 2, 3]), d: pick([0.25, 0.4, 0.5, 0.75]) }; },
+          setup: function (v) { return { c: v.c, d: v.d, s: 0, stop: false }; },
+          answer: function (v) { return v.c / v.d; }, tol: 0.01,
+          text: function (v) { return tx("Rechnen Sie zuerst ohne Simulator: Ben konsumiert jede Periode c = " + f2(v.c) + ", die Abbaurate ist δ = " + f2(v.d) + ". Bei welchem Wert kommt das <b>Suchtkapital zur Ruhe</b>?",
+                                         "Calculate first without the simulator: Ben consumes c = " + f2(v.c) + " every period, and the depreciation rate is δ = " + f2(v.d) + ". At which level does <b>addiction capital come to rest</b>?"); },
+          hint: tx("Im Ruhepunkt fließt genauso viel zu wie ab: c = δ · s.", "At rest, inflow equals outflow: c = δ · s."),
+          ok: function (v) { return tx("s* = c / δ = " + f2(v.c) + " / " + f2(v.d) + " = " + f2(v.c / v.d) + ".", "s* = c / δ = " + f2(v.c) + " / " + f2(v.d) + " = " + f2(v.c / v.d) + "."); } },
+        { type: "number", v0: { c: 2, d: 0.5 },
+          draw: function () { return { c: pick([1, 1.5, 2, 3]), d: pick([0.25, 0.4, 0.5, 0.75]) }; },
+          setup: function (v) { return { c: v.c, d: v.d, s: 0, stop: false }; },
+          answer: function (v) { return (1 - v.d) * v.c + v.c; }, tol: 0.01,
+          text: function (v) { return tx("Ben beginnt mit s<sub>0</sub> = 0 und konsumiert c = " + f2(v.c) + " bei δ = " + f2(v.d) + ". Wie groß ist das Suchtkapital <b>nach zwei Perioden</b>, s<sub>2</sub>?",
+                                         "Ben starts with s<sub>0</sub> = 0 and consumes c = " + f2(v.c) + " with δ = " + f2(v.d) + ". How large is addiction capital <b>after two periods</b>, s<sub>2</sub>?"); },
+          hint: tx("s<sub>1</sub> = (1 − δ) · s<sub>0</sub> + c, dann s<sub>2</sub> = (1 − δ) · s<sub>1</sub> + c.", "s<sub>1</sub> = (1 − δ) · s<sub>0</sub> + c, then s<sub>2</sub> = (1 − δ) · s<sub>1</sub> + c."),
+          ok: function (v) { var s2 = (1 - v.d) * v.c + v.c, h = "s<sub>1</sub> = " + f2(v.c) + ", s<sub>2</sub> = (1 − " + f2(v.d) + ") · " + f2(v.c) + " + " + f2(v.c) + " = " + f2(s2) + ".";
+            return tx(h + " Der Ruhepunkt " + f2(v.c / v.d) + " ist noch nicht erreicht.", h + " The steady state " + f2(v.c / v.d) + " is not reached yet."); } },
+        { type: "choice", setup: { c: 2, d: 0.5, s: 0, T: 6, stop: true },
+          options: [{ id: "fast", de: "Schneller.", en: "Faster." }, { id: "slow", de: "Langsamer.", en: "More slowly." }, { id: "same", de: "Gleich schnell.", en: "At the same speed." }],
+          answer: "fast",
+          text: tx("Laden Sie die Startwerte: Ben hört ab Periode 6 auf. Erhöhen Sie δ von 0,5 auf 0,9. Wie baut sich das Suchtkapital nach dem Aufhören ab?",
+                   "Load the starting values: Ben stops from period 6. Raise δ from 0.5 to 0.9. How does addiction capital drain after he stops?"),
+          hint: tx("Ohne Konsum gilt s<sub>t+1</sub> = (1 − δ) · s<sub>t</sub>.", "Without consumption, s<sub>t+1</sub> = (1 − δ) · s<sub>t</sub>."),
+          ok: tx("Schneller: Nach n Perioden ohne Konsum ist noch der Anteil (1 − δ)<sup>n</sup> übrig. Nach zwei Perioden sind das bei δ = 0,9 nur 1 %, bei δ = 0,5 noch 25 %.",
+                 "Faster: after n periods without consumption, the share (1 − δ)<sup>n</sup> is left. After two periods that is only 1% with δ = 0.9, but 25% with δ = 0.5.") }
+      ]
+    },
+    w2: {
+      question: function (S) {
+        return { text: tx("Wie hoch ist Bens Suchtkapital nach 25 Perioden?", "How large is Ben's addiction capital after 25 periods?"),
+                 min: 0, max: 6, step: 0.05, start: 0, answer: S.sN, tol: 0.2, show: f2, gap: f2 };
+      },
+      tasks: [
+        { type: "state", setup: { e: 0.5, T: 2 },
+          text: tx("Der Anstoß dauert 2 Perioden. Finden Sie die <b>kleinste</b> zusätzliche Konsummenge e (auf 0,05 genau), bei der Ben süchtig wird.",
+                   "The push lasts 2 periods. Find the <b>smallest</b> extra consumption e (to 0.05) at which Ben becomes addicted."),
+          check: function (S, P) { return P.T === 2 && addicted(P.e, 2) && !addicted(P.e - 0.05, 2); },
+          hint: tx("Ben wird süchtig, wenn das Suchtkapital am Ende des Anstoßes über dem Kipppunkt K liegt. Erhöhen Sie e in Schritten von 0,05.",
+                   "Ben becomes addicted if addiction capital is above the tipping point K at the end of the push. Raise e in steps of 0.05."),
+          ok: function () { var m = minPush(2); return tx("Bei 2 Perioden reicht e = " + f2(m) + ": Danach liegt s über K = " + f2(R0.K) + ", und das Suchtkapital wächst von selbst bis S = " + f2(R0.S) + ". Ob jemand süchtig wird, hängt von Stärke und Dauer des Anstoßes ab, nicht nur von den Präferenzen.",
+                                                         "With 2 periods, e = " + f2(m) + " is enough: afterwards s is above K = " + f2(R0.K) + ", and addiction capital grows by itself up to S = " + f2(R0.S) + ". Whether someone becomes addicted depends on the size and length of the push, not only on preferences."); } },
+        { type: "choice",
+          options: [{ id: "anna", de: "Nur Anna", en: "Only Anna" }, { id: "ben", de: "Nur Ben", en: "Only Ben" }, { id: "both", de: "Beide", en: "Both" }, { id: "none", de: "Keiner", en: "Neither" }],
+          answer: "ben",
+          text: tx("Vergleichen Sie mit den beiden Knöpfen Anna (0,5 für 2 Perioden) und Ben (1 für 3 Perioden). Wer wird süchtig?",
+                   "Use the two buttons to compare Anna (0.5 for 2 periods) and Ben (1 for 3 periods). Who becomes addicted?"),
+          hint: tx("Achten Sie darauf, ob das Suchtkapital am Ende des Anstoßes über K liegt.", "Check whether addiction capital is above K at the end of the push."),
+          ok: tx("Nur Ben: Sein Anstoß hebt das Suchtkapital über den Kipppunkt K. Annas Suchtkapital fällt danach auf 0 zurück, obwohl sie dieselben Präferenzen hat.",
+                 "Only Ben: his push lifts addiction capital above the tipping point K. Anna's falls back to 0 afterwards, although she has the same preferences.") },
+        { type: "choice", setup: { e: 2, T: 4 },
+          options: [{ id: "grow", de: "Es wächst weiter.", en: "It keeps growing." }, { id: "S", de: "Es sinkt zurück auf S.", en: "It falls back to S." }, { id: "zero", de: "Es sinkt zurück auf 0.", en: "It falls back to 0." }],
+          answer: "S",
+          text: tx("Laden Sie die Startwerte: Der Anstoß hebt das Suchtkapital über das Sucht-Gleichgewicht S. Was passiert danach?",
+                   "Load the starting values: the push lifts addiction capital above the addiction steady state S. What happens afterwards?"),
+          hint: tx("Vergleichen Sie rechts von S die Zuflusskurve mit der Abflussgeraden.", "To the right of S, compare the inflow curve with the outflow line."),
+          ok: tx("Rechts von S fließt mehr ab als zu, also sinkt das Suchtkapital zurück auf S. S ist stabil, K nicht.",
+                 "To the right of S, outflow exceeds inflow, so addiction capital falls back to S. S is stable; K is not.") }
+      ]
+    },
+    w3: {
+      question: function (S) {
+        return { text: tx("Wie hoch ist der Konsum im Sucht-Gleichgewicht S mit diesen Werten?", "What is consumption in the addiction steady state S with these values?"),
+                 min: 0, max: 5, step: 0.05, start: 0, answer: S.cS, tol: 0.1, show: f2, gap: f2 };
+      },
+      tasks: [
+        { type: "choice", setup: { A: 2.9, d: 0.75 }, options: UPDOWN, answer: "up",
+          text: tx("Laden Sie die Startwerte: Eine Tabaksteuer senkt die Zuflusskurve (A von 3,4 auf 2,9). Was passiert mit dem <b>Kipppunkt K</b>?",
+                   "Load the starting values: a tobacco tax lowers the inflow curve (A from 3.4 to 2.9). What happens to the <b>tipping point K</b>?"),
+          hint: tx("Vergleichen Sie die blasse Ausgangslage mit der neuen Zuflusskurve.", "Compare the faded baseline with the new inflow curve."),
+          ok: function () { var R = rest(2.9, D0); return tx("K steigt von " + f2(R0.K) + " auf " + f2(R.K) + ": Es braucht einen stärkeren Anstoß, um süchtig zu werden. S sinkt von " + f2(R0.S) + " auf " + f2(R.S) + ".",
+                                                            "K rises from " + f2(R0.K) + " to " + f2(R.K) + ": it takes a stronger push to become addicted. S falls from " + f2(R0.S) + " to " + f2(R.S) + "."); } },
+        { type: "choice", setup: { A: 3.4, d: 0.95 }, options: UPDOWN_N, answer: "down",
+          text: tx("Laden Sie die Startwerte: Suchtkapital baut sich schneller ab (δ = 0,95). Was passiert mit dem <b>Sucht-Gleichgewicht S</b>?",
+                   "Load the starting values: addiction capital depreciates faster (δ = 0.95). What happens to the <b>addiction steady state S</b>?"),
+          hint: tx("Die Abflussgerade δ · s wird steiler.", "The outflow line δ · s gets steeper."),
+          ok: function () { var R = rest(A0, 0.95); return tx("S sinkt von " + f2(R0.S) + " auf " + f2(R.S) + ", und K steigt auf " + f2(R.K) + ".",
+                                                             "S falls from " + f2(R0.S) + " to " + f2(R.S) + ", and K rises to " + f2(R.K) + "."); } },
+        { type: "state", setup: { A: 3.4, d: 0.75 },
+          text: tx("Lassen Sie δ = 0,75 und senken Sie A, bis es kein Sucht-Gleichgewicht mehr gibt. Finden Sie das <b>größte</b> A (auf 0,05 genau), bei dem K und S verschwinden.",
+                   "Keep δ = 0.75 and lower A until there is no addiction steady state. Find the <b>largest</b> A (to 0.05) at which K and S disappear."),
+          check: function (S, P) { return same(P.d, 0.75) && !rest(P.A, 0.75) && !!rest(P.A + 0.05, 0.75); },
+          hint: tx("Senken Sie A in Schritten von 0,05 und beobachten Sie, wann die Zuflusskurve die Abflussgerade nicht mehr schneidet.",
+                   "Lower A in steps of 0.05 and watch when the inflow curve no longer crosses the outflow line."),
+          ok: tx("Darunter liegt die Zuflusskurve überall unter der Abflussgeraden. Ohne Ruhepunkt über 0 fällt jedes Suchtkapital auf 0 zurück: Eine Steuer, die A so weit senkt, verhindert Sucht ganz.",
+                 "Below this, the inflow curve lies below the outflow line everywhere. Without a rest point above 0, any addiction capital falls back to 0: a tax that lowers A this far prevents addiction altogether.") }
+      ]
+    },
+    w4: {
+      question: function (S) {
+        return { text: tx("Um wie viel ändert sich der Konsum vorausschauender Personen in der ersten Periode der Steuer (c₀)?", "By how much does forward-looking consumption change in the first period of the tax (c₀)?"),
+                 min: -5, max: 0, step: 0.05, start: 0, answer: S.c0, tol: 0.1, show: f2, gap: f2 };
+      },
+      tasks: [
+        { type: "number", v0: { th: 0.35 },
+          draw: function () { return { th: pick([0.2, 0.25, 0.3, 0.35, 0.4]) }; },
+          setup: function (v) { return { th: v.th, a: 1 }; },
+          answer: function (v) { return longRun(v.th); }, tol: 0.01,
+          text: function (v) { return tx("θ = " + f2(v.th) + ", β = 0,9, γ = 1: Um wie viel ändert sich der Konsum <b>langfristig</b>? Rechnen Sie mit dem Taschenrechner.",
+                                         "θ = " + f2(v.th) + ", β = 0.9, γ = 1: by how much does consumption change <b>in the long run</b>? Use a calculator."); },
+          hint: tx("Langfristig ist c<sub>t−1</sub> = c<sub>t</sub> = c<sub>t+1</sub> = c. Setzen Sie das in c = θ · c + β · θ · c − γ · p mit p = 1 ein.",
+                   "In the long run, c<sub>t−1</sub> = c<sub>t</sub> = c<sub>t+1</sub> = c. Substitute this into c = θ · c + β · θ · c − γ · p with p = 1."),
+          ok: function (v) { var h = "c = −γ / (1 − θ − β · θ) = −1 / (1 − " + f2(v.th) + " − " + nf(0.9 * v.th, 3) + ") = " + f2(longRun(v.th)) + ".";
+            return tx(h + " Kurzfristig ist die Reaktion kleiner: Das Suchtkapital passt sich erst nach und nach an.", h + " The short-run response is smaller: addiction capital adjusts only gradually."); } },
+        { type: "choice", setup: { th: 0.35, a: 1 },
+          options: [{ id: "down", de: "Ja, er sinkt schon vorher.", en: "Yes, it already falls." }, { id: "no", de: "Nein, erst ab Periode 0.", en: "No, only from period 0." }, { id: "up", de: "Ja, er steigt vorher.", en: "Yes, it rises beforehand." }],
+          answer: "down",
+          text: tx("Laden Sie die Startwerte: Die Steuer wird eine Periode vorher angekündigt. Ändert sich der Konsum vorausschauender Personen schon <b>vor</b> der Steuer?",
+                   "Load the starting values: the tax is announced one period ahead. Does forward-looking consumption change <b>before</b> the tax applies?"),
+          hint: tx("Vorausschauende Personen berücksichtigen, dass heutiger Konsum künftigen Konsum attraktiver macht.", "Forward-looking people take into account that consuming today makes future consumption more attractive."),
+          ok: tx("Ja: Wer vorausschauend ist, weiß, dass künftiger Konsum teurer wird, und baut schon vorher weniger Suchtkapital auf. Kurzsichtige reagieren erst ab Periode 0. Das ist ein Test auf rationale Sucht (Becker, Grossman und Murphy 1994).",
+                 "Yes: forward-looking people know that future consumption will cost more and build up less addiction capital beforehand. Myopic people respond only from period 0. This is a test of rational addiction (Becker, Grossman and Murphy 1994).") },
+        { type: "choice", setup: { th: 0.2, a: 1 }, options: UPDOWN_N, answer: "up",
+          text: tx("Laden Sie die Startwerte und erhöhen Sie θ (stärkere Sucht) von 0,2 auf 0,4. Was passiert mit dem Verhältnis von langfristiger zu kurzfristiger Reaktion (Periode 0)?",
+                   "Load the starting values and raise θ (stronger addiction) from 0.2 to 0.4. What happens to the ratio of the long-run to the short-run response (period 0)?"),
+          hint: tx("Vergleichen Sie die beiden Werte in den Kennzahlen bei θ = 0,2 und θ = 0,4.", "Compare the two values in the results at θ = 0.2 and θ = 0.4."),
+          ok: tx("Es steigt, von etwa 1,2 auf 1,6: Je stärker die Sucht, desto mehr wächst die Reaktion über die Zeit. Kurzfristige Schätzungen unterschätzen dann die langfristige Wirkung einer Steuer.",
+                 "It rises, from about 1.2 to 1.6: the stronger the addiction, the more the response grows over time. Short-run estimates then understate the long-run effect of a tax.") }
+      ]
+    }
+  };
+  if (window.ToolLearn) {
+    Object.keys(LEARN).forEach(function (p) {
+      var w = W[p];
+      if (!w || !qs(p + "-tasks")) return;
+      w.learn = window.ToolLearn({
+        prefix: p, lang: function () { return L; },
+        body: qs(p + "-body"), bar: qs(p + "-bar"), box: qs(p + "-box"), taskList: qs(p + "-tasks"),
+        question: LEARN[p].question, tasks: LEARN[p].tasks,
+        apply: function (v) { w.set(v); }, rerender: function () { w.redraw(); },
+        state: function () { return { S: w.S, P: w.P }; }
+      });
+      w.learn.relabel();
+      w.redraw();
+    });
+  }
 })();
