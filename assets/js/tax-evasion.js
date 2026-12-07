@@ -44,13 +44,13 @@
 
   /* ---------- Data ---------- */
 
-  var LECTURE = { p: 0.35, theta: 1, t: 0.3, Y: 10, rho: 1, c: 0 };
+  var LECTURE = { p: 0.35, theta: 1, t: 0.3, Y: 10, rho: 1, c: 2 };
 
   var PRESETS = [
     { id: "lecture", set: LECTURE,
       name: { de: "Beispiel aus der Vorlesung", en: "Lecture example" },
-      note: { de: "p = 0,35, θ = 1, t = 0,3, Y = 10, ρ = 1: das Zahlenbeispiel aus Vorlesung 4 der Finanzwissenschaftlichen Steuerlehre. Die Vorlesung rechnet mit U = ln(Y − 2); mit Existenzminimum c = 2 (unter „Für Fortgeschrittene“) ergibt sich ihr Optimum mit 50 %.",
-              en: "p = 0.35, θ = 1, t = 0.3, Y = 10, ρ = 1: the worked example from lecture 4 of my public economics course. The lecture uses U = ln(Y − 2); with subsistence level c = 2 (under “Advanced”) you get its optimum of 50%." } },
+      note: { de: "p = 0,35, θ = 1, t = 0,3, Y = 10, ρ = 1 und Existenzminimum c = 2 (unter „Für Fortgeschrittene“): das Zahlenbeispiel aus Vorlesung 4 der Finanzwissenschaftlichen Steuerlehre mit U = ln(Y − 2). Die Person verschweigt 50 % ihres Einkommens. Mit c = 0 wären es 70 %.",
+              en: "p = 0.35, θ = 1, t = 0.3, Y = 10, ρ = 1 and subsistence level c = 2 (under “Advanced”): the worked example from lecture 4 of my public economics course, with U = ln(Y − 2). The person conceals 50% of their income. With c = 0 it would be 70%." } },
     { id: "de", set: { p: 0.016, theta: 0.18 },
       name: { de: "Deutschland", en: "Germany" },
       note: { de: "p = 1,6 %: Prüfungsquote der Betriebsprüfung 2024 (Kleinstbetriebe 0,7 %). θ = 0,18: Hinterziehungszinsen von 0,5 % pro Monat bei Entdeckung nach drei Jahren. Geld- oder Freiheitsstrafe kommt hinzu, θ ist also eine Untergrenze.",
@@ -229,8 +229,11 @@
     { de: "Bangladesch", en: "Bangladesh", p: 0.025, theta: 0.45 },
     { de: "Pakistan", en: "Pakistan", p: 0.023, theta: 1 }
   ];
-  // p at which a person with θ = 1, t = 0.3, ρ = 1 and c = 0 conceals the share s.
-  function pForShare(s) { var k = (0.7 - 0.3 * s) / (0.7 + 0.3 * s); return k / (1 + k); }
+  // p at which the person in the lecture example (ρ = 1) conceals the share s.
+  function pForShare(s) {
+    var L = LECTURE, B = (1 - L.t) * L.Y - L.c, E = s * L.Y, k = (B - E * L.t * L.theta) / (B + E * L.t);
+    return k / (L.theta + k);
+  }
 
   var TASKS = [
     { type: "number", v0: { theta: 1 },
@@ -238,8 +241,8 @@
       setup: function (v) { return lectureWith({ theta: v.theta }); },
       answer: function (v) { return 1 / (1 + v.theta); }, tol: 0.005,
       text: function (v) { return both(function (L) { return L === "de" ?
-        "Vorlesungsbeispiel mit θ = " + nn(v.theta, L) + ": Bei welcher Entdeckungswahrscheinlichkeit p hört die Hinterziehung <b>gerade auf</b>?" :
-        "Lecture example with θ = " + nn(v.theta, L) + ": at which probability of detection p does evasion <b>just stop</b>?"; }); },
+        (v.theta === 1 ? "Vorlesungsbeispiel mit θ = 1" : "Vorlesungsbeispiel, aber mit θ = " + nn(v.theta, L)) + ": Bei welcher Entdeckungswahrscheinlichkeit p hört die Hinterziehung <b>gerade auf</b>?" :
+        (v.theta === 1 ? "Lecture example with θ = 1" : "Lecture example, but with θ = " + nn(v.theta, L)) + ": at which probability of detection p does evasion <b>just stop</b>?"; }); },
       hint: { de: "Hinterzogen wird nur, wenn der erwartete Gewinn je Euro, 1 − p, größer ist als der erwartete Verlust pθ.",
               en: "There is evasion only if the expected gain per euro, 1 − p, exceeds the expected loss pθ." },
       ok: function (v) { return both(function (L) { var h = "p = 1 / (1 + θ) = 1 / (1 + " + nn(v.theta, L) + ") = " + nn(1 / (1 + v.theta), L, 3); return L === "de" ?
@@ -265,8 +268,8 @@
               en: "Lecture example: the tax rate t rises from 0.30 to 0.45. What happens to the <b>share concealed</b>? Predict first, then check in the simulator." },
       hint: { de: "Laden Sie die Startwerte und setzen Sie t = 0,45.",
               en: "Load the starting values and set t = 0.45." },
-      ok: { de: "Er sinkt von 70 % auf rund 37 %. Gewinn und Strafe sind beide proportional zu t, das Verhältnis von Chance und Risiko bleibt also gleich. Es bleibt der Einkommenseffekt: Die Person wird ärmer und bei abnehmender absoluter Risikoaversion vorsichtiger (Yitzhaki 1974).",
-            en: "It falls from 70% to about 37%. Gain and penalty are both proportional to t, so the balance of chance and risk is unchanged. What remains is the income effect: the person becomes poorer and, with decreasing absolute risk aversion, more cautious (Yitzhaki 1974)." } },
+      ok: { de: "Er sinkt von 50 % auf rund 23 %. Gewinn und Strafe sind beide proportional zu t, das Verhältnis von Chance und Risiko bleibt also gleich. Es bleibt der Einkommenseffekt: Die Person wird ärmer und bei abnehmender absoluter Risikoaversion vorsichtiger (Yitzhaki 1974).",
+            en: "It falls from 50% to about 23%. Gain and penalty are both proportional to t, so the balance of chance and risk is unchanged. What remains is the income effect: the person becomes poorer and, with decreasing absolute risk aversion, more cautious (Yitzhaki 1974)." } },
     { type: "state", v0: { s: 30 },
       draw: function () { return { s: pick([10, 20, 30, 40, 50, 60]) }; },
       setup: LECTURE,
@@ -275,18 +278,18 @@
         "Lecture example: change <b>only p</b> so that the person conceals exactly <b>" + v.s + "%</b> of their income."; }); },
       check: function (S, P, v) {
         return S.valid && Math.abs(S.share - v.s / 100) <= 0.005 && Math.abs(P.theta - 1) < 1e-9 &&
-          Math.abs(P.t - 0.3) < 1e-9 && Math.abs(P.rho - 1) < 1e-9 && P.c === 0;
+          Math.abs(P.t - 0.3) < 1e-9 && Math.abs(P.rho - 1) < 1e-9 && Math.abs(P.c - LECTURE.c) < 1e-9 && P.Y === LECTURE.Y;
       },
-      hint: { de: "Je höher p, desto weniger wird verschwiegen: Bei p = 0,35 sind es 70 %, ab p = 0,5 nichts mehr. Tasten Sie sich heran.",
-              en: "The higher p, the less is concealed: at p = 0.35 the share is 70%, from p = 0.5 on it is zero. Work your way there." },
+      hint: { de: "Je höher p, desto weniger wird verschwiegen: Bei p = 0,35 sind es 50 %, ab p = 0,5 nichts mehr. Tasten Sie sich heran.",
+              en: "The higher p, the less is concealed: at p = 0.35 the share is 50%, from p = 0.5 on it is zero. Work your way there." },
       ok: function (v) { var p = pForShare(v.s / 100); return both(function (L) { return L === "de" ?
         "Bei p ≈ " + nn(p, L, 3) + " sind es " + v.s + " %. Schon eine moderat höhere Entdeckungswahrscheinlichkeit senkt die Hinterziehung stark." :
         "At p ≈ " + nn(p, L, 3) + " the share is " + v.s + "%. Even a moderately higher probability of detection reduces evasion a lot."; }); } },
-    { type: "choice", setup: LECTURE, options: DOWN_UP, answer: "same",
+    { type: "choice", setup: lectureWith({ c: 0 }), options: DOWN_UP, answer: "same",
       text: { de: "Vorlesungsbeispiel mit c = 0: Das Einkommen Y verdoppelt sich. Was passiert mit dem <b>verschwiegenen Anteil</b>?",
               en: "Lecture example with c = 0: income Y doubles. What happens to the <b>share concealed</b>?" },
-      hint: { de: "Laden Sie die Startwerte und setzen Sie Y = 20.",
-              en: "Load the starting values and set Y = 20." },
+      hint: { de: "Laden Sie die Startwerte (mit c = 0) und setzen Sie Y = 20.",
+              en: "Load the starting values (with c = 0) and set Y = 20." },
       ok: { de: "Er bleibt bei 70 %. Mit c = 0 ist die relative Risikoaversion konstant: Doppelt so reiche Personen verschweigen doppelt so viel, also denselben Anteil.",
             en: "It stays at 70%. With c = 0, relative risk aversion is constant: people twice as rich conceal twice as much, so the same share." } },
     { type: "choice", setup: LECTURE, options: DOWN_UP, answer: "down",
@@ -294,8 +297,8 @@
               en: "Lecture example: risk aversion ρ rises from 1 to 2. What happens to the <b>share concealed</b>?" },
       hint: { de: "Laden Sie die Startwerte und setzen Sie ρ = 2.",
               en: "Load the starting values and set ρ = 2." },
-      ok: { de: "Er sinkt von 70 % auf rund 36 %. Wer Risiko stärker scheut, gewichtet den Verlust bei Entdeckung stärker.",
-            en: "It falls from 70% to about 36%. Someone more averse to risk puts more weight on the loss if detected." } }
+      ok: { de: "Er sinkt von 50 % auf rund 26 %. Wer Risiko stärker scheut, gewichtet den Verlust bei Entdeckung stärker.",
+            en: "It falls from 50% to about 26%. Someone more averse to risk puts more weight on the loss if detected." } }
   ];
 
   /* ---------- State and DOM ---------- */
@@ -365,6 +368,9 @@
       qs(k + "-range").value = P[k];
       qs(k + "-num").value = P[k];
     });
+    // Show the subsistence level whenever it is in use.
+    var adv = root.querySelector("details.advanced");
+    if (adv && P.c !== 0) adv.open = true;
   }
 
   function bindInputs() {
