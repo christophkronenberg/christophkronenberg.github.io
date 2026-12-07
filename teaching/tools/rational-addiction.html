@@ -6,6 +6,11 @@ permalink: /teaching/tools/rational-addiction/
 show_title: false
 wide: true
 description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Schritten mit je einer kleinen Simulation, von der Badewanne des Suchtkapitals über den Kipppunkt bis zu angekündigten Tabaksteuern.
+alternates:
+  - lang: de
+    url: /teaching/tools/rational-addiction/
+  - lang: en
+    url: /teaching/tools/rational-addiction/en/
 ---
 
 <div class="tool bunch" id="ra-tool" lang="de">
@@ -69,6 +74,9 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
     </div>
   </div>
   <div class="tool-results">
+    <div class="predict-bar" id="w1-bar"></div>
+    <div class="predict-box" id="w1-box" hidden></div>
+    <div id="w1-body">
     <div class="kpis" aria-live="polite">
       <div class="kpi"><span class="kpi-value" id="w1-rp">–</span><span class="kpi-label" id="w1-rp-label">Ruhepunkt c / δ</span></div>
       <div class="kpi"><span class="kpi-value" id="w1-flow">–</span><span class="kpi-label" id="w1-flow-label">Zufluss / Abfluss am Anfang</span></div>
@@ -78,6 +86,7 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
       <svg id="w1-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w1-desc"><desc id="w1-desc"></desc></svg>
       <p class="legend">Punkte: Suchtkapital in jeder Periode. Gestrichelt: Ruhepunkt c / δ. Grau hinterlegt: Perioden ohne Konsum.</p>
     </figure>
+    </div>
   </div>
 </div>
 
@@ -89,6 +98,8 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
   <li>Erhöhen Sie δ: Der Ruhepunkt sinkt, und das Suchtkapital erreicht ihn schneller.</li>
   <li>Hört Ben auf, halbiert sich s bei δ = 0,5 jede Periode.</li>
 </ul>
+<h3 id="w1-tasks-h">Aufgaben</h3>
+<ol class="task-list" id="w1-tasks" aria-labelledby="w1-tasks-h"></ol>
 </div>
 </section>
 
@@ -118,6 +129,9 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
     </div>
   </div>
   <div class="tool-results">
+    <div class="predict-bar" id="w2-bar"></div>
+    <div class="predict-box" id="w2-box" hidden></div>
+    <div id="w2-body">
     <p class="explain" id="w2-out" aria-live="polite"></p>
     <figure class="plot">
       <svg id="w2-phase" viewBox="0 0 520 350" role="img" aria-labelledby="w2-desc"><desc id="w2-desc"></desc></svg>
@@ -127,6 +141,7 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
       <svg id="w2-time" viewBox="0 0 520 280" role="img" aria-labelledby="w2-tdesc"><desc id="w2-tdesc"></desc></svg>
       <p class="legend">Suchtkapital über die Zeit. Grau hinterlegt: Perioden mit Anstoß.</p>
     </figure>
+    </div>
   </div>
 </div>
 
@@ -137,6 +152,8 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
   <li>Setzen Sie die Dauer auf 1 und suchen Sie den kleinsten Anstoß, der abhängig macht. Er liegt knapp über K.</li>
   <li>Ein kleiner, aber langer Anstoß: Bei 0,3 pro Periode reicht auch die längste Dauer nicht, bei 0,7 genügen schon zwei Perioden.</li>
 </ul>
+<h3 id="w2-tasks-h">Aufgaben</h3>
+<ol class="task-list" id="w2-tasks" aria-labelledby="w2-tasks-h"></ol>
 </div>
 </section>
 
@@ -165,6 +182,9 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
     </div>
   </div>
   <div class="tool-results">
+    <div class="predict-bar" id="w3-bar"></div>
+    <div class="predict-box" id="w3-box" hidden></div>
+    <div id="w3-body">
     <div class="kpis" aria-live="polite">
       <div class="kpi"><span class="kpi-value" id="w3-K">–</span><span class="kpi-label" id="w3-K-label">Kipppunkt K: vorher → jetzt</span></div>
       <div class="kpi"><span class="kpi-value" id="w3-S">–</span><span class="kpi-label" id="w3-S-label">Sucht-Gleichgewicht S: vorher → jetzt</span></div>
@@ -175,6 +195,7 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
       <svg id="w3-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w3-desc"><desc id="w3-desc"></desc></svg>
       <p class="legend">Blass: Ausgangslage. Kräftig: mit den gewählten Werten. Rot und hohl: Kipppunkt K; schwarz: stabile Ruhepunkte.</p>
     </figure>
+    </div>
   </div>
 </div>
 
@@ -185,6 +206,8 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
   <li>„Schnellerer Abbau“ wirkt wie die Steuer, „Mehr Einkommen“ umgekehrt.</li>
   <li>Senken Sie A weiter. Unterhalb von etwa A = 2,2 liegt die Kurve überall unter der Geraden: K und S verschwinden, und nur die Abstinenz bleibt.</li>
 </ul>
+<h3 id="w3-tasks-h">Aufgaben</h3>
+<ol class="task-list" id="w3-tasks" aria-labelledby="w3-tasks-h"></ol>
 </div>
 </section>
 
@@ -214,6 +237,9 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
     </div>
   </div>
   <div class="tool-results">
+    <div class="predict-bar" id="w4-bar"></div>
+    <div class="predict-box" id="w4-box" hidden></div>
+    <div id="w4-body">
     <div class="kpis" aria-live="polite">
       <div class="kpi"><span class="kpi-value" id="w4-ann">–</span><span class="kpi-label" id="w4-ann-label"></span></div>
       <div class="kpi"><span class="kpi-value" id="w4-sr">–</span><span class="kpi-label" id="w4-sr-label">Erste Periode der Steuer: vorausschauend / kurzsichtig</span></div>
@@ -223,6 +249,7 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
       <svg id="w4-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w4-desc"><desc id="w4-desc"></desc></svg>
       <p class="legend">Durchgezogen mit Punkten: vorausschauender Raucher. Grau gestrichelt: kurzsichtiger Raucher. Schwarz gestrichelt: langfristige Wirkung.</p>
     </figure>
+    </div>
   </div>
 </div>
 
@@ -234,6 +261,8 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
   <li>Erhöhen Sie θ: Die langfristige Wirkung wächst stärker als die im ersten Jahr. Wer nach einem Jahr Bilanz zieht, unterschätzt die Wirkung einer Tabaksteuer.</li>
   <li>Verlängern Sie die Zeit zwischen Ankündigung und Inkrafttreten: Die Reaktion beginnt früher, ist anfangs aber klein.</li>
 </ul>
+<h3 id="w4-tasks-h">Aufgaben</h3>
+<ol class="task-list" id="w4-tasks" aria-labelledby="w4-tasks-h"></ol>
 </div>
 </section>
 
@@ -262,4 +291,5 @@ description: Das Modell rationaler Sucht von Becker und Murphy (1988) in vier Sc
 <link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/bunching.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/rational-addiction.css' | relative_url }}">
+<script src="{{ '/assets/js/tool-learn.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/rational-addiction.js' | relative_url }}"></script>
