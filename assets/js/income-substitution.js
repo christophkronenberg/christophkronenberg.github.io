@@ -338,7 +338,14 @@
     F.top.appendChild(el("polygon", { points: X2 + "," + Y + " " + (X2 + h) + "," + (Y - 4) + " " + (X2 + h) + "," + (Y + 4), "class": "effect-head" }));
     // Label beside the arrow: to the right of its right end or to the left of its left end.
     var right = side === "right", xl = right ? Math.max(X1, X2) + 6 : Math.min(X1, X2) - 6;
-    F.top.appendChild(el("text", { x: xl, y: Y + 4, "text-anchor": right ? "start" : "end", "class": "note-label" }, text));
+    var lab = el("text", { x: xl, y: Y + 4, "text-anchor": right ? "start" : "end", "class": "note-label" }, text);
+    F.top.appendChild(lab);
+    // A label on the left that would cross the y axis moves to the right of the arrow.
+    if (!right) {
+      var bb = null;
+      try { bb = lab.getBBox(); } catch (e) { bb = null; }
+      if (!bb || bb.width === 0 || bb.x < F.box.l + 2) { lab.setAttribute("x", Math.max(X1, X2) + 6); lab.setAttribute("text-anchor", "start"); }
+    }
   }
 
   /* ---------- Charts ---------- */
