@@ -44,12 +44,12 @@
   var PRESETS = [
     { id: "base", set: BASE,
       name: { de: "Ausgangsfall", en: "Baseline" },
-      note: { de: "ε_D = −0,5, ε_S = 1,5, t = 2 Euro: Die Nachfrage reagiert schwächer auf den Preis als das Angebot. Die Zahlenbeispiele dienen der Veranschaulichung; die empirischen Beispiele stützen sich auf Studien.",
-              en: "ε_D = −0.5, ε_S = 1.5, t = 2 euros: demand responds less to the price than supply. The numerical examples are for illustration; the empirical examples draw on studies." } },
+      note: { de: "ε<sub>D</sub> = −0,5, ε<sub>S</sub> = 1,5, t = 2 Euro: Die Nachfrage reagiert schwächer auf den Preis als das Angebot. Die Zahlenbeispiele dienen der Veranschaulichung; die empirischen Beispiele stützen sich auf Studien.",
+              en: "ε<sub>D</sub> = −0.5, ε<sub>S</sub> = 1.5, t = 2 euros: demand responds less to the price than supply. The numerical examples are for illustration; the empirical examples draw on studies." } },
     { id: "equal", set: { ed: 1, es: 1, t: 2, m: 0 },
       name: { de: "Gleich elastisch", en: "Equal elasticities" },
-      note: { de: "ε_D = −1, ε_S = 1: Beide Marktseiten reagieren gleich stark und tragen je die Hälfte.",
-              en: "ε_D = −1, ε_S = 1: both sides of the market respond equally and bear half each." } },
+      note: { de: "ε<sub>D</sub> = −1, ε<sub>S</sub> = 1: Beide Marktseiten reagieren gleich stark und tragen je die Hälfte.",
+              en: "ε<sub>D</sub> = −1, ε<sub>S</sub> = 1: both sides of the market respond equally and bear half each." } },
     { id: "inelD", set: { ed: 0.1, es: 1.5, t: 2, m: 0 },
       name: { de: "Sehr unelastische Nachfrage", en: "Very inelastic demand" },
       note: { de: "Die Konsumenten können kaum ausweichen und tragen fast die ganze Steuer. Die Menge sinkt kaum, die Zusatzlast ist klein.",
@@ -64,20 +64,20 @@
               en: "Each unit causes damage of 3 euros to third parties. Raise t step by step to 3 and beyond." } },
     { id: "us_gas", group: "emp", set: { ed: 0.15, es: 0.35, t: 0.4, m: 0 },
       name: { de: "USA: Benzin, Aussetzung der Sales Tax 2000", en: "US: gasoline sales tax suspension 2000" },
-      note: { de: "Indiana und Illinois setzten im Juli 2000 die Sales Tax auf Benzin aus. Doyle und Samphantharak (2008) finden, dass rund 70 % der Steuersenkung bei den Konsumenten ankamen; bei der Wiedereinführung in Indiana waren es 100 %. Sie verweisen auf Schätzungen der Nachfrageelastizität für Benzin zwischen −0,05 und −0,25; hier ε_D = −0,15. ε_S ist so gewählt, dass die Konsumenten 70 % tragen. t = 0,4 entspricht 4 % des Preises; bei voller Weitergabe hätten sich die Preise in Indiana um 4,0 % ändern müssen. Eine Steuersenkung wirkt im Modell spiegelbildlich.",
-              en: "Indiana and Illinois suspended the sales tax on gasoline in July 2000. Doyle and Samphantharak (2008) find that about 70% of the tax cut reached consumers; when Indiana reinstated the tax, 100% was passed through. They point to estimates of the demand elasticity for gasoline between −0.05 and −0.25; here ε_D = −0.15. ε_S is set so that consumers bear 70%. t = 0.4 is 4% of the price; with full pass-through, prices in Indiana would have changed by 4.0%. In the model, a tax cut is the mirror image of a tax increase." } },
+      note: { de: "Indiana und Illinois setzten im Juli 2000 die Sales Tax auf Benzin aus. Doyle und Samphantharak (2008) finden, dass rund 70 % der Steuersenkung bei den Konsumenten ankamen; bei der Wiedereinführung in Indiana waren es 100 %. Sie verweisen auf Schätzungen der Nachfrageelastizität für Benzin zwischen −0,05 und −0,25; hier ε<sub>D</sub> = −0,15. ε<sub>S</sub> ist so gewählt, dass die Konsumenten 70 % tragen. t = 0,4 entspricht 4 % des Preises; bei voller Weitergabe hätten sich die Preise in Indiana um 4,0 % ändern müssen. Eine Steuersenkung wirkt im Modell spiegelbildlich.",
+              en: "Indiana and Illinois suspended the sales tax on gasoline in July 2000. Doyle and Samphantharak (2008) find that about 70% of the tax cut reached consumers; when Indiana reinstated the tax, 100% was passed through. They point to estimates of the demand elasticity for gasoline between −0.05 and −0.25; here ε<sub>D</sub> = −0.15. ε<sub>S</sub> is set so that consumers bear 70%. t = 0.4 is 4% of the price; with full pass-through, prices in Indiana would have changed by 4.0%. In the model, a tax cut is the mirror image of a tax increase." } },
     { id: "us_cig", group: "emp", set: { ed: 0.4, es: 20, t: 2, m: 0 },
       name: { de: "USA: Zigarettensteuern der Bundesstaaten", en: "US: state cigarette taxes" },
-      note: { de: "Evans, Ringel und Stech (1999) finden für die US-Bundesstaaten, dass Zigarettensteuern zu 100 % an die Konsumenten weitergegeben werden: Ein Dollar Steuer erhöhte den Preis um 1,01 Dollar (real 0,92 Dollar). Sie schätzen eine Nachfrageelastizität von −0,30 bis −0,50; hier ε_D = −0,4. Volle Weitergabe bedeutet im Modell ε_S → ∞; hier ε_S = 20, das ergibt 98 %. Ein so elastisches Angebot ist innerhalb eines Bundesstaats plausibel, weil Anbieter in andere Staaten ausweichen können, auf Bundesebene weniger.",
-              en: "Evans, Ringel and Stech (1999) find for US states that cigarette taxes are passed through 100% to consumers: a $1 tax raised the price by $1.01 ($0.92 in real terms). They estimate a demand elasticity of −0.30 to −0.50; here ε_D = −0.4. Full pass-through means ε_S → ∞ in the model; here ε_S = 20, which gives 98%. Such elastic supply is plausible within a state, because suppliers can sell in other states, but less so at the federal level." } },
+      note: { de: "Evans, Ringel und Stech (1999) finden für die US-Bundesstaaten, dass Zigarettensteuern zu 100 % an die Konsumenten weitergegeben werden: Ein Dollar Steuer erhöhte den Preis um 1,01 Dollar (real 0,92 Dollar). Sie schätzen eine Nachfrageelastizität von −0,30 bis −0,50; hier ε<sub>D</sub> = −0,4. Volle Weitergabe bedeutet im Modell ε<sub>S</sub> → ∞; hier ε<sub>S</sub> = 20, das ergibt 98 %. Ein so elastisches Angebot ist innerhalb eines Bundesstaats plausibel, weil Anbieter in andere Staaten ausweichen können, auf Bundesebene weniger.",
+              en: "Evans, Ringel and Stech (1999) find for US states that cigarette taxes are passed through 100% to consumers: a $1 tax raised the price by $1.01 ($0.92 in real terms). They estimate a demand elasticity of −0.30 to −0.50; here ε<sub>D</sub> = −0.4. Full pass-through means ε<sub>S</sub> → ∞ in the model; here ε<sub>S</sub> = 20, which gives 98%. Such elastic supply is plausible within a state, because suppliers can sell in other states, but less so at the federal level." } },
     { id: "de_fuel", group: "emp", set: { ed: 0.3, es: 1.4, t: 0.8, m: 0 },
       name: { de: "Deutschland: Tankrabatt 2026 (Diesel)", en: "Germany: fuel tax cut 2026 (diesel)" },
       note: { de: "Seit dem 1. Oktober 2026 ist die Energiesteuer auf Kraftstoffe gesenkt, mit Mehrwertsteuer um rund 17 Cent je Liter. Nach dem ifo-Tankrabatt-Tracker kamen bei Diesel im Oktober rund 14 der 17 Cent bei den Konsumenten an (82 %), bei Super E5 zuletzt die vollen 17 Cent. Die Elastizitäten sind so gewählt, dass die Konsumenten 82 % tragen; ihre Höhe ist nicht geschätzt. t = 0,8 entspricht etwa 17 Cent bei einem Literpreis von gut 2 Euro. Zur Diskussion: Liegt die unvollständige Weitergabe an einem elastischen Angebot oder an Marktmacht der Tankstellen?",
               en: "Since 1 October 2026, Germany has cut the energy tax on motor fuels, by about 17 cents per litre including VAT. According to the ifo fuel discount tracker, about 14 of the 17 cents reached diesel consumers in October (82%), and the full 17 cents reached buyers of E5 petrol in the latest week. The elasticities are set so that consumers bear 82%; their levels are not estimates. t = 0.8 corresponds to about 17 cents at a price of just over 2 euros per litre. For discussion: is incomplete pass-through due to elastic supply or to the market power of petrol stations?" } },
     { id: "bd_cig", group: "emp", set: { ed: 0.17, es: 3, t: 2, m: 0 },
       name: { de: "Bangladesch: günstige Zigaretten", en: "Bangladesh: low-price cigarettes" },
-      note: { de: "ε_D = −0,17 ist die geschätzte Gesamtelastizität des Konsums günstiger Zigaretten in Bangladesch (Shimul, Hussain & Nargis 2024, ITC-Befragungen 2009–2015). Für das Angebot gibt es keine Schätzung; es ist hier elastisch angenommen (ε_S = 3), wie in Simulationen, die volle Überwälzung unterstellen. Weil die Nachfrage so unelastisch ist, tragen die Konsumenten fast die ganze Steuer, und die Zusatzlast bleibt klein. In Bangladesch hängt der Steuersatz von der Preisstufe ab; bei teuren Marken lagen die Marktpreise über den behördlich empfohlenen Preisen, günstige Marken blieben relativ billig (Nargis et al. 2020). Das kann ein Modell mit einem einzigen Markt nicht abbilden.",
-              en: "ε_D = −0.17 is the estimated total elasticity of consumption of low-price cigarettes in Bangladesh (Shimul, Hussain & Nargis 2024, ITC surveys 2009–2015). There is no estimate for supply; it is assumed elastic here (ε_S = 3), as in simulations that assume full pass-through. Because demand is so inelastic, consumers bear almost the whole tax and the excess burden stays small. In Bangladesh the tax rate depends on the price tier; for high-price brands, market prices were above the government's recommended prices, while low-price brands stayed relatively cheap (Nargis et al. 2020). A model with a single market cannot capture this." } },
+      note: { de: "ε<sub>D</sub> = −0,17 ist die geschätzte Gesamtelastizität des Konsums günstiger Zigaretten in Bangladesch (Shimul, Hussain &amp; Nargis 2024, ITC-Befragungen 2009–2015). Für das Angebot gibt es keine Schätzung; es ist hier elastisch angenommen (ε<sub>S</sub> = 3), wie in Simulationen, die volle Überwälzung unterstellen. Weil die Nachfrage so unelastisch ist, tragen die Konsumenten fast die ganze Steuer, und die Zusatzlast bleibt klein. In Bangladesch hängt der Steuersatz von der Preisstufe ab; bei teuren Marken lagen die Marktpreise über den behördlich empfohlenen Preisen, günstige Marken blieben relativ billig (Nargis et al. 2020). Das kann ein Modell mit einem einzigen Markt nicht abbilden.",
+              en: "ε<sub>D</sub> = −0.17 is the estimated total elasticity of consumption of low-price cigarettes in Bangladesh (Shimul, Hussain &amp; Nargis 2024, ITC surveys 2009–2015). There is no estimate for supply; it is assumed elastic here (ε<sub>S</sub> = 3), as in simulations that assume full pass-through. Because demand is so inelastic, consumers bear almost the whole tax and the excess burden stays small. In Bangladesh the tax rate depends on the price tier; for high-price brands, market prices were above the government's recommended prices, while low-price brands stayed relatively cheap (Nargis et al. 2020). A model with a single market cannot capture this." } },
     { id: "za_ssb", group: "emp", set: { ed: 1, es: 2.1, t: 1, m: 0 },
       name: { de: "Südafrika: Zuckerabgabe auf Softdrinks", en: "South Africa: sugar levy on soft drinks" },
       note: { de: "Seit April 2018 erhebt Südafrika die Health Promotion Levy: 0,021 Rand je Gramm Zucker oberhalb von 4 g je 100 ml. Stacey et al. (2019) schätzen, dass bei zuckerreichen kohlensäurehaltigen Getränken rund 68 % der Abgabe an die Konsumenten weitergegeben wurden, bei Gebinden unter 400 ml etwa 100 %, bei größeren nur 51 bis 56 %. Die Elastizitäten sind so gewählt, dass die Konsumenten 68 % tragen; ihre Höhe ist nicht geschätzt, und t ist zur Veranschaulichung gesetzt. Frage: Welche Elastizitäten passen zu den kleinen Gebinden?",
@@ -106,7 +106,7 @@
       dwl_label: "Zusatzlast (Dreieck ABC), das sind {r} des Aufkommens",
       dwl_label_nt: "Zusatzlast: Die gesamte Konsumenten- und Produzentenrente geht verloren",
       gain_label: "Wohlfahrtsänderung durch die Steuer, einschließlich des vermiedenen externen Schadens",
-      both_zero: "Wenn ε_D und ε_S beide 0 sind, ist die Verteilung der Steuerlast nicht bestimmt. Setzen Sie mindestens eine Elastizität ungleich 0.",
+      both_zero: "Wenn ε<sub>D</sub> und ε<sub>S</sub> beide 0 sind, ist die Verteilung der Steuerlast nicht bestimmt. Setzen Sie mindestens eine Elastizität ungleich 0.",
       explain_none: "Ohne Steuer liegt das Gleichgewicht in A: p₀* = q₀* = {p0}, x₀* = {q0}. Erhöhen Sie die Steuer t.",
       explain_inc: "Die Konsumenten tragen {sb}, die Produzenten {ss} der Steuerlast: Die unelastischere Marktseite trägt den größeren Teil. Wer gesetzlich zur Zahlung verpflichtet ist, spielt keine Rolle. Wechseln Sie oben die statutorische Inzidenz: x₁*, p₁* und q₁* bleiben gleich. Die Zusatzlast ABC (grau) entsteht, weil die Menge von x₀* auf x₁* sinkt. Sie steigt mit dem Quadrat des Steuersatzes: Bei doppeltem t vervierfacht sie sich.",
       explain_fixed: "Eine Marktseite reagiert nicht auf den Preis (Elastizität 0). Sie trägt die ganze Steuer, die Menge ändert sich nicht, und es entsteht keine Zusatzlast.",
@@ -157,7 +157,7 @@
       dwl_label: "Excess burden (triangle ABC), which is {r} of revenue",
       dwl_label_nt: "Excess burden: all consumer and producer surplus is lost",
       gain_label: "Change in welfare from the tax, including the external damage avoided",
-      both_zero: "If ε_D and ε_S are both 0, the split of the tax burden is not determined. Set at least one elasticity different from 0.",
+      both_zero: "If ε<sub>D</sub> and ε<sub>S</sub> are both 0, the split of the tax burden is not determined. Set at least one elasticity different from 0.",
       explain_none: "Without a tax the market is in equilibrium at A: p₀* = q₀* = {p0}, x₀* = {q0}. Raise the tax t.",
       explain_inc: "Consumers bear {sb} of the tax burden, producers {ss}: the less elastic side of the market bears the larger part. Who is legally obliged to pay does not matter. Switch the statutory incidence above: x₁*, p₁* and q₁* stay the same. The excess burden ABC (grey) arises because quantity falls from x₀* to x₁*. It rises with the square of the tax: doubling t quadruples it.",
       explain_fixed: "One side of the market does not respond to the price (elasticity 0). It bears the whole tax, quantity does not change, and there is no excess burden.",
@@ -215,6 +215,8 @@
       .format(x).replace("-", "−");
   }
   function both(f) { return { de: f("de"), en: f("en") }; }
+  // English amount with the right noun: "1 euro", "1.50 euros".
+  function eu(x, L, d) { var t = nn(x, L, d); return t + (t === "1" ? " euro" : " euros"); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function elas(v, L) { return "ε<sub>D</sub> = " + nn(-v.ed, L) + ", ε<sub>S</sub> = " + nn(v.es, L); }
   // Grids for new numbers: values that keep answers readable and trade positive.
@@ -229,7 +231,7 @@
       unit: { de: "Euro", en: "euros" },
       text: function (v) { return both(function (L) { return L === "de" ?
         "Rechnen Sie zuerst ohne Simulator: " + elas(v, L) + ", t = " + nn(v.t, L) + " Euro. Um wie viel Euro <b>steigt der Konsumentenpreis</b>? Prüfen Sie Ihr Ergebnis danach im Simulator." :
-        "Calculate first without the simulator: " + elas(v, L) + ", t = " + nn(v.t, L) + " euros. By how many euros does the <b>consumer price rise</b>? Then check your result in the simulator."; }); },
+        "Calculate first without the simulator: " + elas(v, L) + ", t = " + eu(v.t, L) + ". By how many euros does the <b>consumer price rise</b>? Then check your result in the simulator."; }); },
       hint: { de: "dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>); die Preisänderung ist dp/dt · t.",
               en: "dp/dt = ε<sub>S</sub> / (ε<sub>S</sub> − ε<sub>D</sub>); the price change is dp/dt · t." },
       ok: function (v) {
@@ -238,7 +240,7 @@
           var head = "dp/dt = " + nn(v.es, L) + " / (" + nn(v.es, L) + " − (" + nn(-v.ed, L) + ")) = " + nn(s, L, 3);
           return L === "de" ?
             head + ", also steigt p um " + nn(s, L, 3) + " · " + nn(v.t, L) + " = " + nn(s * v.t, L) + " Euro, und q sinkt um " + nn((1 - s) * v.t, L) + " Euro." :
-            head + ", so p rises by " + nn(s, L, 3) + " · " + nn(v.t, L) + " = " + nn(s * v.t, L) + " euros, and q falls by " + nn((1 - s) * v.t, L) + " euros.";
+            head + ", so p rises by " + nn(s, L, 3) + " · " + nn(v.t, L) + " = " + eu(s * v.t, L) + ", and q falls by " + eu((1 - s) * v.t, L) + ".";
         });
       } },
     { type: "state", v0: { x: 80 },
@@ -271,7 +273,7 @@
       unit: { de: "Euro", en: "euros" },
       text: function (v) { return both(function (L) { return L === "de" ?
         elas(v, L) + ", t = " + nn(v.t, L) + " Euro: Wechseln Sie die statutorische Inzidenz von den Konsumenten zu den Produzenten. Um wie viel Euro ändert sich der <b>Konsumentenpreis p₁*</b>?" :
-        elas(v, L) + ", t = " + nn(v.t, L) + " euros: switch the statutory incidence from consumers to producers. By how many euros does the <b>consumer price p₁*</b> change?"; }); },
+        elas(v, L) + ", t = " + eu(v.t, L) + ": switch the statutory incidence from consumers to producers. By how many euros does the <b>consumer price p₁*</b> change?"; }); },
       hint: { de: "Vergleichen Sie p₁* im Diagramm vor und nach dem Wechsel.",
               en: "Compare p₁* in the chart before and after the switch." },
       ok: { de: "0 Euro. Statt der Nachfragekurve verschiebt sich die Angebotskurve, aber x₁*, p₁* und q₁* bleiben gleich: Die ökonomische Inzidenz hängt nicht davon ab, wer gesetzlich zahlt.",
@@ -297,7 +299,7 @@
               en: "Try different values of t and watch revenue t · x₁*. A higher t raises more per unit, but x₁* falls." },
       ok: function (v) { var ts = 5 * (1 / v.ed + 1 / v.es); return both(function (L) { return L === "de" ?
         "t = " + nn(ts, L) + " Euro. Darüber sinkt das Aufkommen wieder (Laffer-Kurve), während die Zusatzlast weiter steigt." :
-        "t = " + nn(ts, L) + " euros. Beyond that, revenue falls again (the Laffer curve), while the excess burden keeps rising."; }); } },
+        "t = " + eu(ts, L) + ". Beyond that, revenue falls again (the Laffer curve), while the excess burden keeps rising."; }); } },
     { type: "state", v0: { ed: 0.5, es: 1.5, m: 3 },
       draw: function () { return { ed: pick(ED), es: pick(ES), m: pick([1, 2, 3, 4, 5]) }; },
       setup: function (v) { return { ed: v.ed, es: v.es, t: 0, m: v.m }; },
@@ -378,7 +380,7 @@
   function updatePresetNote() {
     var id = qs("preset").value;
     var pr = PRESETS.filter(function (x) { return x.id === id; })[0];
-    qs("preset-note").textContent = pr ? pr.note[lang] : "";
+    qs("preset-note").innerHTML = pr ? pr.note[lang] : "";
   }
 
   function syncInputs() {
@@ -569,7 +571,7 @@
     var S = solve(P);
     var warn = qs("warning"), ex = qs("explain");
     if (!S.valid) {
-      warn.textContent = dict.both_zero; warn.hidden = false;
+      warn.innerHTML = dict.both_zero; warn.hidden = false;
       ["kpi-share", "kpi-rev", "kpi-dwl"].forEach(function (id) { qs(id).textContent = "–"; });
       ["kpi-share-label", "kpi-rev-label", "kpi-dwl-label"].forEach(function (id) { qs(id).textContent = ""; });
       ex.hidden = true;
