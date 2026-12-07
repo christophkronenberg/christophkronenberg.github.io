@@ -20,6 +20,7 @@
       none: "Ohne Anstoß bleibt das Suchtkapital bei 0: Unter der Schwelle wird nicht geraucht.",
       afterN: function (T, s) { return "Nach " + T + (T === 1 ? " Periode" : " Perioden") + " Anstoß liegt das Suchtkapital bei " + s + ". "; },
       above: function (K, S) { return "Das ist über dem Kipppunkt K = " + K + ": Zufluss > Abfluss, das Suchtkapital wächst von selbst bis S = " + S + "."; },
+      aboveS: function (S) { return "Das ist über dem Sucht-Gleichgewicht S = " + S + ": Zufluss < Abfluss, das Suchtkapital sinkt zurück auf S."; },
       below: function (K) { return "Das ist unter dem Kipppunkt K = " + K + ": Zufluss < Abfluss, das Suchtkapital fällt zurück auf 0."; },
       d2: "Phasendiagramm mit Zufluss-Kurve und Abfluss-Gerade, Ruhepunkte 0, K und S. ", d2t: "Suchtkapital über 25 Perioden. ",
       gone: "Die Zufluss-Kurve liegt überall unter der Abfluss-Geraden: Es gibt weder K noch S, nur Abstinenz.",
@@ -34,7 +35,31 @@
       myo: "kurzsichtig", fwd: "vorausschauend",
       annYes: "Vorausschauend, in der Periode vor der Steuer (kurzsichtig: 0)", annNo: "Ohne Ankündigung reagiert niemand vorher",
       d4: function (a, b, c, l) { return "Änderung des Konsums vor und nach einer Steuererhöhung in Periode 0, angekündigt " + a + (a === 1 ? " Periode" : " Perioden") +
-        " vorher. Vorausschauend: " + b + " in der Periode davor, " + c + " im ersten Jahr, langfristig " + l + "."; }
+        " vorher. Vorausschauend: " + b + " in der Periode davor, " + c + " im ersten Jahr, langfristig " + l + "."; },
+      calcH: "Rechenweg",
+      c1rp: function (c, d, rp) { return "Ruhepunkt: Aus s* = (1 − δ) · s* + c folgt δ · s* = c, also s* = c / δ = " + c + " / " + d + " = " + rp + "."; },
+      c1s1: function (d, s0, c, s1) { return "Erste Periode: s<sub>1</sub> = (1 − δ) · s<sub>0</sub> + c = (1 − " + d + ") · " + s0 + " + " + c + " = " + s1 + "."; },
+      c1flow: function (c, d, s0, x, sign) { return "Zufluss − Abfluss am Anfang: c − δ · s<sub>0</sub> = " + c + " − " + d + " · " + s0 + " = " + x +
+        (sign > 0 ? " &gt; 0, also steigt s." : sign < 0 ? " &lt; 0, also sinkt s." : ", also bleibt s gleich."); },
+      c1stop: function (Ts, n, omd, sTs, sN) { return "Ab Periode " + Ts + " ist c = 0, also s<sub>t+1</sub> = (1 − δ) · s<sub>t</sub>. Nach " + n + (n === 1 ? " Periode" : " Perioden") +
+        ": s<sub>20</sub> = (1 − δ)<sup>" + n + "</sup> · s<sub>" + Ts + "</sub> = " + omd + "<sup>" + n + "</sup> · " + sTs + " = " + sN + "."; },
+      cModel: function (A, k, s0, d) { return "Zufluss: c(s) = " + A + " · (1 − e<sup>−" + k + " · (s − " + s0 + ")</sup>) für s &gt; " + s0 + ", sonst 0. Abfluss: δ · s mit δ = " + d + "."; },
+      c2rest: function (K, S, cK, dK, cS, dS) { return "K und S lösen c(s) = δ · s. Diese Gleichung hat keine geschlossene Lösung; der Simulator bestimmt K = " + K + " und S = " + S +
+        " numerisch. Probe: c(K) = " + cK + " und δ · K = " + dK + "; c(S) = " + cS + " und δ · S = " + dS + "."; },
+      c2push: function (e, d, s1) { return "Während des Anstoßes kommen " + e + " pro Periode hinzu: s<sub>t+1</sub> = (1 − δ) · s<sub>t</sub> + c(s<sub>t</sub>) + " + e +
+        ". Erste Periode: s<sub>1</sub> = (1 − " + d + ") · 0 + c(0) + " + e + " = " + s1 + "."; },
+      c2none: function (s0) { return "Ohne Anstoß ist s = 0 &lt; " + s0 + ", also c(0) = 0: Das Suchtkapital bleibt bei 0."; },
+      c2after: function (Tp, sE, cE, d, oE, where) { return "Nach dem Anstoß ist s<sub>" + Tp + "</sub> = " + sE + ". Zufluss: c(" + sE + ") = " + cE + ". Abfluss: δ · s = " + d + " · " + sE + " = " + oE + ". " +
+        (where === "up" ? "Zufluss &gt; Abfluss: s wächst von selbst weiter bis S." : where === "downS" ? "Zufluss &lt; Abfluss: s sinkt zurück auf S." : "Zufluss &lt; Abfluss: s fällt zurück auf 0."); },
+      c3rest: function (K, S) { return "K und S lösen c(s) = δ · s; der Simulator bestimmt sie numerisch: K = " + K + ", S = " + S + "."; },
+      c3cons: function (d, S, cS) { return "Konsum im Sucht-Gleichgewicht: Im Ruhepunkt ist Zufluss = Abfluss, also c(S) = δ · S = " + d + " · " + S + " = " + cS + "."; },
+      c3none: "Die Zufluss-Kurve liegt für alle s &gt; 0 unter der Abfluss-Geraden, c(s) &lt; δ · s: Es gibt nur den Ruhepunkt 0.",
+      c4lr: function (th, LR) { return "Ab Periode 0 ist p<sub>t</sub> = 1. Langfristig ist c<sub>t−1</sub> = c<sub>t</sub> = c<sub>t+1</sub> = c, also c = θ · c + β · θ · c − γ und c = −γ / (1 − θ · (1 + β)) = −1 / (1 − " + th + " · 1,9) = " + LR + "."; },
+      c4myo: function (th, m1) { return "Kurzsichtig: c<sub>t</sub> = θ · (1 + β) · c<sub>t−1</sub> − γ · p<sub>t</sub>. Erste Periode der Steuer: c<sub>0</sub> = θ · 1,9 · 0 − 1 = −1; danach c<sub>1</sub> = " + th + " · 1,9 · (−1) − 1 = " + m1 + "."; },
+      c4fwd: function (th, cm1, c1, c0) { return "Vorausschauend hängt c<sub>t</sub> auch von c<sub>t+1</sub> ab; der Simulator löst deshalb alle Perioden gemeinsam. Probe für die erste Periode der Steuer: c<sub>0</sub> = θ · c<sub>−1</sub> + β · θ · c<sub>1</sub> − γ = " +
+        th + " · (" + cm1 + ") + 0,9 · " + th + " · (" + c1 + ") − 1 = " + c0 + "."; },
+      c4ann: function (th, cm2, c0, cm1) { return "In der Periode davor ist p = 0: c<sub>−1</sub> = θ · c<sub>−2</sub> + β · θ · c<sub>0</sub> = " + th + " · (" + cm2 + ") + 0,9 · " + th + " · (" + c0 + ") = " + cm1 +
+        ". Weil c<sub>0</sub> sinkt, sinkt schon c<sub>−1</sub>."; }
     },
     en: {
       period: "Period t", stock: "Addiction capital s", cons: "Consumption c", noCons: "no more consumption", rest: "steady state c / δ = ",
@@ -46,6 +71,7 @@
       none: "Without a push, addiction capital stays at 0: below the threshold, nobody smokes.",
       afterN: function (T, s) { return "After " + T + (T === 1 ? " period" : " periods") + " of the push, addiction capital is " + s + ". "; },
       above: function (K, S) { return "This is above the tipping point K = " + K + ": inflow > outflow, and addiction capital grows by itself up to S = " + S + "."; },
+      aboveS: function (S) { return "This is above the addiction steady state S = " + S + ": inflow < outflow, and addiction capital falls back to S."; },
       below: function (K) { return "This is below the tipping point K = " + K + ": inflow < outflow, and addiction capital falls back to 0."; },
       d2: "Phase diagram with the inflow curve, the outflow line and the steady states 0, K and S. ", d2t: "Addiction capital over 25 periods. ",
       gone: "The inflow curve lies below the outflow line everywhere: there is neither K nor S, only abstinence.",
@@ -60,7 +86,31 @@
       myo: "myopic", fwd: "forward-looking",
       annYes: "Forward-looking, in the period before the tax (myopic: 0)", annNo: "Without an announcement, nobody responds early",
       d4: function (a, b, c, l) { return "Change in consumption before and after a tax increase in period 0, announced " + a + (a === 1 ? " period" : " periods") +
-        " earlier. Forward-looking: " + b + " in the period before, " + c + " in the first year, " + l + " in the long run."; }
+        " earlier. Forward-looking: " + b + " in the period before, " + c + " in the first year, " + l + " in the long run."; },
+      calcH: "Calculation",
+      c1rp: function (c, d, rp) { return "Steady state: s* = (1 − δ) · s* + c gives δ · s* = c, so s* = c / δ = " + c + " / " + d + " = " + rp + "."; },
+      c1s1: function (d, s0, c, s1) { return "First period: s<sub>1</sub> = (1 − δ) · s<sub>0</sub> + c = (1 − " + d + ") · " + s0 + " + " + c + " = " + s1 + "."; },
+      c1flow: function (c, d, s0, x, sign) { return "Inflow − outflow at the start: c − δ · s<sub>0</sub> = " + c + " − " + d + " · " + s0 + " = " + x +
+        (sign > 0 ? " &gt; 0, so s rises." : sign < 0 ? " &lt; 0, so s falls." : ", so s stays the same."); },
+      c1stop: function (Ts, n, omd, sTs, sN) { return "From period " + Ts + " on, c = 0, so s<sub>t+1</sub> = (1 − δ) · s<sub>t</sub>. After " + n + (n === 1 ? " period" : " periods") +
+        ": s<sub>20</sub> = (1 − δ)<sup>" + n + "</sup> · s<sub>" + Ts + "</sub> = " + omd + "<sup>" + n + "</sup> · " + sTs + " = " + sN + "."; },
+      cModel: function (A, k, s0, d) { return "Inflow: c(s) = " + A + " · (1 − e<sup>−" + k + " · (s − " + s0 + ")</sup>) for s &gt; " + s0 + ", otherwise 0. Outflow: δ · s with δ = " + d + "."; },
+      c2rest: function (K, S, cK, dK, cS, dS) { return "K and S solve c(s) = δ · s. This equation has no closed-form solution; the simulator finds K = " + K + " and S = " + S +
+        " numerically. Check: c(K) = " + cK + " and δ · K = " + dK + "; c(S) = " + cS + " and δ · S = " + dS + "."; },
+      c2push: function (e, d, s1) { return "During the push, " + e + " is added each period: s<sub>t+1</sub> = (1 − δ) · s<sub>t</sub> + c(s<sub>t</sub>) + " + e +
+        ". First period: s<sub>1</sub> = (1 − " + d + ") · 0 + c(0) + " + e + " = " + s1 + "."; },
+      c2none: function (s0) { return "Without a push, s = 0 &lt; " + s0 + ", so c(0) = 0: addiction capital stays at 0."; },
+      c2after: function (Tp, sE, cE, d, oE, where) { return "After the push, s<sub>" + Tp + "</sub> = " + sE + ". Inflow: c(" + sE + ") = " + cE + ". Outflow: δ · s = " + d + " · " + sE + " = " + oE + ". " +
+        (where === "up" ? "Inflow &gt; outflow: s keeps growing by itself up to S." : where === "downS" ? "Inflow &lt; outflow: s falls back to S." : "Inflow &lt; outflow: s falls back to 0."); },
+      c3rest: function (K, S) { return "K and S solve c(s) = δ · s; the simulator finds them numerically: K = " + K + ", S = " + S + "."; },
+      c3cons: function (d, S, cS) { return "Consumption in the addiction steady state: at a steady state, inflow = outflow, so c(S) = δ · S = " + d + " · " + S + " = " + cS + "."; },
+      c3none: "The inflow curve lies below the outflow line for all s &gt; 0, c(s) &lt; δ · s: the only steady state is 0.",
+      c4lr: function (th, LR) { return "From period 0 on, p<sub>t</sub> = 1. In the long run, c<sub>t−1</sub> = c<sub>t</sub> = c<sub>t+1</sub> = c, so c = θ · c + β · θ · c − γ and c = −γ / (1 − θ · (1 + β)) = −1 / (1 − " + th + " · 1.9) = " + LR + "."; },
+      c4myo: function (th, m1) { return "Myopic: c<sub>t</sub> = θ · (1 + β) · c<sub>t−1</sub> − γ · p<sub>t</sub>. First period of the tax: c<sub>0</sub> = θ · 1.9 · 0 − 1 = −1; then c<sub>1</sub> = " + th + " · 1.9 · (−1) − 1 = " + m1 + "."; },
+      c4fwd: function (th, cm1, c1, c0) { return "Forward-looking: c<sub>t</sub> also depends on c<sub>t+1</sub>, so the simulator solves all periods together. Check for the first period of the tax: c<sub>0</sub> = θ · c<sub>−1</sub> + β · θ · c<sub>1</sub> − γ = " +
+        th + " · (" + cm1 + ") + 0.9 · " + th + " · (" + c1 + ") − 1 = " + c0 + "."; },
+      c4ann: function (th, cm2, c0, cm1) { return "In the period before, p = 0: c<sub>−1</sub> = θ · c<sub>−2</sub> + β · θ · c<sub>0</sub> = " + th + " · (" + cm2 + ") + 0.9 · " + th + " · (" + c0 + ") = " + cm1 +
+        ". Because c<sub>0</sub> falls, c<sub>−1</sub> already falls."; }
     }
   }[L];
 
@@ -130,6 +180,16 @@
   }
   function dot(F, x, y, cls, r) { F.top.appendChild(el("circle", { cx: F.sx(x), cy: F.sy(y), r: r || 4.5, "class": "pt " + cls })); }
   function setKpi(id, value, lab) { qs(id).textContent = value; if (lab !== undefined) qs(id + "-label").innerHTML = lab; }
+  // Calculation box under the explanation (step 4: under the key figures); one paragraph per line, empty lines skipped.
+  function calc(p, lines) {
+    var box = qs(p + "-calc-lines");
+    if (!box) {
+      var wrap = document.createElement("div"), h = document.createElement("h3"), anchor = qs(p + "-out") || qs(p + "-lr").closest(".kpis");
+      wrap.className = "calc"; h.textContent = T.calcH; box = document.createElement("div"); box.id = p + "-calc-lines";
+      wrap.appendChild(h); wrap.appendChild(box); anchor.insertAdjacentElement("afterend", wrap);
+    }
+    box.innerHTML = lines.filter(Boolean).map(function (l) { return "<p>" + l + "</p>"; }).join("");
+  }
 
   /* ---------- Model of the lecture ---------- */
 
@@ -179,6 +239,13 @@
       var verdict = Math.abs(inflow - outflow) < 1e-9 ? T.same : (inflow > outflow ? T.rises : T.falls) + nf(rp, 2) + ".";
       qs("w1-out").textContent = T.start(nf(inflow, 2), nf(d, 2), nf(s0, 2), nf(outflow, 2)) + verdict + (stop.checked && Ts <= N ? T.stops(Ts) : "");
       qs("w1-desc").textContent = T.d1(nf(c, 2), nf(d, 2)) + qs("w1-out").textContent;
+      var x0 = inflow - outflow, n = N - Ts;
+      calc("w1", [
+        T.c1rp(nf(c, 2), nf(d, 2), nf(rp, 2)),
+        T.c1s1(nf(d, 2), nf(s0, 2), nf(c, 2), nf(s[1], 2)),
+        T.c1flow(nf(c, 2), nf(d, 2), nf(s0, 2), nf(x0, 2), Math.abs(x0) < 1e-9 ? 0 : x0),
+        stop.checked && Ts <= N ? T.c1stop(Ts, n, nf(1 - d, 2), nf(s[Ts], 2), nf(s[N], s[N] > 0 && s[N] < 0.01 ? 4 : 2)) : ""
+      ]);
     }
     draw();
   })();
@@ -217,7 +284,14 @@
       label(G, N + 0.3, R.K + 0.12, "K", "tip-label", "end"); label(G, N + 0.3, R.S + 0.12, "S", "strong", "end");
       path(G, s.map(function (v, i) { return [i, v]; }), "path-line");
       s.forEach(function (v, i) { dot(G, i, v, "ref", 2.6); });
-      var txt = Tp === 0 ? T.none : T.afterN(Tp, nf(sEnd, 2)) + (up ? T.above(nf(R.K, 2), nf(R.S, 2)) : T.below(nf(R.K, 2)));
+      var where = !up ? "down0" : (sEnd > R.S ? "downS" : "up");
+      var txt = Tp === 0 ? T.none : T.afterN(Tp, nf(sEnd, 2)) + (where === "up" ? T.above(nf(R.K, 2), nf(R.S, 2)) : where === "downS" ? T.aboveS(nf(R.S, 2)) : T.below(nf(R.K, 2)));
+      calc("w2", [
+        T.cModel(nf(A0, 1), nf(KK, 1), nf(S0, 1), nf(D0, 2)),
+        T.c2rest(nf(R.K, 2), nf(R.S, 2), nf(cOf(R.K, A0), 2), nf(D0 * R.K, 2), nf(cOf(R.S, A0), 2), nf(D0 * R.S, 2)),
+        Tp > 0 ? T.c2push(nf(e, 2), nf(D0, 2), nf(s[1], 2)) : T.c2none(nf(S0, 1)),
+        Tp > 0 ? T.c2after(Tp, nf(sEnd, 2), nf(cOf(sEnd, A0), 2), nf(D0, 2), nf(D0 * sEnd, 2), where) : ""
+      ]);
       qs("w2-out").textContent = txt;
       qs("w2-desc").textContent = T.d2 + txt;
       qs("w2-tdesc").textContent = T.d2t + txt;
@@ -256,6 +330,11 @@
       }
       qs("w3-out").textContent = txt;
       qs("w3-desc").textContent = T.d3 + txt;
+      calc("w3", [
+        T.cModel(nf(A, 2), nf(KK, 1), nf(S0, 1), nf(d, 2)),
+        R ? T.c3rest(nf(R.K, 2), nf(R.S, 2)) : T.c3none,
+        R ? T.c3cons(nf(d, 2), nf(R.S, 2), nf(d * R.S, 2)) : ""
+      ]);
     }
     draw();
   })();
@@ -296,6 +375,13 @@
       setKpi("w4-sr", nf(r.at(0), 2) + " / " + nf(m(0), 2));
       setKpi("w4-lr", nf(r.LR, 2));
       qs("w4-desc").textContent = T.d4(a, nf(r.at(-1), 2), nf(r.at(0), 2), nf(r.LR, 2));
+      var f3 = function (v) { return nf(v, 3); };
+      calc("w4", [
+        T.c4lr(nf(th, 2), f3(r.LR)),
+        T.c4myo(nf(th, 2), f3(m(1))),
+        T.c4fwd(nf(th, 2), f3(r.at(-1)), f3(r.at(1)), f3(r.at(0))),
+        a > 0 ? T.c4ann(nf(th, 2), f3(r.at(-2)), f3(r.at(0)), f3(r.at(-1))) : ""
+      ]);
     }
     draw();
   })();
