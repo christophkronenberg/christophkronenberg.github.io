@@ -1,4 +1,14 @@
 # Interactive teaching tools shown on the teaching page.
+- title: Math refresher for economists
+  url: /teaching/tools/math-refresher/
+  level: "Bachelor &amp; Master"
+  image: /assets/img/tools/math-refresher.svg
+  description: "Ten short modules on the math used in the tax lectures: rearranging equations, solving with letters, market equilibrium with a tax, the power, product and chain rules, roots and fractions, logarithms, exponential equations and elasticities. An entry check points to the modules to start with. Each module has a worked example revealed step by step, typical mistakes to spot, and practice items with new numbers on request and feedback that names the specific mistake. Mixed practice interleaves the topics and returns more often to the ones a student gets wrong."
+  courses:
+    - name: Finanzwissenschaftliche Steuerlehre
+      lang: de
+    - name: Social Security and Taxation I
+  languages: German and English
 - title: Tax incidence simulator
   url: /teaching/tools/tax-incidence/
   level: "Bachelor &amp; Master"

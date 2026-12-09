@@ -9,7 +9,9 @@ I teach economics as a tool for answering policy questions. Students should leav
 
 ## Interactive teaching tools {#tools}
 
-Small simulations that let students change a model's assumptions and see the result straight away. Each tool runs in the browser and needs no installation.
+Small simulations that let students change a model's assumptions and see the result straight away, and a math refresher with practice and feedback. Each tool runs in the browser and needs no installation.
+
+The tools are work in progress. If you spot an error or something is unclear, please let me know by [email](mailto:christoph.kronenberg@uni-due.de).
 
 <ul class="tool-cards">
 {% for tool in site.data.tools %}

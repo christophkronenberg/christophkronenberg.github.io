@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+<title id="t">Preview of the math refresher</title>
+<desc id="d">A practice item asking for the derivative of ln(3x squared plus 1), with a typed answer, the feedback that names the mistake, and a row of module buttons.</desc>
+<rect width="640" height="360" fill="#f5f7fa"/>
+<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="13">
+<rect x="20" y="18" width="70" height="26" rx="13" fill="#1f3a5f"/><text x="55" y="35.5" fill="#fff" text-anchor="middle">Check</text>
+<rect x="98" y="18" width="104" height="26" rx="13" fill="#fff" stroke="#c9ced6"/><text x="150" y="35.5" fill="#1f4e8c" text-anchor="middle">1. Rearranging</text>
+<rect x="210" y="18" width="92" height="26" rx="13" fill="#fff" stroke="#c9ced6"/><text x="256" y="35.5" fill="#1f4e8c" text-anchor="middle">4. Power rule</text>
+<rect x="310" y="18" width="92" height="26" rx="13" fill="#fff" stroke="#c9ced6"/><text x="356" y="35.5" fill="#1f4e8c" text-anchor="middle">7. Chain rule</text>
+<rect x="410" y="18" width="84" height="26" rx="13" fill="#fff" stroke="#c9ced6"/><text x="452" y="35.5" fill="#1f4e8c" text-anchor="middle">8. Log rules</text>
+<rect x="502" y="18" width="94" height="26" rx="13" fill="#fff" stroke="#c9ced6"/><text x="549" y="35.5" fill="#1f4e8c" text-anchor="middle">10. Elasticity</text>
+</g>
+<rect x="20" y="62" width="600" height="280" rx="6" fill="#fff" stroke="#e3e5e8"/>
+<g font-family="Charter, Georgia, serif" font-size="19" fill="#1d1d1f">
+<text x="44" y="104">Find <tspan font-style="italic">f</tspan>′(<tspan font-style="italic">x</tspan>) for <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>) = ln(3<tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="13">2</tspan> + 1).</text>
+</g>
+<rect x="44" y="126" width="230" height="36" rx="4" fill="#fff" stroke="#c9ced6"/>
+<text x="56" y="150" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="16" fill="#1d1d1f">6x/(3x^2+1)^2</text>
+<rect x="286" y="126" width="74" height="36" rx="4" fill="#1f3a5f"/>
+<text x="323" y="149" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="15" fill="#fff" text-anchor="middle">Check</text>
+<rect x="44" y="182" width="552" height="62" fill="#fdf8f2"/><rect x="44" y="182" width="4" height="62" fill="#c26a00"/>
+<g font-family="Charter, Georgia, serif" font-size="16" fill="#1d1d1f">
+<text x="62" y="208">Not yet. The derivative of ln(<tspan font-style="italic">u</tspan>) is 1/<tspan font-style="italic">u</tspan>,</text>
+<text x="62" y="231">without a square.</text>
+</g>
+<rect x="44" y="262" width="552" height="58" fill="#f2f5fa"/><rect x="44" y="262" width="4" height="58" fill="#1f3a5f"/>
+<g font-family="Charter, Georgia, serif" font-size="16" fill="#1d1d1f">
+<text x="62" y="287">Solution: <tspan font-style="italic">f</tspan>′(<tspan font-style="italic">x</tspan>) = 6<tspan font-style="italic">x</tspan> / (3<tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="11">2</tspan> + 1)</text>
+<text x="62" y="309" font-size="14" fill="#5f6368">Outer derivative 1/u, times the inner derivative 6x.</text>
+</g>
+</svg>
