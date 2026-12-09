@@ -18,6 +18,13 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
 
 <div class="tool-notes">
 <p class="tool-lead">When the marginal tax rate jumps at an income threshold k, some taxpayers reduce their taxable income to exactly k. How many do so reveals how strongly taxable income responds to taxes: the elasticity of taxable income (ETI). This page builds the argument of the lecture in four steps. Each step has a small simulation; move the sliders and follow the suggestions below it.</p>
+<h2 id="goals-h">Learning objectives</h2>
+<p>After working through this tool, you can</p>
+<ul class="tool-goals">
+  <li>explain why a kink in the tax schedule makes taxpayers bunch at the threshold, and how the number of bunchers reveals the elasticity of taxable income;</li>
+  <li>explain how optimization frictions turn the spike into a hump and why they reduce the estimate;</li>
+  <li>estimate bunching with a counterfactual polynomial and a bunching window, and state when the estimate measures a behavioral response.</li>
+</ul>
 </div>
 
 <section class="bu-step" aria-labelledby="s1-h">
@@ -294,6 +301,17 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
 </div>
 </section>
 
+<section class="bu-step tool-notes" aria-labelledby="sid-h">
+<h2 id="sid-h">When does bunching identify a behavioral response?</h2>
+<p>The estimate in step 4 is only as good as the counterfactual curve. It measures the response to the kink if the following holds.</p>
+<ul>
+  <li><b>Smooth counterfactual.</b> Without the kink, the income distribution would be smooth around k, so the polynomial fitted outside the window shows where taxpayers would otherwise be. Anything else that piles taxpayers up at k breaks this: round numbers, another threshold at the same income, for example in benefits or social insurance contributions, or a rule that makes the tax bill jump at k. A useful check: no excess mass at k in years or groups to which the kink does not apply.</li>
+  <li><b>A response, but which one.</b> Bunching shows that taxable income responds, not how. Working less, shifting deductions or income between partners or years, and misreporting all create bunching. At the Dutch top threshold the response comes mostly from couples shifting deductions (see below). The elasticity therefore describes reported taxable income, not labor supply.</li>
+  <li><b>Frictions.</b> Taxpayers who cannot adjust do not bunch (step 3). Observed bunching understates how strongly taxpayers respond once they can adjust, so a small estimate does not rule out a larger long-run response (Chetty et al. 2011).</li>
+  <li><b>The window.</b> All bunchers must lie inside it. Too narrow, and bunchers outside it pull the curve up, so ê is too small; too wide, and the curve must bridge a long gap, so ê becomes noisy and can drift (step 4). Report how ê changes with l, u and q.</li>
+</ul>
+</section>
+
 <section class="bu-step tool-notes" aria-labelledby="s5-h">
 <h2 id="s5-h">What the estimate tells us</h2>
 <ul>
@@ -312,6 +330,9 @@ description: How a kink in the income tax schedule reveals the elasticity of tax
 </ul>
 </section>
 
+<div class="tool-next">
+  <p><b>Continue with</b> <a href="../rational-addiction/en/">rational addiction</a>, an application from health economics: how taxes affect the consumption of addictive goods.</p>
+</div>
 </div>
 
 <link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">

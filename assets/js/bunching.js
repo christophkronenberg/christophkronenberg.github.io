@@ -424,7 +424,13 @@
           text: en("Load the starting values with the 95 % band switched on. Set the window to the bins the band suggests for this sample."),
           check: function (S, P) { return S.band && S.sugg !== null && P.l === S.sugg[0] && P.u === S.sugg[1]; },
           hint: en("The text below the estimate lists the bins next to k that lie above the band. The fit changes with the window, so check the suggestion again after each change."),
-          ok: en("Done. Bosch, Dekker and Strohmaier (2020) repeat this for many hidden regions and use the most frequent bounds, so the window comes from the data rather than from eyeballing.") }
+          ok: en("Done. Bosch, Dekker and Strohmaier (2020) repeat this for many hidden regions and use the most frequent bounds, so the window comes from the data rather than from eyeballing.") },
+        { type: "choice",
+          options: [{ id: "small", en: "Too small" }, { id: "right", en: "About right" }, { id: "large", en: "Too large" }],
+          answer: "large",
+          text: en("Suppose a social insurance contribution also starts at k, so income above k is taxed more heavily than the tax kink alone implies. You compute ê from the tax rates only. Compared with the true response to the tax, is ê too small, about right or too large?"),
+          hint: en("The bunchers respond to everything that changes at k. Which change in the marginal rate does the formula for ê use?"),
+          ok: en("Too large: the bunchers respond to the tax and the contribution together, but the formula attributes all of them to the smaller change in the tax rate. This is why bunching studies check that no other rule changes at k.") }
       ]
     }
   };
