@@ -22,6 +22,22 @@ description: Interactive Allingham–Sandmo model of income tax evasion for teac
 
 <p class="tool-lead" data-i18n-html="lead">Eine Person mit Einkommen Y entscheidet, wie viel sie dem Finanzamt verschweigt. Wird sie nicht entdeckt, spart sie die Steuer auf das verschwiegene Einkommen. Wird sie entdeckt (Wahrscheinlichkeit p), zahlt sie die Steuer nach und eine Strafe von &theta; je Euro hinterzogener Steuer. Ändern Sie die Werte und beobachten Sie, wie sich die optimale Hinterziehung verschiebt.</p>
 
+<section class="tool-notes tool-goals" aria-labelledby="goals-h">
+  <h2 id="goals-h"><span data-only="de">Lernziele</span><span data-only="en">Learning objectives</span></h2>
+  <p data-only="de">Nach diesem Tool können Sie</p>
+  <ul data-only="de">
+    <li>bestimmen, wie viel Einkommen eine risikoscheue Person im Allingham-Sandmo-Modell verschweigt, abhängig von Entdeckungswahrscheinlichkeit, Strafsatz, Steuersatz und Risikoaversion;</li>
+    <li>vorhersagen, wie der verschwiegene Anteil auf Steuersatz, Einkommen und Risikoaversion reagiert, und begründen, warum;</li>
+    <li>das Rätsel der Steuerehrlichkeit erklären: Mit tatsächlichen Prüfquoten und Strafen sagt das Modell weit mehr Hinterziehung voraus, als wir beobachten.</li>
+  </ul>
+  <p data-only="en">After working through this tool, you can</p>
+  <ul data-only="en">
+    <li>determine how much income a risk-averse taxpayer conceals in the Allingham–Sandmo model, given the probability of detection, the penalty rate, the tax rate and risk aversion;</li>
+    <li>predict how the share concealed responds to the tax rate, income and risk aversion, and explain why;</li>
+    <li>explain the tax compliance puzzle: with actual audit rates and penalties, the model predicts far more evasion than we observe.</li>
+  </ul>
+</section>
+
 <section class="tool-notes" aria-labelledby="model-h">
   <h2 id="model-h" data-i18n="model_h">Das Modell</h2>
   <div data-i18n-html="model_text"></div>
@@ -42,6 +58,8 @@ description: Interactive Allingham–Sandmo model of income tax evasion for teac
     <select id="preset"></select>
   </label>
   <p class="preset-note" id="preset-note" aria-live="polite"></p>
+  <p class="hint" data-only="de">Länderwerte: p und θ stammen aus tatsächlichen Prüfstatistiken und Strafvorschriften (Quellen unten); die übrigen Annahmen bleiben wie eingestellt. Der verschwiegene Anteil ist die Vorhersage des Modells, keine Schätzung der Steuerhinterziehung im jeweiligen Land.</p>
+  <p class="hint" data-only="en">Country values: p and θ come from actual audit statistics and penalty rules (sources below); the other assumptions stay as set. The share concealed is the model's prediction, not an estimate of tax evasion in that country.</p>
 
   <div class="slider" data-param="p">
     <label for="p-range"><span data-i18n="p_label">Entdeckungswahrscheinlichkeit p</span></label>
@@ -137,6 +155,10 @@ description: Interactive Allingham–Sandmo model of income tax evasion for teac
   <div data-i18n-html="sources_text"></div>
 </section>
 
+<div class="tool-next">
+  <p data-only="de"><b>Weiter mit</b> <a href="../bunching/">Bunching</a> (auf Englisch): Wie misst man in Daten, wie stark das zu versteuernde Einkommen auf Steuern reagiert?</p>
+  <p data-only="en"><b>Continue with</b> <a href="../bunching/">bunching</a>: how to measure in data how strongly taxable income responds to taxes.</p>
+</div>
 </div>
 
 <link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
