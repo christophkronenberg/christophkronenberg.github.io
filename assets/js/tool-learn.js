@@ -18,7 +18,9 @@
       check: "Prüfen", right: "Richtig.", wrong: "Noch nicht.", tip: "Tipp:",
       need_number: "Bitte geben Sie eine Zahl ein.", need_choice: "Bitte wählen Sie eine Antwort.",
       answer: "Ihre Antwort", solved: "gelöst", solved_n: "{n}-mal gelöst",
-      redraw: "Neue Zahlen", redrawn: "Neue Zahlen gezogen."
+      redraw: "Neue Zahlen", redrawn: "Neue Zahlen gezogen.",
+      explain: "Ihre Erklärung", show_model: "Musterantwort zeigen", model: "Musterantwort:",
+      compare: "Vergleichen Sie: Nennt Ihre Antwort denselben Mechanismus?"
     },
     en: {
       toggle: "Prediction mode",
@@ -32,7 +34,9 @@
       check: "Check", right: "Correct.", wrong: "Not yet.", tip: "Hint:",
       need_number: "Please enter a number.", need_choice: "Please choose an answer.",
       answer: "Your answer", solved: "solved", solved_n: "solved {n} times",
-      redraw: "New numbers", redrawn: "New numbers drawn."
+      redraw: "New numbers", redrawn: "New numbers drawn.",
+      explain: "Your explanation", show_model: "Show model answer", model: "Model answer:",
+      compare: "Compare: does your answer name the same mechanism?"
     }
   };
 
@@ -47,15 +51,46 @@
     return isFinite(v) ? v : NaN;
   }
 
+  /* One explanation task per tool, appended to the task list given by "tool id:prefix".
+     Students write a short answer and compare it with the model answer; nothing is graded. */
+  var EXPLAIN = {
+    "ti-tool:ti": { type: "explain",
+      text: { de: "Erklären Sie in zwei oder drei Sätzen: Warum trägt die <b>unelastischere Marktseite</b> den größeren Teil der Steuer?",
+        en: "Explain in two or three sentences: why does the <b>less elastic side of the market</b> bear more of the tax?" },
+      ok: { de: "Die Steuer treibt einen Keil zwischen den Preis, den die Konsumenten zahlen, und den Preis, den die Produzenten erhalten. Der Markt passt sich an, bis Angebot und Nachfrage wieder gleich sind. Die elastischere Seite hat gute Alternativen: Ändert sich ihr Preis zu ihren Ungunsten, kauft oder verkauft sie deutlich weniger, deshalb muss sich ihr Preis nur wenig ändern. Die unelastischere Seite hat kaum Alternativen und handelt auch bei einer großen Preisänderung weiter, deshalb fällt der größte Teil des Keils auf ihren Preis.",
+        en: "The tax drives a wedge between the price consumers pay and the price producers receive. The market adjusts until supply and demand are equal again. The more elastic side has good alternatives: if its price moves against it, it buys or sells much less, so its price only needs to change a little. The less elastic side has few alternatives and keeps trading even when its price changes a lot, so most of the wedge falls on its price." } },
+    "is-tool:is": { type: "explain",
+      text: { de: "Erklären Sie in zwei oder drei Sätzen: Warum verursacht eine Steuer auf x eine <b>Zusatzlast</b>, eine Pauschalsteuer mit demselben Aufkommen aber nicht?",
+        en: "Explain in two or three sentences: why does a tax on x cause an <b>excess burden</b>, while a lump-sum tax raising the same revenue does not?" },
+      ok: { de: "Die Steuer auf x macht x im Verhältnis zu y teurer, also weicht die Person von x auf y aus. Dieses Ausweichen senkt den Nutzen, bringt aber kein Aufkommen: Um die Steuer zu vermeiden, würde die Person mehr Einkommen abgeben (die äquivalente Variation), als die Steuer einbringt; die Differenz ist die Zusatzlast. Eine Pauschalsteuer lässt die relativen Preise unverändert. Sie hat einen Einkommens-, aber keinen Substitutionseffekt und kostet die Person genau so viel, wie sie einbringt. Deshalb misst man die Zusatzlast mit der Hicksschen (kompensierten) Nachfrage, die nur den Substitutionseffekt enthält.",
+        en: "The tax on x makes x more expensive relative to y, so the person substitutes away from x. This substitution lowers utility but raises no revenue: to avoid the tax, the person would give up more income (the equivalent variation) than the tax raises; the difference is the excess burden. A lump-sum tax leaves relative prices unchanged. It has an income effect but no substitution effect, and it costs the person exactly what it raises. This is why the excess burden is measured with the Hicksian (compensated) demand, which contains only the substitution effect." } },
+    "as-tool:as": { type: "explain",
+      text: { de: "Mit tatsächlichen Prüfquoten und Strafen sagt das Modell weit mehr Hinterziehung voraus, als wir beobachten. Nennen Sie <b>zwei Gründe</b>, warum Menschen ehrlicher sind, und sagen Sie jeweils, welche Annahme des Modells dadurch nicht zutrifft.",
+        en: "With actual audit rates and penalties, the model predicts far more evasion than we observe. Give <b>two reasons</b> why people are more honest, and say for each which assumption of the model does not hold." },
+      ok: { de: "Zwei davon genügen. (1) Meldungen Dritter: Arbeitgeber und Banken melden Löhne und Zinsen an das Finanzamt. Für dieses Einkommen liegt die Entdeckungswahrscheinlichkeit nahe 1, nicht bei der durchschnittlichen Prüfquote; das Modell nimmt ein einziges p für alles Einkommen an. (2) Steuermoral: Viele Menschen empfinden Schuld oder fürchten soziale Missbilligung, wenn sie hinterziehen; im Modell zählt für den Nutzen nur das Einkommen mit und ohne Entdeckung. (3) Wahrgenommene Wahrscheinlichkeiten: Menschen können die Entdeckungswahrscheinlichkeit überschätzen oder kleine Wahrscheinlichkeiten zu stark gewichten; im Modell rechnen sie mit dem wahren p.",
+        en: "Any two of these. (1) Third-party reporting: employers and banks report wages and interest to the tax authority. For this income the probability of detection is close to 1, not the average audit rate; the model assumes a single p for all income. (2) Tax morale: many people feel guilt or fear social disapproval when they evade; in the model, utility depends only on income with and without detection. (3) Perceived probabilities: people may overestimate the probability of detection or overweight small probabilities; in the model they use the true p." } },
+    "bu-tool:w3": { type: "explain",
+      text: { en: "Explain in two or three sentences: why is the elasticity computed from observed bunching smaller than the true e when some taxpayers cannot adjust, and what does this mean for a policymaker who sees little bunching?" },
+      ok: { en: "Taxpayers who cannot adjust stay where they are, so fewer of those between k and k + dz move to k. The formula attributes the smaller number of bunchers to a smaller response and so understates the e of those who can adjust. Little bunching can therefore mean small responses or large frictions. Frictions such as fixed hours or not knowing the threshold may fade over time, so the response to a lasting tax change can be larger than the bunching estimate (Chetty et al. 2011)." } },
+    "ra-tool:w4": { type: "explain",
+      text: { de: "Erklären Sie in zwei oder drei Sätzen: Die Schritte 1 bis 3 sähen für einen kurzsichtigen Raucher genauso aus. Warum, und welches Verhalten unterscheidet <b>rationale Sucht</b> von bloßer Gewohnheit?",
+        en: "Explain in two or three sentences: steps 1 to 3 would look the same for a myopic smoker. Why, and which behavior distinguishes <b>rational addiction</b> from mere habit?" },
+      ok: { de: "Die Schritte 1 bis 3 nutzen nur, dass vergangener Konsum Suchtkapital aufbaut, das heutigen Konsum attraktiver macht. Das gilt auch für kurzsichtige Menschen mit Gewohnheiten. Rationale Sucht ergänzt Vorausschau: Man berücksichtigt, dass heutiger Konsum den künftigen Konsum und dessen Kosten erhöht. Das zeigt sich erst bei angekündigten Preisen: Vorausschauende senken ihren Konsum, sobald eine Steuererhöhung angekündigt ist, Kurzsichtige erst, wenn sie gilt. Becker, Grossman und Murphy (1994) prüfen deshalb, ob der heutige Zigarettenkonsum vom künftigen Konsum abhängt.",
+        en: "Steps 1 to 3 only use the fact that past consumption builds up addiction capital, which makes current consumption more attractive. This also holds for myopic people with habits. Rational addiction adds foresight: people take into account that consuming today raises future consumption and its cost. This only shows in the response to announced prices: forward-looking people cut consumption as soon as a tax increase is announced, myopic people only once it applies. Becker, Grossman and Murphy (1994) therefore test whether current cigarette consumption depends on future consumption." } }
+  };
+
   /* options: prefix (id prefix), lang(), body (element hidden until reveal), bar, box,
      taskList, question(S, P) -> null or { text, min, max, step, start, answer, tol, show(v), gap(d) },
-     tasks [{ text, setup, type: "state"|"number"|"choice", check(S, P, v), answer, tol, unit, options, hint, ok }],
+     tasks [{ text, setup, type: "state"|"number"|"choice"|"explain", check(S, P, v), answer, tol, unit, options, hint, ok }],
+     An "explain" task has a text box and shows its model answer (ok) on request; nothing is graded.
      apply(values), state() -> { S, P }, rerender().
      A task with v0 and draw() has variable numbers: text, setup, answer, tol, hint and ok may then be
      functions of the current values v. v0 is the fixed first version, so a whole class sees the same task;
      draw() returns new values when a student asks for new numbers. */
   window.ToolLearn = function (o) {
     var mode = false, revealed = false, key = null, builtLang = null, guess = null;
+    var root = o.taskList.closest(".tool"), extra = root && EXPLAIN[root.id + ":" + o.prefix];
+    var tasks = extra ? o.tasks.concat([extra]) : o.tasks;
 
     var toggle = mk("button", { type: "button", "class": "btn btn-toggle", "aria-pressed": "false", id: o.prefix + "-predict-toggle" });
     var toggleHint = mk("span", { "class": "hint" });
@@ -163,10 +198,10 @@
       }
     }
 
-    var inst = {}, solvedKeys = {};
+    var inst = {}, solvedKeys = {}, drafts = {}, shown = {};
     function R(x, v) { return typeof x === "function" ? x(v) : x; }
     function current(i) {
-      var task = o.tasks[i];
+      var task = tasks[i];
       if (!(i in inst)) inst[i] = task.v0 || null;
       return inst[i];
     }
@@ -177,7 +212,7 @@
     }
 
     function buildTask(i) {
-      var L = o.lang(), task = o.tasks[i], v = current(i), key = JSON.stringify(v);
+      var L = o.lang(), task = tasks[i], v = current(i), key = JSON.stringify(v);
       var li = mk("li", { "class": "task" + (solvedKeys[i] ? " solved" : "") });
       var txt = mk("p", { "class": "task-text" });
       txt.innerHTML = R(task.text, v)[L] + doneLabel(i);
@@ -192,6 +227,23 @@
           fb.hidden = false; fb.className = "feedback"; fb.textContent = t().loaded;
         });
         ctrl.appendChild(lb);
+      }
+      if (task.type === "explain") {
+        var ta = mk("textarea", { "class": "task-text-input", rows: "4", "aria-label": t().explain });
+        ta.value = drafts[i] || "";
+        ta.addEventListener("input", function () { drafts[i] = ta.value; });
+        var sb = mk("button", { type: "button", "class": "btn" }, t().show_model);
+        var showModel = function () {
+          fb.hidden = false; fb.className = "feedback model";
+          fb.innerHTML = "<b>" + t().model + "</b> " + R(task.ok, v)[L] + ' <span class="hint">' + t().compare + "</span>";
+        };
+        sb.addEventListener("click", function () { shown[i] = true; showModel(); });
+        li.appendChild(ta);
+        ctrl.appendChild(sb);
+        li.appendChild(ctrl);
+        li.appendChild(fb);
+        if (shown[i]) showModel();
+        return li;
       }
       var input = null, name = o.prefix + "-task-" + i;
       if (task.type === "number") {
@@ -255,7 +307,7 @@
 
     function renderTasks() {
       o.taskList.innerHTML = "";
-      o.tasks.forEach(function (task, i) { o.taskList.appendChild(buildTask(i)); });
+      tasks.forEach(function (task, i) { o.taskList.appendChild(buildTask(i)); });
     }
 
     return { update: update, relabel: function () { renderTasks(); builtLang = null; } };

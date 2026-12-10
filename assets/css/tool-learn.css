@@ -45,3 +45,8 @@
 .tool-goals li { margin-bottom: 0.3rem; }
 .tool-next { max-width: 46rem; margin: 2rem 0 1rem; padding: 0.7rem 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 4px; background: #f5f7fa; }
 .tool-next p { margin: 0; }
+
+/* Explanation tasks: a text box and a model answer shown on request. */
+.task-text-input { display: block; width: 100%; max-width: 40rem; box-sizing: border-box; margin: 0 0 0.5rem; padding: 0.4rem 0.5rem; font: inherit; font-size: 0.95rem; border: 1px solid #c9ced6; border-radius: 4px; resize: vertical; }
+.feedback.model { border-left-color: var(--accent); background: #f5f7fa; }
+.feedback.model .hint { display: block; margin-top: 0.3rem; }
