@@ -1,0 +1,491 @@
+---
+layout: default
+title: Health insurance, step by step
+seo_title: "Health insurance: demand, adverse selection and moral hazard | Christoph Kronenberg"
+permalink: /teaching/tools/insurance/en/
+show_title: false
+wide: true
+description: Why people insure and what private information changes, in four modules with small simulations, from the risk premium to adverse selection and ex ante and ex post moral hazard.
+alternates:
+  - lang: de
+    url: /teaching/tools/insurance/
+  - lang: en
+    url: /teaching/tools/insurance/en/
+---
+
+<div class="tool bunch ins" id="in-tool" lang="en">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools">Back to teaching</a></p>
+
+<div class="tool-head">
+  <h1>Health insurance: demand, adverse selection and moral hazard</h1>
+  <nav class="lang-toggle" aria-label="Sprache / Language"><a href="{{ '/teaching/tools/insurance/' | relative_url }}" lang="de">Deutsch</a><a href="{{ '/teaching/tools/insurance/en/' | relative_url }}" aria-current="page" lang="en">English</a></nav>
+</div>
+
+<div class="tool-notes">
+<p class="tool-lead">For an individual, illness is hard to predict, and its costs can wipe out an income. This page follows lectures 5 and 6 in four modules: why people insure (1), what happens when the insured know their risk better than the insurer (2), and how insurance changes behavior after the contract is signed, before an illness (3) and after it (4). Each module has small simulations; move the sliders and follow the suggestions below them. Modules 1 to 3 use the same person: 55,000 € if healthy, a loss of 40,000 € if sick, utility u = −1/Y. The lecture uses other numbers in 1a and 3; the calculations are the same.</p>
+<h2 id="goals-h">Learning objectives</h2>
+<p>After working through this tool, you can</p>
+<ul class="tool-goals">
+  <li>compute the risk premium and explain why risk-averse people choose full insurance at a fair premium;</li>
+  <li>explain why private information about risk makes insurance markets unravel, and why there is no pooling equilibrium in the model of Rothschild and Stiglitz;</li>
+  <li>show how moral hazard before and after an illness leads to partial coverage and coinsurance, and explain the trade-off between insurance and incentives.</li>
+</ul>
+<h2 id="ov-h">Overview</h2>
+<p>Module 1 is the benchmark: the insurer knows everything it needs for the contract. Each further module takes away a piece of that information.</p>
+<table class="in-overview">
+  <thead><tr><th scope="col">Module</th><th scope="col">What the insurer does not know</th><th scope="col">When</th><th scope="col">Consequence in the model</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#m1">1. Demand for insurance</a></th><td data-l="Not known">nothing (benchmark)</td><td data-l="When">–</td><td data-l="Consequence">Full insurance at the fair premium</td></tr>
+    <tr><th scope="row"><a href="#m2">2. Adverse selection</a></th><td data-l="Not known">the risk type (<em>hidden information</em>)</td><td data-l="When">before the contract is signed</td><td data-l="Consequence">Good risks leave the pool or get only partial coverage.</td></tr>
+    <tr><th scope="row"><a href="#m3">3. Ex ante moral hazard</a></th><td data-l="Not known">how hard the insured tries to lower the probability of illness (<em>hidden action</em>)</td><td data-l="When">after the contract is signed, before the illness</td><td data-l="Consequence">Partial coverage preserves the incentive for prevention.</td></tr>
+    <tr><th scope="row"><a href="#m4">4. Ex post moral hazard</a></th><td data-l="Not known">whether treatment is excessive; the insured influences the size of the loss</td><td data-l="When">after the illness has occurred</td><td data-l="Consequence">Coinsurance limits excess use.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<nav class="in-nav" id="in-nav" aria-label="Modules">
+  <ol class="in-navlist">
+    <li><a href="#m1">1. Demand for insurance</a></li>
+    <li><a href="#m2">2. Adverse selection</a></li>
+    <li><a href="#m3">3. Ex ante moral hazard</a></li>
+    <li><a href="#m4">4. Ex post moral hazard</a></li>
+  </ol>
+</nav>
+
+<!-- ====================================================== Module 1 -->
+<section class="in-mod" id="m1" aria-labelledby="m1-h">
+<div class="tool-notes">
+<h2 id="m1-h">1. Demand for insurance</h2>
+<p>People buy health insurance because they are risk averse: a certain income is worth more to them than an uncertain one with the same expected value. This module first shows how much certainty is worth to them, and then which contract they choose at a fair premium.</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s1-h">
+<div class="tool-notes">
+<h3 id="s1-h">1a. Risk aversion and the risk premium</h3>
+<p>With probability π the person falls ill and loses L; otherwise she has Y. Her expected utility is E[u] = π · u(Y − L) + (1 − π) · u(Y). The <b>certainty equivalent</b> CE is the certain income with the same utility. The <b>risk premium</b> E[Y] − CE is the amount the person would pay on top of the fair premium π · L to get rid of the risk. The starting values show the person on this page: 55,000 € if healthy, 15,000 € if sick, 50% each, with u = 10 − 100/Y. This function is −1/Y, only stretched and shifted; it describes the same preferences as in modules 1b to 3 but is easier to read in the chart.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <fieldset class="in-radios">
+      <legend>Utility function</legend>
+      <label><input type="radio" name="w1-u" value="inv" checked> u = 10 − 100/Y (strongly concave, like −1/Y)</label>
+      <label><input type="radio" name="w1-u" value="sqrt"> u = √Y (concave)</label>
+      <label><input type="radio" name="w1-u" value="lin"> u = Y/10 (linear)</label>
+      <label><input type="radio" name="w1-u" value="sq"> u = Y²/1000 (convex)</label>
+    </fieldset>
+    <div class="slider">
+      <label for="w1-Y-range">Income if healthy, Y (thousand €)</label>
+      <div class="slider-row">
+        <input type="range" id="w1-Y-range" min="20" max="100" step="1" value="55">
+        <input type="number" id="w1-Y-num" min="20" max="100" step="1" value="55" aria-label="Income if healthy in thousand euros">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-L-range">Loss if sick, L (thousand €)</label>
+      <div class="slider-row">
+        <input type="range" id="w1-L-range" min="0" max="90" step="1" value="40">
+        <input type="number" id="w1-L-num" min="0" max="90" step="1" value="40" aria-label="Loss if sick in thousand euros">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-pi-range">Probability of illness π</label>
+      <div class="slider-row">
+        <input type="range" id="w1-pi-range" min="0" max="1" step="0.05" value="0.5">
+        <input type="number" id="w1-pi-num" min="0" max="1" step="0.05" value="0.5" aria-label="Probability of illness">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w1-bar"></div>
+    <div class="predict-box" id="w1-box" hidden></div>
+    <div id="w1-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w1-EY">–</span><span class="kpi-label" id="w1-EY-label">Expected income E[Y]</span></div>
+      <div class="kpi"><span class="kpi-value" id="w1-SA">–</span><span class="kpi-label" id="w1-SA-label">Certainty equivalent CE</span></div>
+      <div class="kpi"><span class="kpi-value" id="w1-RP">–</span><span class="kpi-label" id="w1-RP-label">Risk premium E[Y] − CE</span></div>
+    </div>
+    <p class="explain" id="w1-out" aria-live="polite"></p>
+    <div class="calc"><h4>Calculation</h4><div id="w1-calc"></div></div>
+    <figure class="plot">
+      <svg id="w1-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w1-desc"><desc id="w1-desc"></desc></svg>
+      <p class="legend">Orange: utility function, with u(E[Y]), the utility of the same income as a certain payment. Dark grey: chord between sick and healthy; E[u] lies on it at the expected value E[Y]. Red: certainty equivalent CE and risk premium.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Try this</h4>
+<ul class="bu-try">
+  <li>With the starting values: E[Y] = 35, CE = 23.57, risk premium 11.43. For full insurance the person pays up to 20 + 11.43 = 31.43. This number returns in module 2.</li>
+  <li>The lecture's example: choose u = √Y, 64 if healthy and a loss of 48. Then E[Y] = 40, E[u] = 6, CE = 36, the risk premium is 4, and the highest premium is 24 + 4 = 28.</li>
+  <li>Choose the linear function: the chord lies on the curve, and the risk premium is 0. With the convex function it turns negative.</li>
+  <li>Set π to 0 or 1: without uncertainty there is nothing to insure.</li>
+</ul>
+<h4 id="w1-tasks-h">Tasks</h4>
+<ol class="task-list" id="w1-tasks" aria-labelledby="w1-tasks-h"></ol>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s2-h">
+<div class="tool-notes">
+<h3 id="s2-h">1b. The optimal contract</h3>
+<p>Now the person chooses her coverage V. She pays the premium p · V and has Y<sup>G</sup> = Y − pV if healthy and Y<sup>K</sup> = Y − pV − L + V if sick. With perfect competition and no administrative costs, the premium is <b>fair</b>: p = π, so the premium equals the expected payout. In the state space, all fair contracts lie on the budget line from P (no insurance) to S (full insurance on the 45-degree line). It is the same person as in 1a: Y = 55, L = 40 (thousand €), u = −1/Y.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w2-V-range">Coverage V (thousand €)</label>
+      <div class="slider-row">
+        <input type="range" id="w2-V-range" min="0" max="40" step="1" value="20">
+        <input type="number" id="w2-V-num" min="0" max="40" step="1" value="20" aria-label="Coverage in thousand euros">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w2-pi-range">Probability of illness π</label>
+      <div class="slider-row">
+        <input type="range" id="w2-pi-range" min="0.1" max="0.9" step="0.05" value="0.5">
+        <input type="number" id="w2-pi-num" min="0.1" max="0.9" step="0.05" value="0.5" aria-label="Probability of illness">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w2-bar"></div>
+    <div class="predict-box" id="w2-box" hidden></div>
+    <div id="w2-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w2-P">–</span><span class="kpi-label" id="w2-P-label">Premium π · V</span></div>
+      <div class="kpi"><span class="kpi-value" id="w2-CE">–</span><span class="kpi-label" id="w2-CE-label">Certainty equivalent of the contract</span></div>
+      <div class="kpi"><span class="kpi-value" id="w2-S">–</span><span class="kpi-label" id="w2-S-label">Certain income in S (full insurance)</span></div>
+    </div>
+    <p class="explain" id="w2-out" aria-live="polite"></p>
+    <div class="calc"><h4>Calculation</h4><div id="w2-calc"></div></div>
+    <figure class="plot">
+      <svg id="w2-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w2-desc"><desc id="w2-desc"></desc></svg>
+      <p class="legend">Dark blue: fair budget line from P to S, slope −(1 − π)/π. Orange: indifference curve through S; orange, dashed: through the chosen contract (dot). Grey, dashed: 45-degree line, the same income if healthy and if sick.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Try this</h4>
+<ul class="bu-try">
+  <li>Set V = 0: without insurance (P), the situation is worth 23.57 for sure, the certainty equivalent from 1a.</li>
+  <li>Raise V step by step up to 40. The certainty equivalent rises until S: full insurance is optimal.</li>
+  <li>Change π: the budget line becomes steeper or flatter, but the optimum stays on the 45-degree line. Full insurance does not depend on the risk; only the premium does.</li>
+</ul>
+<h4 id="w2-tasks-h">Tasks</h4>
+<ol class="task-list" id="w2-tasks" aria-labelledby="w2-tasks-h"></ol>
+</div>
+</section>
+
+<p class="in-pn"><a href="#m2">Next: 2. Adverse selection</a></p>
+</section>
+
+<!-- ====================================================== Module 2 -->
+<section class="in-mod" id="m2" aria-labelledby="m2-h">
+<div class="tool-notes">
+<h2 id="m2-h">2. Adverse selection</h2>
+<p>Module 1 assumed that the insurer knows each person's risk π. Now only the person knows her own risk. People often know their own risk of illness better than the insurer (<b>hidden information</b>, before the contract is signed). Those with a high risk are more eager to insure. What follows depends on what insurers compete over: in 2a they charge a single premium for a fixed contract, as with community rating; in 2b they also compete over coverage, as in Rothschild and Stiglitz (1976). Both parts use the numbers from module 1: Y = 55, L = 40 (thousand €), u = −1/Y.</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s3-h">
+<div class="tool-notes">
+<h3 id="s3-h">2a. Community rating and the death spiral</h3>
+<p>Three groups have probabilities of illness π<sup>L</sup> = 0.2, π<sup>M</sup> = 0.5 and π<sup>H</sup> = 0.8. Each group pays at most θ<sup>i</sup> = fair premium + risk premium for full insurance. The medium risks are the person from module 1: θ<sup>M</sup> = 20 + 11.43 = 31.43. The insurer cannot tell the groups apart and charges everyone the community rate, the average expected loss of those insured plus administrative costs F:</p>
+<p class="formula">θ<sup>C</sup> = <span class="ovl">π</span> · L + F</p>
+<p>Those willing to pay less leave. Then the average risk rises, the premium rises, and perhaps the next group leaves. As in Einav and Finkelstein (2011), the chart orders the population by willingness to pay; the “Round” slider takes you through the adjustment step by step.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w3-r-range">Round</label>
+      <div class="slider-row">
+        <input type="range" id="w3-r-range" min="1" max="3" step="1" value="1">
+        <input type="number" id="w3-r-num" min="1" max="3" step="1" value="1" aria-label="Round">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-sL-range">Share of low risks (the rest half medium, half high)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-sL-range" min="0.1" max="0.8" step="0.01" value="0.33">
+        <input type="number" id="w3-sL-num" min="0.1" max="0.8" step="0.01" value="0.33" aria-label="Share of low risks">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-rho-range">Risk aversion ρ (2 corresponds to u = −1/Y)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-rho-range" min="0.5" max="4" step="0.1" value="2">
+        <input type="number" id="w3-rho-num" min="0.5" max="4" step="0.1" value="2" aria-label="Risk aversion">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-F-range">Administrative cost per contract, F (thousand €)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-F-range" min="0" max="10" step="0.5" value="0">
+        <input type="number" id="w3-F-num" min="0" max="10" step="0.5" value="0" aria-label="Administrative cost per contract in thousand euros">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w3-bar"></div>
+    <div class="predict-box" id="w3-box" hidden></div>
+    <div id="w3-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w3-prem">–</span><span class="kpi-label" id="w3-prem-label">Community rate in this round</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-who">–</span><span class="kpi-label" id="w3-who-label">Insured in this round</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-eq">–</span><span class="kpi-label" id="w3-eq-label">Premium in equilibrium</span></div>
+    </div>
+    <p class="explain" id="w3-out" aria-live="polite"></p>
+    <div class="calc"><h4>Calculation</h4><div id="w3-calc"></div></div>
+    <figure class="plot">
+      <svg id="w3-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w3-desc"><desc id="w3-desc"></desc></svg>
+      <p class="legend">Blue: willingness to pay θ<sup>i</sup> (demand). Dark: expected cost per insured person in the group, π<sup>i</sup> · L + F. Dashed: average cost of everyone who would be insured up to that point. Red: premium of the round. Shaded: who is insured.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Try this</h4>
+<ul class="bu-try">
+  <li>With the starting values, go from round 1 to round 2: the low risks leave, and the premium rises from 20.06 to 26. The medium and high risks stay.</li>
+  <li>Lower risk aversion to 0.5: the medium risks leave too, and only the high risks remain (θ<sup>C3</sup> = π<sup>H</sup> · L). This is the lecture's death spiral.</li>
+  <li>Raise F: every round becomes more expensive, and the spiral can run until the market collapses.</li>
+  <li>Whether this happens is disputed empirically. Cutler and Reber (1998) document a spiral at Harvard (1995 to 1997); Buchmueller and DiNardo (2002) find none after community rating was introduced in New York.</li>
+</ul>
+<h4 id="w3-tasks-h">Tasks</h4>
+<ol class="task-list" id="w3-tasks" aria-labelledby="w3-tasks-h"></ol>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s4-h">
+<div class="tool-notes">
+<h3 id="s4-h">2b. Rothschild and Stiglitz: competition over contracts</h3>
+<p>Now insurers offer contracts with any coverage. There are two types: low risks (π = 0.2) and high risks (π = 0.8). An equilibrium is a set of contracts in which everyone chooses the contract that is best for them, no contract makes a loss, and no competitor can make a profit with a new contract. Choose below what the insurer knows and which contract it offers.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <fieldset class="in-radios">
+      <legend>Situation</legend>
+      <label><input type="radio" name="w4-view" value="obs" checked> Risk type observable</label>
+      <label><input type="radio" name="w4-view" value="pool"> Private: one contract for all (pooling)</label>
+      <label><input type="radio" name="w4-view" value="sep"> Private: separate contracts (separating)</label>
+    </fieldset>
+    <div class="slider">
+      <label for="w4-lam-range">Share of low risks</label>
+      <div class="slider-row">
+        <input type="range" id="w4-lam-range" min="0.05" max="0.95" step="0.01" value="0.85">
+        <input type="number" id="w4-lam-num" min="0.05" max="0.95" step="0.01" value="0.85" aria-label="Share of low risks">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w4-bar"></div>
+    <div class="predict-box" id="w4-box" hidden></div>
+    <div id="w4-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w4-a">–</span><span class="kpi-label" id="w4-a-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-b">–</span><span class="kpi-label" id="w4-b-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-c">–</span><span class="kpi-label" id="w4-c-label"></span></div>
+    </div>
+    <p class="explain" id="w4-out" aria-live="polite"></p>
+    <div class="calc"><h4>Calculation</h4><div id="w4-calc"></div></div>
+    <figure class="plot">
+      <svg id="w4-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w4-desc"><desc id="w4-desc"></desc></svg>
+      <p class="legend">Dark blue: fair budget lines, steep P–H for low risks and flat P–S for high risks. Dark grey, dashed: fair line of the pool. Orange: indifference curves, solid and steep for low risks, dotted and flat for high risks. Orange dot: contract A. Light red: contracts that only the low risks prefer to the pool and that make a profit.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Try this</h4>
+<ul class="bu-try">
+  <li>“Risk type observable”: both types are fully insured, each at its own fair premium. With private information, the high risks would buy H.</li>
+  <li>“Pooling”: a contract W with less coverage lures away only the low risks (cream skimming). There is no pooling equilibrium, at any share.</li>
+  <li>“Separating” with 85% low risks: the dashed pool line lies partly above the indifference curve through A, so A is broken. Lower the share to 20%: A is stable.</li>
+  <li>The paradox: more good risks destroy the equilibrium.</li>
+</ul>
+<h4 id="w4-tasks-h">Tasks</h4>
+<ol class="task-list" id="w4-tasks" aria-labelledby="w4-tasks-h"></ol>
+</div>
+</section>
+
+<p class="in-pn"><a href="#m1">Back: 1. Demand for insurance</a><a href="#m3">Next: 3. Ex ante moral hazard</a></p>
+</section>
+
+<!-- ====================================================== Module 3 -->
+<section class="in-mod" id="m3" aria-labelledby="m3-h">
+<div class="tool-notes">
+<h2 id="m3-h">3. Ex ante moral hazard</h2>
+<p>In modules 1 and 2 the risk was fixed; the only question was who knows it. Now the insured can influence the risk. Moral hazard arises <b>after</b> the contract is signed: the insured can influence what the insurer pays for, and the insurer cannot see it (<b>hidden action</b>). Ex ante means before the illness. Prevention (effort a, in thousand €) lowers the probability of illness from π₀ = 0.5 to πₐ = 0.2. But prevention is costly, and someone who is fully insured gains nothing from it. The lecture compares three situations and a solution. The numbers are those from module 1: Y = 55, L = 40 (thousand €), u = −1/Y; the lecture uses Y = 50.</p>
+<p class="formula">Y<sup>G</sup> = Y − a − P &nbsp;&nbsp; and &nbsp;&nbsp; Y<sup>K</sup> = Y − a − P − L + q</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s5-h">
+<div class="tool-notes"><h3 id="s5-h">Three situations and a solution</h3></div>
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <fieldset class="in-radios">
+      <legend>Situation</legend>
+      <label><input type="radio" name="w5-sit" value="1" checked> 1. Insurance without effort</label>
+      <label><input type="radio" name="w5-sit" value="2"> 2. Effort observable</label>
+      <label><input type="radio" name="w5-sit" value="3"> 3. Effort not observable</label>
+      <label><input type="radio" name="w5-sit" value="4"> Solution: partial coverage</label>
+    </fieldset>
+    <div class="slider">
+      <label for="w5-a-range">Cost of effort, a (thousand €)</label>
+      <div class="slider-row">
+        <input type="range" id="w5-a-range" min="0" max="16" step="0.5" value="4">
+        <input type="number" id="w5-a-num" min="0" max="16" step="0.5" value="4" aria-label="Cost of effort in thousand euros">
+      </div>
+    </div>
+    <div class="slider" id="w5-q-wrap">
+      <label for="w5-q-range">Coverage q (thousand €), premium πₐ · q</label>
+      <div class="slider-row">
+        <input type="range" id="w5-q-range" min="0" max="40" step="0.1" value="40">
+        <input type="number" id="w5-q-num" min="0" max="40" step="0.1" value="40" aria-label="Coverage in thousand euros">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w5-bar"></div>
+    <div class="predict-box" id="w5-box" hidden></div>
+    <div id="w5-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w5-x">–</span><span class="kpi-label" id="w5-x-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w5-y">–</span><span class="kpi-label" id="w5-y-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w5-z">–</span><span class="kpi-label" id="w5-z-label"></span></div>
+    </div>
+    <p class="explain" id="w5-out" aria-live="polite"></p>
+    <div class="calc"><h4>Calculation</h4><div id="w5-calc"></div></div>
+    <figure class="plot">
+      <svg id="w5-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w5-desc"><desc id="w5-desc"></desc></svg>
+      <p class="legend">E₀: without insurance and without effort; Eₐ: with effort, shifted down and to the left by a. Dark blue: fair budget lines, B₀ (π₀) and B′ and B″ (premium for πₐ). Orange: indifference curves, steep with πₐ, dashed with π₀. In the solution, the points on the 45-degree line show the certainty equivalents with (filled) and without prevention (hollow).</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Try this</h4>
+<ul class="bu-try">
+  <li>Go through the situations in order: A⁰ (35 for sure, like S in module 1b), A′ (43), A″ (47 for the insured, but a loss for the insurer).</li>
+  <li>Situation 2 with a = 14: effort costs more than it saves in expected losses (12). It does not pay.</li>
+  <li>Solution: lower q from 40 until the two points on the 45-degree line coincide. There the insured is indifferent and chooses prevention.</li>
+</ul>
+<h4 id="w5-tasks-h">Tasks</h4>
+<ol class="task-list" id="w5-tasks" aria-labelledby="w5-tasks-h"></ol>
+</div>
+</section>
+
+<p class="in-pn"><a href="#m2">Back: 2. Adverse selection</a><a href="#m4">Next: 4. Ex post moral hazard</a></p>
+</section>
+
+<!-- ====================================================== Module 4 -->
+<section class="in-mod" id="m4" aria-labelledby="m4-h">
+<div class="tool-notes">
+<h2 id="m4-h">4. Ex post moral hazard</h2>
+<p>In module 3 the insured influences the probability of illness. Now the question is how much treatment a sick person uses. Ex post means after the illness has occurred. A sick person demands medicines g. Demand slopes down, because willingness to pay for one more pill falls; marginal cost is constant and normalized to 1. Without insurance, the sick person buys g*, where marginal benefit equals marginal cost. If the insurer pays everything, each pill costs her nothing, and she buys ĝ: the units between g* and ĝ cost more than they are worth. The insurer prices this in, and the premium rises. With <b>coinsurance</b> at rate c, the sick person pays the share c of the cost herself.</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s6-h">
+<div class="tool-notes"><h3 id="s6-h">Coinsurance and the trade-off</h3></div>
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w6-c-range">Coinsurance rate c</label>
+      <div class="slider-row">
+        <input type="range" id="w6-c-range" min="0" max="1" step="0.01" value="0.2">
+        <input type="number" id="w6-c-num" min="0" max="1" step="0.01" value="0.2" aria-label="Coinsurance rate">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w6-b-range">Price response of demand b (extra units per 1 lower price)</label>
+      <div class="slider-row">
+        <input type="range" id="w6-b-range" min="0" max="3" step="0.01" value="1.67">
+        <input type="number" id="w6-b-num" min="0" max="3" step="0.01" value="1.67" aria-label="Price response of demand">
+      </div>
+    </div>
+    <p class="ra-buttons"><button type="button" class="btn btn-secondary" id="w6-base">Demand of the lecture</button> <button type="button" class="btn btn-secondary" id="w6-organ">Organ transplant (inelastic)</button></p>
+    <details class="advanced">
+      <summary>More settings</summary>
+      <div class="slider">
+        <label for="w6-rho-range">Risk aversion ρ</label>
+        <div class="slider-row">
+          <input type="range" id="w6-rho-range" min="1" max="4" step="0.1" value="2">
+          <input type="number" id="w6-rho-num" min="1" max="4" step="0.1" value="2" aria-label="Risk aversion">
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w6-bar"></div>
+    <div class="predict-box" id="w6-box" hidden></div>
+    <div id="w6-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w6-g">–</span><span class="kpi-label" id="w6-g-label">Excess use g̃ − g*</span></div>
+      <div class="kpi"><span class="kpi-value" id="w6-dwl">–</span><span class="kpi-label" id="w6-dwl-label">Welfare loss per case of illness (thousand €)</span></div>
+      <div class="kpi"><span class="kpi-value" id="w6-cs">–</span><span class="kpi-label" id="w6-cs-label">Optimal coinsurance rate c*</span></div>
+    </div>
+    <p class="explain" id="w6-out" aria-live="polite"></p>
+    <div class="calc"><h4>Calculation</h4><div id="w6-calc"></div></div>
+    <figure class="plot">
+      <svg id="w6-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w6-desc"><desc id="w6-desc"></desc></svg>
+      <p class="legend">Blue: demand v′(g), the marginal benefit. Dark grey: marginal cost 1. Red: the price for the sick person with coinsurance rate c. Grey shading: remaining welfare loss; light blue: welfare gain from coinsurance compared with full coverage.</p>
+    </figure>
+    <figure class="plot">
+      <svg id="w6-trade" viewBox="0 0 520 300" role="img" aria-labelledby="w6-tdesc"><desc id="w6-tdesc"></desc></svg>
+      <p class="legend">The trade-off. Blue: expected welfare loss from excess use. Orange: cost of risk, the risk premium of the out-of-pocket payment (as in module 1; income 10 thousand €, probability of illness 0.5). Dark grey: the sum, with its minimum c*. The numbers are illustrative.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Try this</h4>
+<ul class="bu-try">
+  <li>Set c = 0: the welfare loss is the whole triangle between g* and ĝ. With c = 0.2 as in the lecture, it shrinks.</li>
+  <li>Click “Organ transplant”: with perfectly inelastic demand, ex post moral hazard is not a problem.</li>
+  <li>Move c from 0 to 1 and watch the lower chart: c = 0 gives maximum protection but the most excess use; c = 1 means no insurance. The optimum lies in between.</li>
+</ul>
+<h4 id="w6-tasks-h">Tasks</h4>
+<ol class="task-list" id="w6-tasks" aria-labelledby="w6-tasks-h"></ol>
+</div>
+</section>
+
+<p class="in-pn"><a href="#m3">Back: 3. Ex ante moral hazard</a></p>
+</section>
+
+<section class="bu-step tool-notes" aria-labelledby="sum-h">
+<h2 id="sum-h">Summary</h2>
+<ul>
+  <li>Risk-averse people pay more than the expected loss for certainty; at a fair premium, they choose full insurance.</li>
+  <li>Adverse selection: private information about risk (before the contract) can make the market unravel. With a single premium, the good risks leave the pool; if insurers compete over contracts, there is no pooling equilibrium, and the good risks get only partial coverage.</li>
+  <li>Moral hazard: insurance changes behavior after the contract is signed. Ex ante, prevention falls; ex post, demand for treatment rises. Partial coverage and coinsurance preserve incentives at the cost of insurance: a trade-off, not a mistake.</li>
+  <li>Order in time: adverse selection before the contract, ex ante moral hazard before the illness, ex post moral hazard after it.</li>
+</ul>
+
+<h2>References</h2>
+<ul class="notes">
+  <li>Buchmueller, T., &amp; DiNardo, J. (2002). Did Community Rating Induce an Adverse Selection Death Spiral? Evidence from New York, Pennsylvania, and Connecticut. <em>American Economic Review</em>, 92(1), 280&ndash;294. <a href="https://doi.org/10.1257/000282802760015720">doi:10.1257/000282802760015720</a></li>
+  <li>Cutler, D. M., &amp; Reber, S. J. (1998). Paying for Health Insurance: The Trade-Off between Competition and Adverse Selection. <em>Quarterly Journal of Economics</em>, 113(2), 433&ndash;466. <a href="https://doi.org/10.1162/003355398555649">doi:10.1162/003355398555649</a></li>
+  <li>Einav, L., &amp; Finkelstein, A. (2011). Selection in Insurance Markets: Theory and Empirics in Pictures. <em>Journal of Economic Perspectives</em>, 25(1), 115&ndash;138. <a href="https://doi.org/10.1257/jep.25.1.115">doi:10.1257/jep.25.1.115</a></li>
+  <li>Rothschild, M., &amp; Stiglitz, J. (1976). Equilibrium in Competitive Insurance Markets: An Essay on the Economics of Imperfect Information. <em>Quarterly Journal of Economics</em>, 90(4), 629&ndash;649. <a href="https://doi.org/10.2307/1885326">doi:10.2307/1885326</a></li>
+</ul>
+</section>
+
+</div>
+
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/bunching.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/insurance.css' | relative_url }}">
+<script src="{{ '/assets/js/tool-learn.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/insurance.js' | relative_url }}"></script>

@@ -56,3 +56,12 @@
     - name: "Einführung in die Gesundheitsökonomik: Theorie und Politik"
       lang: de
   languages: German and English
+- title: Health insurance, step by step
+  url: /teaching/tools/insurance/en/
+  level: "Bachelor"
+  image: /assets/img/tools/insurance.svg
+  description: "Why people buy health insurance and what private information changes, in four modules following the lecture: risk aversion and the risk premium, the optimal contract, adverse selection with community rating and in the model of Rothschild and Stiglitz, ex ante moral hazard with partial coverage, and ex post moral hazard with coinsurance. Each step has a prediction mode, short tasks with automatic checks, an explanation task and a worked calculation."
+  courses:
+    - name: "Einführung in die Gesundheitsökonomik: Theorie und Politik"
+      lang: de
+  languages: German and English

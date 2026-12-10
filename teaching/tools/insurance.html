@@ -1,0 +1,491 @@
+---
+layout: default
+title: Krankenversicherung, Schritt für Schritt
+seo_title: "Krankenversicherung: Nachfrage, adverse Selektion und Moral Hazard | Christoph Kronenberg"
+permalink: /teaching/tools/insurance/
+show_title: false
+wide: true
+description: Warum Menschen sich versichern und was private Information daran ändert, in vier Modulen mit kleinen Simulationen, von der Risikoprämie über adverse Selektion bis zu Ex-ante- und Ex-post-Moral-Hazard.
+alternates:
+  - lang: de
+    url: /teaching/tools/insurance/
+  - lang: en
+    url: /teaching/tools/insurance/en/
+---
+
+<div class="tool bunch ins" id="in-tool" lang="de">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools">Zurück zur Lehre</a></p>
+
+<div class="tool-head">
+  <h1>Krankenversicherung: Nachfrage, adverse Selektion und Moral Hazard</h1>
+  <nav class="lang-toggle" aria-label="Sprache / Language"><a href="{{ '/teaching/tools/insurance/' | relative_url }}" aria-current="page" lang="de">Deutsch</a><a href="{{ '/teaching/tools/insurance/en/' | relative_url }}" lang="en">English</a></nav>
+</div>
+
+<div class="tool-notes">
+<p class="tool-lead">Krankheit ist für den Einzelnen kaum vorhersehbar, ihre Kosten können ein Einkommen aufzehren. Diese Seite folgt den Vorlesungen 5 und 6 in vier Modulen: warum Menschen sich versichern (1), was passiert, wenn die Versicherten ihr Risiko besser kennen als der Versicherer (2), und wie Versicherung nach Vertragsabschluss das Verhalten ändert, vor einer Krankheit (3) und nach ihr (4). Jedes Modul hat kleine Simulationen; bewegen Sie die Regler und folgen Sie den Vorschlägen darunter. Modul 1 bis 3 rechnen mit derselben Person: gesund 55.000 €, Schaden bei Krankheit 40.000 €, Nutzen u = −1/Y. Die Vorlesung nutzt in 1a und 3 andere Zahlen; die Rechenwege sind dieselben.</p>
+<h2 id="goals-h">Lernziele</h2>
+<p>Nach diesem Tool können Sie</p>
+<ul class="tool-goals">
+  <li>die Risikoprämie berechnen und erklären, warum risikoaverse Menschen bei fairer Prämie Vollversicherung wählen;</li>
+  <li>erklären, warum private Information über das Risiko Versicherungsmärkte entmischt und warum es im Modell von Rothschild und Stiglitz kein Pooling-Gleichgewicht gibt;</li>
+  <li>zeigen, wie Moral Hazard vor und nach einer Krankheit zu Teildeckung und Selbstbeteiligung führt, und den Zielkonflikt zwischen Versicherungsschutz und Anreizen erklären.</li>
+</ul>
+<h2 id="ov-h">Überblick</h2>
+<p>Modul 1 ist der Referenzfall: Der Versicherer weiß alles, was er für den Vertrag braucht. Jedes weitere Modul nimmt ihm ein Stück Information.</p>
+<table class="in-overview">
+  <thead><tr><th scope="col">Modul</th><th scope="col">Was der Versicherer nicht weiß</th><th scope="col">Wann</th><th scope="col">Folge im Modell</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#m1">1. Nachfrage nach Versicherung</a></th><td data-l="Nicht bekannt">nichts (Referenzfall)</td><td data-l="Wann">–</td><td data-l="Folge">Vollversicherung zur fairen Prämie</td></tr>
+    <tr><th scope="row"><a href="#m2">2. Adverse Selektion</a></th><td data-l="Nicht bekannt">den Risikotyp (<em>hidden information</em>)</td><td data-l="Wann">vor Vertragsabschluss</td><td data-l="Folge">Gute Risiken verlassen den Pool oder bekommen nur Teildeckung.</td></tr>
+    <tr><th scope="row"><a href="#m3">3. Ex-ante-Moral-Hazard</a></th><td data-l="Nicht bekannt">wie sehr sich der Versicherte bemüht, seine Krankheitswahrscheinlichkeit zu senken (<em>hidden action</em>)</td><td data-l="Wann">nach Vertragsabschluss, vor der Krankheit</td><td data-l="Folge">Teildeckung erhält den Anreiz zur Vorsorge.</td></tr>
+    <tr><th scope="row"><a href="#m4">4. Ex-post-Moral-Hazard</a></th><td data-l="Nicht bekannt">ob die Behandlung übermäßig ist; der Versicherte beeinflusst die Schadenshöhe</td><td data-l="Wann">nach Eintritt der Krankheit</td><td data-l="Folge">Eine Selbstbeteiligung begrenzt den Mehrverbrauch.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<nav class="in-nav" id="in-nav" aria-label="Module">
+  <ol class="in-navlist">
+    <li><a href="#m1">1. Nachfrage nach Versicherung</a></li>
+    <li><a href="#m2">2. Adverse Selektion</a></li>
+    <li><a href="#m3">3. Ex-ante-Moral-Hazard</a></li>
+    <li><a href="#m4">4. Ex-post-Moral-Hazard</a></li>
+  </ol>
+</nav>
+
+<!-- ====================================================== Modul 1 -->
+<section class="in-mod" id="m1" aria-labelledby="m1-h">
+<div class="tool-notes">
+<h2 id="m1-h">1. Nachfrage nach Versicherung</h2>
+<p>Menschen kaufen Krankenversicherung, weil sie risikoavers sind: Ein sicheres Einkommen ist ihnen mehr wert als ein unsicheres mit demselben Erwartungswert. Das Modul zeigt zuerst, wie viel ihnen Sicherheit wert ist, und dann, welchen Vertrag sie bei fairer Prämie wählen.</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s1-h">
+<div class="tool-notes">
+<h3 id="s1-h">1a. Risikoaversion und Risikoprämie</h3>
+<p>Mit Wahrscheinlichkeit π wird die Person krank und verliert L; sonst hat sie Y. Ihr Erwartungsnutzen ist E[u] = π · u(Y − L) + (1 − π) · u(Y). Das <b>Sicherheitsäquivalent</b> SÄ ist das sichere Einkommen mit demselben Nutzen. Die <b>Risikoprämie</b> E[Y] − SÄ ist der Betrag, den die Person über die faire Prämie π · L hinaus zahlen würde, um das Risiko loszuwerden. Die Startwerte zeigen die Person dieser Seite: gesund 55.000 €, krank 15.000 €, je 50 %, mit u = 10 − 100/Y. Diese Funktion ist −1/Y, nur gestreckt und verschoben; sie beschreibt dieselben Präferenzen wie in den Modulen 1b bis 3, ist aber im Bild leichter zu lesen.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <fieldset class="in-radios">
+      <legend>Nutzenfunktion</legend>
+      <label><input type="radio" name="w1-u" value="inv" checked> u = 10 − 100/Y (stark konkav, wie −1/Y)</label>
+      <label><input type="radio" name="w1-u" value="sqrt"> u = √Y (konkav)</label>
+      <label><input type="radio" name="w1-u" value="lin"> u = Y/10 (linear)</label>
+      <label><input type="radio" name="w1-u" value="sq"> u = Y²/1000 (konvex)</label>
+    </fieldset>
+    <div class="slider">
+      <label for="w1-Y-range">Einkommen gesund, Y (Tsd. €)</label>
+      <div class="slider-row">
+        <input type="range" id="w1-Y-range" min="20" max="100" step="1" value="55">
+        <input type="number" id="w1-Y-num" min="20" max="100" step="1" value="55" aria-label="Einkommen gesund in Tsd. Euro">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-L-range">Schaden bei Krankheit, L (Tsd. €)</label>
+      <div class="slider-row">
+        <input type="range" id="w1-L-range" min="0" max="90" step="1" value="40">
+        <input type="number" id="w1-L-num" min="0" max="90" step="1" value="40" aria-label="Schaden bei Krankheit in Tsd. Euro">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w1-pi-range">Krankheitswahrscheinlichkeit π</label>
+      <div class="slider-row">
+        <input type="range" id="w1-pi-range" min="0" max="1" step="0.05" value="0.5">
+        <input type="number" id="w1-pi-num" min="0" max="1" step="0.05" value="0.5" aria-label="Krankheitswahrscheinlichkeit">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w1-bar"></div>
+    <div class="predict-box" id="w1-box" hidden></div>
+    <div id="w1-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w1-EY">–</span><span class="kpi-label" id="w1-EY-label">Erwartetes Einkommen E[Y]</span></div>
+      <div class="kpi"><span class="kpi-value" id="w1-SA">–</span><span class="kpi-label" id="w1-SA-label">Sicherheitsäquivalent SÄ</span></div>
+      <div class="kpi"><span class="kpi-value" id="w1-RP">–</span><span class="kpi-label" id="w1-RP-label">Risikoprämie E[Y] − SÄ</span></div>
+    </div>
+    <p class="explain" id="w1-out" aria-live="polite"></p>
+    <div class="calc"><h4>Rechenweg</h4><div id="w1-calc"></div></div>
+    <figure class="plot">
+      <svg id="w1-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w1-desc"><desc id="w1-desc"></desc></svg>
+      <p class="legend">Orange: Nutzenfunktion, mit u(E[Y]), dem Nutzen desselben Einkommens als sichere Zahlung. Dunkelgrau: Sehne zwischen krank und gesund; auf ihr liegt E[u] beim Erwartungswert E[Y]. Rot: Sicherheitsäquivalent SÄ und Risikoprämie.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Probieren Sie</h4>
+<ul class="bu-try">
+  <li>Mit den Startwerten: E[Y] = 35, SÄ = 23,57, Risikoprämie 11,43. Für Vollversicherung zahlt die Person bis zu 20 + 11,43 = 31,43. Diese Zahl kehrt in Modul 2 wieder.</li>
+  <li>Das Beispiel der Vorlesung: Wählen Sie u = √Y, gesund 64 und Schaden 48. Dann ist E[Y] = 40, E[u] = 6, SÄ = 36, die Risikoprämie 4 und die höchste Prämie 24 + 4 = 28.</li>
+  <li>Wählen Sie die lineare Funktion: Die Sehne liegt auf der Kurve, die Risikoprämie ist 0. Mit der konvexen Funktion wird sie negativ.</li>
+  <li>Setzen Sie π auf 0 oder 1: Ohne Unsicherheit gibt es nichts zu versichern.</li>
+</ul>
+<h4 id="w1-tasks-h">Aufgaben</h4>
+<ol class="task-list" id="w1-tasks" aria-labelledby="w1-tasks-h"></ol>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s2-h">
+<div class="tool-notes">
+<h3 id="s2-h">1b. Der optimale Vertrag</h3>
+<p>Jetzt wählt die Person ihre Deckung V. Sie zahlt die Prämie p · V und hat gesund Y<sup>G</sup> = Y − pV, krank Y<sup>K</sup> = Y − pV − L + V. Bei vollständiger Konkurrenz und ohne Verwaltungskosten ist die Prämie <b>fair</b>: p = π, die Prämie entspricht der erwarteten Leistung. Im Zustandsraum liegen alle fairen Verträge auf der Budgetgeraden von P (keine Versicherung) nach S (Vollversicherung auf der 45°-Linie). Es ist dieselbe Person wie in 1a: Y = 55, L = 40 (Tsd. €), u = −1/Y.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w2-V-range">Deckung V (Tsd. €)</label>
+      <div class="slider-row">
+        <input type="range" id="w2-V-range" min="0" max="40" step="1" value="20">
+        <input type="number" id="w2-V-num" min="0" max="40" step="1" value="20" aria-label="Deckung in Tsd. Euro">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w2-pi-range">Krankheitswahrscheinlichkeit π</label>
+      <div class="slider-row">
+        <input type="range" id="w2-pi-range" min="0.1" max="0.9" step="0.05" value="0.5">
+        <input type="number" id="w2-pi-num" min="0.1" max="0.9" step="0.05" value="0.5" aria-label="Krankheitswahrscheinlichkeit">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w2-bar"></div>
+    <div class="predict-box" id="w2-box" hidden></div>
+    <div id="w2-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w2-P">–</span><span class="kpi-label" id="w2-P-label">Prämie π · V</span></div>
+      <div class="kpi"><span class="kpi-value" id="w2-CE">–</span><span class="kpi-label" id="w2-CE-label">Sicherheitsäquivalent des Vertrags</span></div>
+      <div class="kpi"><span class="kpi-value" id="w2-S">–</span><span class="kpi-label" id="w2-S-label">Sicheres Einkommen in S (Vollversicherung)</span></div>
+    </div>
+    <p class="explain" id="w2-out" aria-live="polite"></p>
+    <div class="calc"><h4>Rechenweg</h4><div id="w2-calc"></div></div>
+    <figure class="plot">
+      <svg id="w2-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w2-desc"><desc id="w2-desc"></desc></svg>
+      <p class="legend">Dunkelblau: faire Budgetgerade von P nach S, Steigung −(1 − π)/π. Orange: Indifferenzkurve durch S; orange gestrichelt: durch den gewählten Vertrag (Punkt). Grau gestrichelt: 45°-Linie, gleiches Einkommen gesund und krank.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Probieren Sie</h4>
+<ul class="bu-try">
+  <li>Setzen Sie V = 0: Ohne Versicherung (P) ist die Lage 23,57 sicher wert, das Sicherheitsäquivalent aus 1a.</li>
+  <li>Erhöhen Sie V schrittweise bis 40. Das Sicherheitsäquivalent steigt bis S: Vollversicherung ist optimal.</li>
+  <li>Ändern Sie π: Die Budgetgerade wird steiler oder flacher, das Optimum bleibt auf der 45°-Linie. Vollversicherung hängt nicht vom Risiko ab, nur die Prämie.</li>
+</ul>
+<h4 id="w2-tasks-h">Aufgaben</h4>
+<ol class="task-list" id="w2-tasks" aria-labelledby="w2-tasks-h"></ol>
+</div>
+</section>
+
+<p class="in-pn"><a href="#m2">Weiter: 2. Adverse Selektion</a></p>
+</section>
+
+<!-- ====================================================== Modul 2 -->
+<section class="in-mod" id="m2" aria-labelledby="m2-h">
+<div class="tool-notes">
+<h2 id="m2-h">2. Adverse Selektion</h2>
+<p>Modul 1 nahm an, dass der Versicherer das Risiko π jeder Person kennt. Jetzt kennt nur die Person selbst ihr Risiko. Menschen kennen ihr eigenes Krankheitsrisiko oft besser als die Versicherung (<b>hidden information</b>, vor Vertragsabschluss). Wer ein hohes Risiko hat, will sich eher versichern. Was daraus folgt, hängt davon ab, worüber die Versicherer konkurrieren: In 2a verlangen sie eine Einheitsprämie für einen festen Vertrag, wie bei der Gemeinschaftsrate (<em>community rating</em>); in 2b konkurrieren sie auch über die Deckung, wie bei Rothschild und Stiglitz (1976). Beide Teile nutzen die Zahlen aus Modul 1: Y = 55, L = 40 (Tsd. €), u = −1/Y.</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s3-h">
+<div class="tool-notes">
+<h3 id="s3-h">2a. Gemeinschaftsrate und Todesspirale</h3>
+<p>Drei Gruppen haben die Krankheitswahrscheinlichkeiten π<sup>L</sup> = 0,2, π<sup>M</sup> = 0,5 und π<sup>H</sup> = 0,8. Jede Gruppe zahlt für Vollversicherung höchstens θ<sup>i</sup> = faire Prämie + Risikoprämie. Die mittleren Risiken sind die Person aus Modul 1: θ<sup>M</sup> = 20 + 11,43 = 31,43. Die Versicherung kennt die Gruppen nicht und verlangt allen die Gemeinschaftsrate, den durchschnittlichen erwarteten Schaden der Versicherten plus Verwaltungskosten F:</p>
+<p class="formula">θ<sup>C</sup> = <span class="ovl">π</span> · L + F</p>
+<p>Wer weniger zu zahlen bereit ist, geht. Dann steigt das durchschnittliche Risiko, die Prämie steigt, und vielleicht geht die nächste Gruppe. Die Grafik ordnet die Bevölkerung wie bei Einav und Finkelstein (2011) nach der Zahlungsbereitschaft; mit dem Regler „Runde“ gehen Sie Schritt für Schritt durch die Anpassung.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w3-r-range">Runde</label>
+      <div class="slider-row">
+        <input type="range" id="w3-r-range" min="1" max="3" step="1" value="1">
+        <input type="number" id="w3-r-num" min="1" max="3" step="1" value="1" aria-label="Runde">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-sL-range">Anteil der niedrigen Risiken (der Rest je zur Hälfte mittel und hoch)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-sL-range" min="0.1" max="0.8" step="0.01" value="0.33">
+        <input type="number" id="w3-sL-num" min="0.1" max="0.8" step="0.01" value="0.33" aria-label="Anteil der niedrigen Risiken">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-rho-range">Risikoaversion ρ (2 entspricht u = −1/Y)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-rho-range" min="0.5" max="4" step="0.1" value="2">
+        <input type="number" id="w3-rho-num" min="0.5" max="4" step="0.1" value="2" aria-label="Risikoaversion">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w3-F-range">Verwaltungskosten je Vertrag, F (Tsd. €)</label>
+      <div class="slider-row">
+        <input type="range" id="w3-F-range" min="0" max="10" step="0.5" value="0">
+        <input type="number" id="w3-F-num" min="0" max="10" step="0.5" value="0" aria-label="Verwaltungskosten je Vertrag in Tsd. Euro">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w3-bar"></div>
+    <div class="predict-box" id="w3-box" hidden></div>
+    <div id="w3-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w3-prem">–</span><span class="kpi-label" id="w3-prem-label">Gemeinschaftsrate in dieser Runde</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-who">–</span><span class="kpi-label" id="w3-who-label">Versichert in dieser Runde</span></div>
+      <div class="kpi"><span class="kpi-value" id="w3-eq">–</span><span class="kpi-label" id="w3-eq-label">Prämie im Gleichgewicht</span></div>
+    </div>
+    <p class="explain" id="w3-out" aria-live="polite"></p>
+    <div class="calc"><h4>Rechenweg</h4><div id="w3-calc"></div></div>
+    <figure class="plot">
+      <svg id="w3-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w3-desc"><desc id="w3-desc"></desc></svg>
+      <p class="legend">Blau: Zahlungsbereitschaft θ<sup>i</sup> (Nachfrage). Dunkel: erwartete Kosten je Versichertem der Gruppe, π<sup>i</sup> · L + F. Gestrichelt: Durchschnittskosten aller, die bis dahin versichert wären. Rot: Prämie der Runde. Hinterlegt: wer versichert ist.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Probieren Sie</h4>
+<ul class="bu-try">
+  <li>Gehen Sie mit den Startwerten von Runde 1 zu Runde 2: Die niedrigen Risiken gehen, die Prämie steigt von 20,06 auf 26. Die mittleren und hohen Risiken bleiben.</li>
+  <li>Senken Sie die Risikoaversion auf 0,5: Auch die mittleren Risiken gehen, nur die hohen bleiben (θ<sup>C3</sup> = π<sup>H</sup> · L). Das ist die Todesspirale der Vorlesung.</li>
+  <li>Erhöhen Sie F: Jede Runde wird teurer, und die Spirale kann bis zum Zusammenbruch laufen.</li>
+  <li>Ob es dazu kommt, ist empirisch umstritten. Cutler und Reber (1998) dokumentieren eine Spirale bei Harvard (1995 bis 1997); Buchmueller und DiNardo (2002) finden nach Einführung der Gemeinschaftsrate in New York keine.</li>
+</ul>
+<h4 id="w3-tasks-h">Aufgaben</h4>
+<ol class="task-list" id="w3-tasks" aria-labelledby="w3-tasks-h"></ol>
+</div>
+</section>
+
+<section class="bu-step" aria-labelledby="s4-h">
+<div class="tool-notes">
+<h3 id="s4-h">2b. Rothschild und Stiglitz: Konkurrenz über Verträge</h3>
+<p>Jetzt bieten die Versicherer Verträge mit beliebiger Deckung an. Zwei Typen: niedrige Risiken (π = 0,2) und hohe Risiken (π = 0,8). Ein Gleichgewicht ist eine Menge von Verträgen, bei der jeder den für ihn besten Vertrag wählt, kein Vertrag Verlust macht und kein Konkurrent mit einem neuen Vertrag Gewinn machen kann. Wählen Sie unten, was der Versicherer weiß und welchen Vertrag er anbietet.</p>
+</div>
+
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <fieldset class="in-radios">
+      <legend>Situation</legend>
+      <label><input type="radio" name="w4-view" value="obs" checked> Risikotyp beobachtbar</label>
+      <label><input type="radio" name="w4-view" value="pool"> Privat: ein Vertrag für alle (Pooling)</label>
+      <label><input type="radio" name="w4-view" value="sep"> Privat: getrennte Verträge (Trennung)</label>
+    </fieldset>
+    <div class="slider">
+      <label for="w4-lam-range">Anteil der niedrigen Risiken</label>
+      <div class="slider-row">
+        <input type="range" id="w4-lam-range" min="0.05" max="0.95" step="0.01" value="0.85">
+        <input type="number" id="w4-lam-num" min="0.05" max="0.95" step="0.01" value="0.85" aria-label="Anteil der niedrigen Risiken">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w4-bar"></div>
+    <div class="predict-box" id="w4-box" hidden></div>
+    <div id="w4-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w4-a">–</span><span class="kpi-label" id="w4-a-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-b">–</span><span class="kpi-label" id="w4-b-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w4-c">–</span><span class="kpi-label" id="w4-c-label"></span></div>
+    </div>
+    <p class="explain" id="w4-out" aria-live="polite"></p>
+    <div class="calc"><h4>Rechenweg</h4><div id="w4-calc"></div></div>
+    <figure class="plot">
+      <svg id="w4-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w4-desc"><desc id="w4-desc"></desc></svg>
+      <p class="legend">Dunkelblau: faire Budgetgeraden, steil P–H für niedrige, flach P–S für hohe Risiken. Dunkelgrau gestrichelt: faire Gerade des Pools. Orange: Indifferenzkurven, durchgezogen und steil für niedrige, gepunktet und flach für hohe Risiken. Oranger Punkt: Vertrag A. Hellrot hinterlegt: Verträge, die nur die niedrigen Risiken dem Pool vorziehen und die Gewinn bringen.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Probieren Sie</h4>
+<ul class="bu-try">
+  <li>„Risikotyp beobachtbar“: Beide Typen sind voll versichert, zu ihrer eigenen fairen Prämie. Mit privater Information würden die hohen Risiken H kaufen.</li>
+  <li>„Pooling“: Ein Vertrag W mit weniger Deckung lockt nur die niedrigen Risiken weg (cream skimming). Kein Pooling-Gleichgewicht, bei jedem Anteil.</li>
+  <li>„Trennung“ mit 85 % niedrigen Risiken: Die gestrichelte Pool-Gerade liegt teils über der Indifferenzkurve durch A, A ist gebrochen. Senken Sie den Anteil auf 20 %: A ist stabil.</li>
+  <li>Das Paradox: Mehr gute Risiken zerstören das Gleichgewicht.</li>
+</ul>
+<h4 id="w4-tasks-h">Aufgaben</h4>
+<ol class="task-list" id="w4-tasks" aria-labelledby="w4-tasks-h"></ol>
+</div>
+</section>
+
+<p class="in-pn"><a href="#m1">Zurück: 1. Nachfrage nach Versicherung</a><a href="#m3">Weiter: 3. Ex-ante-Moral-Hazard</a></p>
+</section>
+
+<!-- ====================================================== Modul 3 -->
+<section class="in-mod" id="m3" aria-labelledby="m3-h">
+<div class="tool-notes">
+<h2 id="m3-h">3. Ex-ante-Moral-Hazard</h2>
+<p>In Modul 1 und 2 war das Risiko fest; offen war nur, wer es kennt. Jetzt kann der Versicherte sein Risiko selbst beeinflussen. Moral Hazard entsteht <b>nach</b> Vertragsabschluss: Der Versicherte kann beeinflussen, wofür die Versicherung zahlt, und der Versicherer sieht es nicht (<b>hidden action</b>). Ex ante heißt: vor der Krankheit. Durch Vorsorge (Anstrengung a, in Tsd. €) sinkt die Krankheitswahrscheinlichkeit von π₀ = 0,5 auf πₐ = 0,2. Vorsorge kostet aber, und wer voll versichert ist, hat nichts mehr von ihr. Die Vorlesung vergleicht drei Situationen und eine Lösung. Die Zahlen sind die aus Modul 1: Y = 55, L = 40 (Tsd. €), u = −1/Y; die Vorlesung rechnet mit Y = 50.</p>
+<p class="formula">Y<sup>G</sup> = Y − a − P &nbsp;&nbsp; und &nbsp;&nbsp; Y<sup>K</sup> = Y − a − P − L + q</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s5-h">
+<div class="tool-notes"><h3 id="s5-h">Drei Situationen und eine Lösung</h3></div>
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <fieldset class="in-radios">
+      <legend>Situation</legend>
+      <label><input type="radio" name="w5-sit" value="1" checked> 1. Versicherung ohne Anstrengung</label>
+      <label><input type="radio" name="w5-sit" value="2"> 2. Anstrengung beobachtbar</label>
+      <label><input type="radio" name="w5-sit" value="3"> 3. Anstrengung nicht beobachtbar</label>
+      <label><input type="radio" name="w5-sit" value="4"> Lösung: Teildeckung</label>
+    </fieldset>
+    <div class="slider">
+      <label for="w5-a-range">Kosten der Anstrengung, a (Tsd. €)</label>
+      <div class="slider-row">
+        <input type="range" id="w5-a-range" min="0" max="16" step="0.5" value="4">
+        <input type="number" id="w5-a-num" min="0" max="16" step="0.5" value="4" aria-label="Kosten der Anstrengung in Tsd. Euro">
+      </div>
+    </div>
+    <div class="slider" id="w5-q-wrap">
+      <label for="w5-q-range">Deckung q (Tsd. €), Prämie πₐ · q</label>
+      <div class="slider-row">
+        <input type="range" id="w5-q-range" min="0" max="40" step="0.1" value="40">
+        <input type="number" id="w5-q-num" min="0" max="40" step="0.1" value="40" aria-label="Deckung in Tsd. Euro">
+      </div>
+    </div>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w5-bar"></div>
+    <div class="predict-box" id="w5-box" hidden></div>
+    <div id="w5-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w5-x">–</span><span class="kpi-label" id="w5-x-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w5-y">–</span><span class="kpi-label" id="w5-y-label"></span></div>
+      <div class="kpi"><span class="kpi-value" id="w5-z">–</span><span class="kpi-label" id="w5-z-label"></span></div>
+    </div>
+    <p class="explain" id="w5-out" aria-live="polite"></p>
+    <div class="calc"><h4>Rechenweg</h4><div id="w5-calc"></div></div>
+    <figure class="plot">
+      <svg id="w5-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w5-desc"><desc id="w5-desc"></desc></svg>
+      <p class="legend">E₀: ohne Versicherung und ohne Anstrengung; Eₐ: mit Anstrengung, um a nach links unten verschoben. Dunkelblau: faire Budgetgeraden, B₀ (π₀) sowie B′ und B″ (Prämie für πₐ). Orange: Indifferenzkurven, steil mit πₐ, gestrichelt mit π₀. Bei der Lösung zeigen die Punkte auf der 45°-Linie die Sicherheitsäquivalente mit (voll) und ohne Prävention (hohl).</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Probieren Sie</h4>
+<ul class="bu-try">
+  <li>Gehen Sie die Situationen der Reihe nach durch: A⁰ (sicher 35, wie S in Modul 1b), A′ (43), A″ (47 für den Versicherten, aber Verlust für den Versicherer).</li>
+  <li>Situation 2 mit a = 14: Die Anstrengung kostet mehr, als sie am erwarteten Schaden spart (12). Sie lohnt sich nicht.</li>
+  <li>Lösung: Senken Sie q von 40, bis die beiden Punkte auf der 45°-Linie zusammenfallen. Dort ist der Versicherte indifferent und wählt Prävention.</li>
+</ul>
+<h4 id="w5-tasks-h">Aufgaben</h4>
+<ol class="task-list" id="w5-tasks" aria-labelledby="w5-tasks-h"></ol>
+</div>
+</section>
+
+<p class="in-pn"><a href="#m2">Zurück: 2. Adverse Selektion</a><a href="#m4">Weiter: 4. Ex-post-Moral-Hazard</a></p>
+</section>
+
+<!-- ====================================================== Modul 4 -->
+<section class="in-mod" id="m4" aria-labelledby="m4-h">
+<div class="tool-notes">
+<h2 id="m4-h">4. Ex-post-Moral-Hazard</h2>
+<p>In Modul 3 beeinflusst der Versicherte, ob er krank wird. Jetzt geht es darum, wie viel Behandlung er nutzt, wenn er krank ist. Ex post heißt: nach Eintritt der Krankheit. Wer krank ist, fragt Medikamente g nach. Die Nachfrage fällt, denn die Zahlungsbereitschaft für eine weitere Tablette nimmt ab; die Grenzkosten sind konstant und auf 1 normiert. Ohne Versicherung kauft der Kranke g*, wo Grenznutzen und Grenzkosten gleich sind. Zahlt die Versicherung alles, kostet ihn jede Tablette nichts, und er kauft ĝ: Die Einheiten zwischen g* und ĝ kosten mehr, als sie nützen. Die Versicherung preist das ein, die Prämie steigt. Bei einer <b>Selbstbeteiligung</b> c (coinsurance) zahlt der Kranke den Anteil c der Kosten selbst.</p>
+</div>
+
+<section class="bu-step" aria-labelledby="s6-h">
+<div class="tool-notes"><h3 id="s6-h">Selbstbeteiligung und Zielkonflikt</h3></div>
+<div class="tool-grid bu-widget">
+  <div class="tool-controls">
+    <div class="slider">
+      <label for="w6-c-range">Selbstbeteiligung c</label>
+      <div class="slider-row">
+        <input type="range" id="w6-c-range" min="0" max="1" step="0.01" value="0.2">
+        <input type="number" id="w6-c-num" min="0" max="1" step="0.01" value="0.2" aria-label="Selbstbeteiligung">
+      </div>
+    </div>
+    <div class="slider">
+      <label for="w6-b-range">Preisreaktion der Nachfrage b (zusätzliche Einheiten je 1 weniger Preis)</label>
+      <div class="slider-row">
+        <input type="range" id="w6-b-range" min="0" max="3" step="0.01" value="1.67">
+        <input type="number" id="w6-b-num" min="0" max="3" step="0.01" value="1.67" aria-label="Preisreaktion der Nachfrage">
+      </div>
+    </div>
+    <p class="ra-buttons"><button type="button" class="btn btn-secondary" id="w6-base">Nachfrage der Vorlesung</button> <button type="button" class="btn btn-secondary" id="w6-organ">Organtransplantation (unelastisch)</button></p>
+    <details class="advanced">
+      <summary>Weitere Einstellungen</summary>
+      <div class="slider">
+        <label for="w6-rho-range">Risikoaversion ρ</label>
+        <div class="slider-row">
+          <input type="range" id="w6-rho-range" min="1" max="4" step="0.1" value="2">
+          <input type="number" id="w6-rho-num" min="1" max="4" step="0.1" value="2" aria-label="Risikoaversion">
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="tool-results">
+    <div class="predict-bar" id="w6-bar"></div>
+    <div class="predict-box" id="w6-box" hidden></div>
+    <div id="w6-body">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-value" id="w6-g">–</span><span class="kpi-label" id="w6-g-label">Mehrverbrauch g̃ − g*</span></div>
+      <div class="kpi"><span class="kpi-value" id="w6-dwl">–</span><span class="kpi-label" id="w6-dwl-label">Wohlfahrtsverlust je Krankheitsfall (Tsd. €)</span></div>
+      <div class="kpi"><span class="kpi-value" id="w6-cs">–</span><span class="kpi-label" id="w6-cs-label">Optimale Selbstbeteiligung c*</span></div>
+    </div>
+    <p class="explain" id="w6-out" aria-live="polite"></p>
+    <div class="calc"><h4>Rechenweg</h4><div id="w6-calc"></div></div>
+    <figure class="plot">
+      <svg id="w6-plot" viewBox="0 0 520 350" role="img" aria-labelledby="w6-desc"><desc id="w6-desc"></desc></svg>
+      <p class="legend">Blau: Nachfrage v′(g), der Grenznutzen. Dunkelgrau: Grenzkosten 1. Rot: Preis für den Kranken bei Selbstbeteiligung c. Grau hinterlegt: verbleibender Wohlfahrtsverlust; hellblau: Wohlfahrtsgewinn durch die Selbstbeteiligung gegenüber voller Deckung.</p>
+    </figure>
+    <figure class="plot">
+      <svg id="w6-trade" viewBox="0 0 520 300" role="img" aria-labelledby="w6-tdesc"><desc id="w6-tdesc"></desc></svg>
+      <p class="legend">Zielkonflikt: Blau: erwarteter Wohlfahrtsverlust durch Mehrverbrauch. Orange: Risikokosten, die Risikoprämie der Selbstzahlung (wie in Modul 1; Einkommen 10 Tsd. €, Krankheitswahrscheinlichkeit 0,5). Dunkelgrau: Summe, mit ihrem Minimum c*. Die Zahlen sind illustrativ.</p>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<div class="tool-notes">
+<h4>Probieren Sie</h4>
+<ul class="bu-try">
+  <li>Setzen Sie c = 0: Der Wohlfahrtsverlust ist das ganze Dreieck zwischen g* und ĝ. Mit c = 0,2 wie in der Vorlesung wird es kleiner.</li>
+  <li>Klicken Sie auf „Organtransplantation“: Bei vollkommen unelastischer Nachfrage ist Ex-post-Moral-Hazard kein Problem.</li>
+  <li>Bewegen Sie c von 0 bis 1 und beobachten Sie das untere Diagramm: c = 0 gibt maximalen Schutz, aber den größten Mehrverbrauch; c = 1 heißt keine Versicherung. Das Optimum liegt dazwischen.</li>
+</ul>
+<h4 id="w6-tasks-h">Aufgaben</h4>
+<ol class="task-list" id="w6-tasks" aria-labelledby="w6-tasks-h"></ol>
+</div>
+</section>
+
+<p class="in-pn"><a href="#m3">Zurück: 3. Ex-ante-Moral-Hazard</a></p>
+</section>
+
+<section class="bu-step tool-notes" aria-labelledby="sum-h">
+<h2 id="sum-h">Zusammenfassung</h2>
+<ul>
+  <li>Risikoaverse Menschen zahlen für Sicherheit mehr als den erwarteten Schaden; bei fairer Prämie wählen sie Vollversicherung.</li>
+  <li>Adverse Selektion: Private Information über das Risiko (vor Vertragsabschluss) kann den Markt entmischen. Mit Einheitsprämie verlassen die guten Risiken den Pool; konkurrieren Versicherer über Verträge, gibt es kein Pooling-Gleichgewicht, und die guten Risiken bekommen nur Teildeckung.</li>
+  <li>Moral Hazard: Versicherung ändert das Verhalten nach Vertragsabschluss. Ex ante sinkt die Vorsorge, ex post steigt die Nachfrage nach Behandlung. Teildeckung und Selbstbeteiligung erhalten die Anreize, auf Kosten von Versicherungsschutz: ein Zielkonflikt, kein Fehler.</li>
+  <li>Zeitliche Reihenfolge: adverse Selektion vor dem Vertrag, Ex-ante-Moral-Hazard vor der Krankheit, Ex-post-Moral-Hazard danach.</li>
+</ul>
+
+<h2>Literatur</h2>
+<ul class="notes">
+  <li>Buchmueller, T., &amp; DiNardo, J. (2002). Did Community Rating Induce an Adverse Selection Death Spiral? Evidence from New York, Pennsylvania, and Connecticut. <em>American Economic Review</em>, 92(1), 280&ndash;294. <a href="https://doi.org/10.1257/000282802760015720">doi:10.1257/000282802760015720</a></li>
+  <li>Cutler, D. M., &amp; Reber, S. J. (1998). Paying for Health Insurance: The Trade-Off between Competition and Adverse Selection. <em>Quarterly Journal of Economics</em>, 113(2), 433&ndash;466. <a href="https://doi.org/10.1162/003355398555649">doi:10.1162/003355398555649</a></li>
+  <li>Einav, L., &amp; Finkelstein, A. (2011). Selection in Insurance Markets: Theory and Empirics in Pictures. <em>Journal of Economic Perspectives</em>, 25(1), 115&ndash;138. <a href="https://doi.org/10.1257/jep.25.1.115">doi:10.1257/jep.25.1.115</a></li>
+  <li>Rothschild, M., &amp; Stiglitz, J. (1976). Equilibrium in Competitive Insurance Markets: An Essay on the Economics of Imperfect Information. <em>Quarterly Journal of Economics</em>, 90(4), 629&ndash;649. <a href="https://doi.org/10.2307/1885326">doi:10.2307/1885326</a></li>
+</ul>
+</section>
+
+</div>
+
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/bunching.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/insurance.css' | relative_url }}">
+<script src="{{ '/assets/js/tool-learn.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/insurance.js' | relative_url }}"></script>
