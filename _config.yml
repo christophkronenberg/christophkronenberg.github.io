@@ -20,6 +20,10 @@ nav:
     url: /files/CV_Kronenberg.pdf
     file: true
 
+# Anonymous task statistics for the teaching tools (see _task-stats/Code.gs).
+# Empty: nothing is sent. Set to the Apps Script web app URL to switch it on.
+task_log_url: "https://script.google.com/macros/s/AKfycbxDuVIWCY8s7LexWvr8d-iGuoI9yoaZROIXlcu8JeL0QCz7agTTw_hNrUlsDjk0lCOC/exec"
+
 plugins:
   - jekyll-sitemap
 

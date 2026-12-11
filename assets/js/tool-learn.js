@@ -51,6 +51,19 @@
     return isFinite(v) ? v : NaN;
   }
 
+  /* Anonymous task statistics, off unless the site sets window.TOOL_LOG_URL (task_log_url in _config.yml).
+     Events: each checked answer until the task is solved (task, type, attempt, right or wrong, chosen option),
+     each model answer shown once, each revealed prediction. No typed answers, no identifiers.
+     The notice is on the teaching page; the receiving Google Apps Script is in _task-stats/Code.gs. */
+  var LOG = window.TOOL_LOG_URL || "";
+  function send(ev) {
+    if (!LOG) return;
+    var m = location.pathname.match(/\/tools\/([^\/]+)/);
+    ev.tool = m ? m[1].toLowerCase() : "unknown";
+    try { fetch(LOG, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(ev) }); } catch (e) { /* statistics are optional */ }
+  }
+  function plain(html) { var d = document.createElement("div"); d.innerHTML = html; return d.textContent.replace(/\s+/g, " ").trim().slice(0, 120); }
+
   /* One explanation task per tool, appended to the task list given by "tool id:prefix".
      Students write a short answer and compare it with the model answer; nothing is graded. */
   var EXPLAIN = {
@@ -118,7 +131,10 @@
       if (q.unit) row.appendChild(mk("span", { "class": "unit" }, q.unit[L]));
       o.box.appendChild(row);
       var b = mk("button", { type: "button", "class": "btn" }, t().reveal);
-      b.addEventListener("click", function () { revealed = true; o.rerender(); });
+      b.addEventListener("click", function () {
+        send({ lang: L, task: o.prefix + "-predict", kind: "predict", attempt: 1, ok: Math.abs(guess - q.answer) <= q.tol, label: plain(q.text[L]) });
+        revealed = true; o.rerender();
+      });
       o.box.appendChild(b);
     }
 
@@ -198,7 +214,7 @@
       }
     }
 
-    var inst = {}, solvedKeys = {}, drafts = {}, shown = {};
+    var inst = {}, solvedKeys = {}, drafts = {}, shown = {}, tries = {}, logged = {};
     function R(x, v) { return typeof x === "function" ? x(v) : x; }
     function current(i) {
       var task = tasks[i];
@@ -237,7 +253,10 @@
           fb.hidden = false; fb.className = "feedback model";
           fb.innerHTML = "<b>" + t().model + "</b> " + R(task.ok, v)[L] + ' <span class="hint">' + t().compare + "</span>";
         };
-        sb.addEventListener("click", function () { shown[i] = true; showModel(); });
+        sb.addEventListener("click", function () {
+          if (!shown[i]) send({ lang: L, task: o.prefix + "-" + (i + 1), kind: "explain", attempt: 1, label: plain(R(task.text, v)[L]) });
+          shown[i] = true; showModel();
+        });
         li.appendChild(ta);
         ctrl.appendChild(sb);
         li.appendChild(ctrl);
@@ -274,6 +293,14 @@
           ok = sel.value === task.answer;
         } else {
           ok = !!task.check(st.S, st.P, v);
+        }
+        var tk = i + "|" + key;
+        if (!logged[tk]) {
+          tries[tk] = (tries[tk] || 0) + 1;
+          send({ lang: L, task: o.prefix + "-" + (i + 1), kind: task.type, attempt: tries[tk], ok: ok,
+            option: task.type === "choice" ? sel.value : "", variant: task.v0 && key !== JSON.stringify(task.v0) ? "new" : "v0",
+            label: plain(R(task.text, v)[L]) });
+          if (ok) logged[tk] = true;
         }
         fb.hidden = false;
         fb.className = "feedback " + (ok ? "ok" : "no");

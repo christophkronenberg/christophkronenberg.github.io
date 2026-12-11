@@ -27,6 +27,10 @@ The tools are work in progress. If you spot an error or something is unclear, pl
 {% endfor %}
 </ul>
 
+{% if site.task_log_url != "" and site.task_log_url %}
+<p class="meta">Anonymous task statistics: to improve the exercises, the tools record which tasks students solve and on which attempt. They send only the tool, the task, the attempt, whether the answer was right and, for multiple-choice tasks, the option chosen; typed answers and explanations are not sent. I store no IP addresses or identifiers. The data go through Google Apps Script into a spreadsheet that only the teaching team sees.</p>
+{% endif %}
+
 ## University of Duisburg-Essen
 
 <ul class="papers">

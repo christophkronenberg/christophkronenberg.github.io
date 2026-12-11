@@ -16,6 +16,7 @@
   <meta property="og:image" content="{{ '/assets/img/portrait.jpg' | absolute_url }}">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if site.task_log_url != "" and site.task_log_url %}<script>window.TOOL_LOG_URL = {{ site.task_log_url | jsonify }};</script>{% endif %}
   {% if page.url == "/" %}{% include person-jsonld.html %}{% endif %}
 </head>
 <body{% if page.wide %} class="wide"{% endif %}>
