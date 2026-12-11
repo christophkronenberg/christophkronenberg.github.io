@@ -44,8 +44,8 @@
       typingTitle: "Typing answers",
       typing: "<p>Numbers: 0.25, −3, 7/8, or a calculation such as ln(2)/ln(1.05). Formulas: use ^ for powers, sqrt( ) for roots and brackets for fractions and exponents, for example <code>x^(-1/2)</code>, <code>2/sqrt(x) - 2/x^2</code> or <code>6x/(3x^2+1)</code>. log means the natural logarithm ln. Below each formula box you see how your input was read.</p>" +
         "<p>The check tests whether your formula is right, not whether it is simplified: (48 − <var>x</var>)/4 and 12 − <var>x</var>/4 both count. Compare your answer with the solution shown afterwards, and simplify where you can.</p>",
-      progTitle: "Your progress", progNone: "No progress yet. Progress is saved in this browser only. Nothing is sent anywhere.",
-      progSome: "Progress is saved in this browser only. Nothing is sent anywhere.", reset: "Reset my progress",
+      progTitle: "Your progress", progNone: "No progress yet. Progress is saved in this browser only.",
+      progSome: "Progress is saved in this browser only.", reset: "Reset my progress",
       checkLead: "<p>Ten questions, one per module, with one attempt each. A calculator is allowed. After each answer you see the solution. At the end you get a list of modules to start with.</p>",
       answered: "{n} of {m} answered.", result: "Your result: {k} of {m}",
       allRight: "<p>Well done. Go to <a href=\"#mixed\">mixed practice</a> to keep it fresh.</p>",
@@ -85,8 +85,8 @@
       typingTitle: "Antworten tippen",
       typing: "<p>Zahlen: 0,25, −3, 7/8 oder eine Rechnung wie ln(2)/ln(1,05). Formeln: ^ für Potenzen, sqrt( ) für Wurzeln und Klammern für Brüche und Exponenten, zum Beispiel <code>x^(-1/2)</code>, <code>2/sqrt(x) - 2/x^2</code> oder <code>6x/(3x^2+1)</code>. log bedeutet den natürlichen Logarithmus ln. Unter jedem Formelfeld sehen Sie, wie Ihre Eingabe gelesen wurde.</p>" +
         "<p>Geprüft wird, ob Ihre Formel stimmt, nicht, ob sie vereinfacht ist: (48 − <var>x</var>)/4 und 12 − <var>x</var>/4 zählen beide. Vergleichen Sie Ihre Antwort mit der Lösung, die danach erscheint, und vereinfachen Sie, wo es geht.</p>",
-      progTitle: "Ihr Fortschritt", progNone: "Noch kein Fortschritt. Der Fortschritt wird nur in diesem Browser gespeichert. Nichts wird übertragen.",
-      progSome: "Der Fortschritt wird nur in diesem Browser gespeichert. Nichts wird übertragen.", reset: "Fortschritt zurücksetzen",
+      progTitle: "Ihr Fortschritt", progNone: "Noch kein Fortschritt. Der Fortschritt wird nur in diesem Browser gespeichert.",
+      progSome: "Der Fortschritt wird nur in diesem Browser gespeichert.", reset: "Fortschritt zurücksetzen",
       checkLead: "<p>Zehn Fragen, eine je Modul, mit je einem Versuch. Der Taschenrechner ist erlaubt. Nach jeder Antwort sehen Sie die Lösung. Am Ende erhalten Sie eine Liste der Module, mit denen Sie beginnen sollten.</p>",
       answered: "{n} von {m} beantwortet.", result: "Ihr Ergebnis: {k} von {m}",
       allRight: "<p>Gut gemacht. Mit dem <a href=\"#mixed\">gemischten Üben</a> halten Sie es frisch.</p>",
@@ -112,6 +112,18 @@
     if (firstTry) { r.c++; r.s++; if (r.s >= 3) r.m = true; } else { r.s = 0; r.w++; }
     save(); renderNav();
   }
+
+  /* ---------- Anonymous task statistics (same events as tool-learn.js; off unless the site sets window.TOOL_LOG_URL) ----------
+     Practice items are identified by module and item type (numbers are random), e.g. m3-p2; entry check items as m3-check;
+     "spot the mistake" examples as m3-spot1. For wrong answers the code of a recognised typical mistake is sent, never the answer. */
+
+  function send(ev) {
+    var url = window.TOOL_LOG_URL;
+    if (!url) return;
+    ev.tool = "math-refresher"; ev.lang = lang;
+    try { fetch(url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(ev) }); } catch (e) { /* statistics are optional */ }
+  }
+  function plain(html) { var d = document.createElement("div"); d.innerHTML = html; return d.textContent.replace(/\s+/g, " ").trim().slice(0, 120); }
 
   /* ---------- Small DOM helpers ---------- */
 
@@ -172,8 +184,8 @@
     if (item.kind === "choice") {
       if (!input) return { none: true };
       if (input === item.ans) return { ok: true };
-      for (i = 0; i < item.mis.length; i++) if (item.mis[i].id === input) return { ok: false, msg: item.mis[i].m, known: true };
-      return { ok: false };
+      for (i = 0; i < item.mis.length; i++) if (item.mis[i].id === input) return { ok: false, msg: item.mis[i].m, known: true, code: input };
+      return { ok: false, code: input };
     }
     if (!String(input).trim()) return { none: true };
     if (item.kind === "num") {
@@ -185,7 +197,7 @@
       if (Math.abs(x - item.ans) <= item.tol) return { ok: true };
       for (i = 0; i < item.mis.length; i++) {
         m = item.mis[i];
-        if (isFinite(m.v) && Math.abs(m.v - item.ans) > item.tol && Math.abs(x - m.v) <= Math.max(item.tol, 1e-9)) return { ok: false, msg: m.m, known: true };
+        if (isFinite(m.v) && Math.abs(m.v - item.ans) > item.tol && Math.abs(x - m.v) <= Math.max(item.tol, 1e-9)) return { ok: false, msg: m.m, known: true, code: "mis" + (i + 1) };
       }
       return { ok: false };
     }
@@ -193,9 +205,9 @@
     try { tr = C.parse(input, item.vars); } catch (e) { return { bad: parseErr(e, item.vars) }; }
     var f = function (env) { return C.evaluate(tr, env); };
     if (C.sameFn(f, item.ans, item.dom, item.vars)) return { ok: true };
-    if (item.need) for (var k in item.need) if (!C.usesVar(tr, k)) return { ok: false, msg: item.need[k], known: true };
+    if (item.need) for (var k in item.need) if (!C.usesVar(tr, k)) return { ok: false, msg: item.need[k], known: true, code: "need" };
     for (i = 0; i < item.mis.length; i++) {
-      if (C.sameFn(f, item.mis[i].f, item.dom, item.vars)) return { ok: false, msg: item.mis[i].m, known: true };
+      if (C.sameFn(f, item.mis[i].f, item.dom, item.vars)) return { ok: false, msg: item.mis[i].m, known: true, code: "mis" + (i + 1) };
     }
     return { ok: false };
   }
@@ -204,10 +216,11 @@
      opts: mid (module id), gen (generator), once (entry check: one attempt), onDone(ok, firstTry), topic (shown after answering) */
 
   function practice(opts) {
-    var box = mk("div", { "class": "mr-item" }), item, tries, recorded;
+    var box = mk("div", { "class": "mr-item" }), item, tries, recorded, logDone, solLogged;
+    var gi = mod(opts.mid).practice.indexOf(opts.gen), taskId = opts.mid + (opts.once ? "-check" : "-p" + (gi + 1));
 
     function build() {
-      item = opts.gen(); tries = 0; recorded = false;
+      item = opts.gen(); tries = 0; recorded = false; logDone = false; solLogged = false;
       box.innerHTML = "";
       var qid = nid("q");
       box.appendChild(mk("p", { "class": "mr-q", id: qid }, item.q));
@@ -271,6 +284,10 @@
         if (r.bad) { fb.className = "feedback no"; fb.innerHTML = r.bad; return; }
         var first = tries === 0;
         tries++;
+        if (!logDone) {
+          send({ task: taskId, kind: item.kind === "choice" ? "choice" : "number", attempt: tries, ok: !!r.ok, option: r.ok ? "" : (r.code || ""), variant: "new", label: plain(item.q) });
+          if (r.ok || opts.once) logDone = true;
+        }
         if (!recorded) { recorded = true; record(opts.mid, r.ok && first); if (opts.onDone) opts.onDone(r.ok, first); }
         var topic = opts.topic ? " " + t("topic") + " " + opts.topic + "." : "";
         if (r.ok) {
@@ -288,7 +305,10 @@
         }
         fb.innerHTML = t("notYet") + " " + (r.known ? r.msg : t("hint") + " " + item.hint) + topic;
         if (tries >= 2 && !showSol) {
-          showSol = btn(t("showSol"), "btn-secondary", function () { solution(); showSol.disabled = true; });
+          showSol = btn(t("showSol"), "btn-secondary", function () {
+            if (!solLogged) { solLogged = true; send({ task: taskId, kind: "explain", attempt: 1, label: plain(item.q) }); }
+            solution(); showSol.disabled = true;
+          });
           ctrl.appendChild(showSol);
         }
       }
@@ -326,7 +346,7 @@
 
   /* ---------- Spot the mistake: two attempts, then the answer ---------- */
 
-  function spot(err) {
+  function spot(err, taskId) {
     var w = mk("div", { "class": "mr-spot" }), name = nid("s"), tries = 0, done = false;
     w.appendChild(mk("p", { "class": "mr-q" }, t("task") + " " + err.task));
     var fs = mk("fieldset", { "class": "choice mr-lines" });
@@ -347,6 +367,7 @@
       if (!sel) { fb.className = "feedback no"; fb.textContent = t("needLine"); return; }
       tries++;
       var ok = Number(sel.value) === err.wrong;
+      send({ task: taskId, kind: "choice", attempt: tries, ok: ok, option: ok ? "" : "line" + (Number(sel.value) + 1), variant: "v0", label: plain(err.task) });
       if (ok) { fb.className = "feedback ok"; fb.innerHTML = t("spotRight") + err.why; done = true; b.disabled = true; return; }
       fb.className = "feedback no";
       if (tries < 2) { fb.textContent = t("spotAgain"); return; }
@@ -415,7 +436,7 @@
     var s1 = section(t("idea")); s1.appendChild(mk("div", {}, m.idea)); main.appendChild(s1);
     var s2 = section(t("worked")); s2.appendChild(worked(m.example)); main.appendChild(s2);
     var s3 = section(t("spot"));
-    m.errors.forEach(function (e) { s3.appendChild(spot(e)); });
+    m.errors.forEach(function (e, k) { s3.appendChild(spot(e, m.id + "-spot" + (k + 1))); });
     main.appendChild(s3);
     var s4 = section(t("practice"));
     s4.appendChild(mk("p", { "class": "hint" }, t("practiceHint")));
