@@ -1,0 +1,181 @@
+---
+layout: default
+title: Pigouvian tax and the double dividend
+seo_title: "Pigouvian tax and the double dividend | Christoph Kronenberg"
+permalink: /teaching/tools/pigou-tax/
+show_title: false
+wide: true
+description: Interactive model of a Pigouvian tax with rising marginal damage, the revenue it raises and the double dividend. Change the marginal damage, the tax and the value of revenue and see when the optimal environmental tax lies above or below the Pigouvian rate. German and English.
+---
+
+<div class="tool" id="pd-tool" lang="de">
+
+<p class="tool-back meta"><a href="{{ '/teaching/' | relative_url }}#tools"><span data-only="de">Zurück zur Lehre</span><span data-only="en">Back to teaching</span></a></p>
+
+<div class="tool-head">
+  <h1><span data-only="de">Pigou-Steuer und doppelte Dividende</span><span data-only="en">Pigouvian tax and the double dividend</span></h1>
+  <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</div>
+
+<p class="tool-lead" data-only="de">Sollte eine Ökosteuer höher oder niedriger sein als der Grenzschaden, wenn ihr Aufkommen andere verzerrende Steuern senkt? Die Antwort hängt davon ab, wie stark die besteuerte Menge reagiert. Das Tool beginnt mit Fall 2, in dem die doppelte Dividende für einen <em>niedrigeren</em> Satz spricht. Ändern Sie den Grenzschaden, die Steigung des Grenzgewinns, den Steuersatz und den Wert des Aufkommens.</p>
+<p class="tool-lead" data-only="en">Should an environmental tax be higher or lower than marginal damage if its revenue reduces other distortionary taxes? The answer depends on how strongly the taxed quantity responds. The tool starts with case 2, in which the double dividend argues for a <em>lower</em> rate. Change the marginal damage, the slope of marginal profit, the tax rate and the value of revenue.</p>
+
+<section class="tool-notes tool-goals" aria-labelledby="goals-h">
+  <h2 id="goals-h"><span data-only="de">Lernziele</span><span data-only="en">Learning objectives</span></h2>
+  <p data-only="de">Nach diesem Tool können Sie</p>
+  <ul data-only="de">
+    <li>die Pigou-Steuer als Grenzschaden im Optimum berechnen und im Diagramm zeigen, warum das Unternehmen dann freiwillig x* wählt;</li>
+    <li>den Wohlfahrtsverlust zu niedriger und zu hoher Steuern bestimmen;</li>
+    <li>erklären, warum es am Pigou-Satz allein vom Aufkommen abhängt, ob die doppelte Dividende für einen höheren oder einen niedrigeren Satz spricht, und dies mit der Elastizität begründen.</li>
+  </ul>
+  <p data-only="en">After working through this tool, you can</p>
+  <ul data-only="en">
+    <li>compute the Pigouvian tax as the marginal damage at the optimum and show in the chart why the firm then chooses x* of its own accord;</li>
+    <li>find the welfare loss of taxes that are too low or too high;</li>
+    <li>explain why, at the Pigouvian rate, revenue alone decides whether the double dividend argues for a higher or a lower rate, and give the reason in terms of the elasticity.</li>
+  </ul>
+</section>
+
+<section class="tool-notes" aria-labelledby="model-h">
+  <h2 id="model-h"><span data-only="de">Das Modell</span><span data-only="en">The model</span></h2>
+  <div data-only="de">
+    <p>Das Zahlenbeispiel der Vorlesung, um eine Steigung s erweitert: Der Grenzgewinn des Unternehmens ist Π'(x) = 12 − s · x, der Grenzschaden bei Dritten ist D'(x) = b · x. In der Vorlesung ist s = 1 (aus p = 1, c = 2, F(x) = 14x − x²/2) und b = 0,5.</p>
+    <p>Der Markt wählt x̄ = 12 / s, wo Π'(x̄) = 0. Sozial optimal ist x* mit Π'(x*) = D'(x*), also x* = 12 / (s + b). Mit einer Steuer t je Einheit wählt das Unternehmen 12 − s · x − t = 0, also x(t) = (12 − t) / s. Die Pigou-Steuer ist der Grenzschaden im Optimum, t* = D'(x*) = 12b / (s + b).</p>
+    <p>Die Steuer bringt das Aufkommen T(t) = t · x(t) = t(12 − t) / s, eine Laffer-Kurve mit Maximum bei t = 6. Senkt der Staat mit dem Aufkommen andere verzerrende Steuern, gewinnt er L(T); im Tool vereinfachend L(T) = λ · T, also λ Euro weniger Zusatzlast je Euro Aufkommen (λ = MCF − 1, die Grenzkosten öffentlicher Mittel minus eins). Die Wohlfahrt ist W(t) = Π(x) − D(x) + λ · T, und die optimale Ökosteuer ist</p>
+    <p class="formula">t̃ = 12 (b + λs) / (s + b + 2λs)</p>
+    <p>Bei λ = 0 ist t̃ = t*. Die Elastizität ist ε = (t / x) · ∂x/∂t = −t / (12 − t), am Pigou-Satz also ε = −b/s. Das gilt nur in diesem linearen Zahlenbeispiel; allgemein entscheidet die Elastizität am Pigou-Satz. Ist |ε| &lt; 1, liegt t* im steigenden Ast der Laffer-Kurve, und die doppelte Dividende spricht für t̃ &gt; t* (Fall 1); ist |ε| &gt; 1, gilt t̃ &lt; t* (Fall 2).</p>
+    <p>Grenzen des Modells: Es berücksichtigt nicht, dass eine Ökosteuer bestehende Verzerrungen selbst verstärkt: Sie verteuert Güter, senkt den Reallohn und verschärft so die Verzerrung durch die Lohnsteuer (Steuerinteraktionseffekt). Bovenberg und de Mooij (1994) zeigen in einem Modell mit Lohnsteuer, dass die optimale Ökosteuer dann unter dem Grenzschaden liegt, sofern die unkompensierte Arbeitsangebotselastizität positiv ist. Sie bestätigen zugleich, dass es besser ist, das Aufkommen zur Senkung der Lohnsteuer zu nutzen, als es pauschal zurückzugeben. Das Tool zeigt also nur das Aufkommensargument (die schwache doppelte Dividende, Goulder 1995). Den Markt mit Angebot und Nachfrage und einem konstanten Schaden m je Einheit zeigt der <a href="../tax-incidence/?lang=de">Simulator zur Steuerinzidenz</a> (Fallbeispiel „Externer Schaden“). Elastizitäten wiederholt die <a href="../math-refresher/?lang=de">Mathe-Auffrischung</a>.</p>
+  </div>
+  <div data-only="en">
+    <p>The numerical example from the lecture, extended by a slope s: the firm's marginal profit is Π'(x) = 12 − s · x, and the marginal damage to third parties is D'(x) = b · x. In the lecture, s = 1 (from p = 1, c = 2, F(x) = 14x − x²/2) and b = 0.5.</p>
+    <p>The market chooses x̄ = 12 / s, where Π'(x̄) = 0. The social optimum is x* with Π'(x*) = D'(x*), so x* = 12 / (s + b). With a tax t per unit, the firm sets 12 − s · x − t = 0, so x(t) = (12 − t) / s. The Pigouvian tax is the marginal damage at the optimum, t* = D'(x*) = 12b / (s + b).</p>
+    <p>The tax raises revenue T(t) = t · x(t) = t(12 − t) / s, a Laffer curve with its maximum at t = 6. If the government uses the revenue to cut other distortionary taxes, it gains L(T); the tool simplifies this to L(T) = λ · T, so each euro of revenue reduces the excess burden of other taxes by λ euros (λ = MCF − 1, the marginal cost of public funds minus one). Welfare is W(t) = Π(x) − D(x) + λ · T, and the optimal environmental tax is</p>
+    <p class="formula">t̃ = 12 (b + λs) / (s + b + 2λs)</p>
+    <p>With λ = 0, t̃ = t*. The elasticity is ε = (t / x) · ∂x/∂t = −t / (12 − t), so at the Pigouvian rate ε = −b/s. This holds only in this linear example; in general, the elasticity at the Pigouvian rate decides. If |ε| &lt; 1, t* lies on the rising part of the Laffer curve and the double dividend argues for t̃ &gt; t* (case 1); if |ε| &gt; 1, t̃ &lt; t* (case 2).</p>
+    <p>Limits of the model: it ignores that an environmental tax itself worsens existing distortions: it makes goods more expensive, lowers the real wage and so adds to the distortion from the income tax (the tax-interaction effect). Bovenberg and de Mooij (1994) show in a model with a labor tax that the optimal environmental tax then lies below marginal damage, provided the uncompensated wage elasticity of labor supply is positive. They also confirm that using the revenue to cut the labor tax is better than returning it lump sum. The tool therefore shows only the revenue argument (the weak double dividend, Goulder 1995). The <a href="../tax-incidence/?lang=en">tax incidence simulator</a> shows the market with supply and demand and a constant damage m per unit (case “External damage”). The <a href="../math-refresher/?lang=en">math refresher</a> reviews elasticities.</p>
+  </div>
+</section>
+
+<section class="tool-notes tool-howto" aria-labelledby="howto-h">
+  <h2 id="howto-h"><span data-only="de">So nutzen Sie das Tool</span><span data-only="en">How to use the tool</span></h2>
+  <ol data-only="de">
+    <li>Wählen Sie ein Fallbeispiel oder stellen Sie b, s, t und λ selbst ein, mit dem Schieberegler oder durch Eingabe einer Zahl. Das empirische Beispiel kalibriert die Elastizität und λ grob für den CO₂-Preis auf Benzin in Deutschland.</li>
+    <li>Unter „Ergebnis“ sehen Sie die gewählte Menge, das Aufkommen und den Wohlfahrtsverlust gegenüber der besten Steuer. Die Erklärung darunter beschreibt, was gerade passiert. Den Rechenweg mit Ihren Zahlen öffnen Sie erst, wenn Sie selbst gerechnet haben.</li>
+    <li>Das erste Diagramm zeigt Grenzgewinn und Grenzschaden wie in der Vorlesung, das zweite das Aufkommen und die Wohlfahrt in Abhängigkeit von t. Die Wohlfahrt ist relativ zu ihrem Maximum dargestellt: Der Abstand zur Nulllinie ist der Wohlfahrtsverlust.</li>
+    <li>Im Vorhersage-Modus schätzen Sie zuerst die beste Steuer; das Ergebnis erscheint erst nach „Auflösen“. Die Aufgaben prüfen Ihre Antwort automatisch.</li>
+  </ol>
+  <ol data-only="en">
+    <li>Choose a case or set b, s, t and λ yourself, with the slider or by typing a number. The empirical example roughly calibrates the elasticity and λ for the carbon price on petrol in Germany.</li>
+    <li>Under “Result” you see the quantity chosen, the revenue and the welfare loss relative to the best tax. The explanation below describes what is happening. Open the calculation with your numbers only after you have done it yourself.</li>
+    <li>The first chart shows marginal profit and marginal damage as in the lecture, the second shows revenue and welfare as functions of t. Welfare is shown relative to its maximum: the distance to the zero line is the welfare loss.</li>
+    <li>In prediction mode you first estimate the best tax; the result appears only after “Reveal”. The tasks check your answer automatically.</li>
+  </ol>
+</section>
+
+<div class="tool-grid">
+
+<section class="tool-controls" aria-labelledby="ctrl-h">
+  <h2 id="ctrl-h"><span data-only="de">Annahmen</span><span data-only="en">Assumptions</span></h2>
+
+  <label class="field" for="preset">
+    <span><span data-only="de">Fallbeispiele</span><span data-only="en">Cases</span></span>
+    <select id="preset"></select>
+  </label>
+  <p class="preset-note" id="preset-note" aria-live="polite"></p>
+
+  <div class="slider">
+    <label for="b-range" id="b-label"><span data-only="de">Steigung des Grenzschadens b, D'(x) = b · x</span><span data-only="en">Slope of marginal damage b, D'(x) = b · x</span></label>
+    <div class="slider-row">
+      <input type="range" id="b-range" min="0.1" max="3" step="0.05" aria-labelledby="b-label">
+      <input type="number" id="b-num" min="0.05" max="10" step="0.05" aria-labelledby="b-label">
+    </div>
+  </div>
+
+  <div class="slider">
+    <label for="s-range" id="s-label"><span data-only="de">Steigung des Grenzgewinns s, Π'(x) = 12 − s · x</span><span data-only="en">Slope of marginal profit s, Π'(x) = 12 − s · x</span></label>
+    <div class="slider-row">
+      <input type="range" id="s-range" min="0.5" max="2" step="0.05" aria-labelledby="s-label">
+      <input type="number" id="s-num" min="0.5" max="2" step="0.05" aria-labelledby="s-label">
+    </div>
+    <p class="hint" data-only="de">Am Pigou-Satz ist ε = −b/s: Entscheidend ist das Verhältnis, nicht b allein.</p>
+    <p class="hint" data-only="en">At the Pigouvian rate ε = −b/s: the ratio matters, not b alone.</p>
+  </div>
+
+  <div class="slider">
+    <label for="t-range" id="t-label"><span data-only="de">Steuer t je Einheit x</span><span data-only="en">Tax t per unit of x</span></label>
+    <div class="slider-row">
+      <input type="range" id="t-range" min="0" max="12" step="0.05" aria-labelledby="t-label">
+      <input type="number" id="t-num" min="0" max="12" step="0.05" aria-labelledby="t-label">
+    </div>
+  </div>
+
+  <div class="slider">
+    <label for="lam-range" id="lam-label"><span data-only="de">Wert eines Euro Aufkommens λ</span><span data-only="en">Value of one euro of revenue λ</span></label>
+    <div class="slider-row">
+      <input type="range" id="lam-range" min="0" max="1" step="0.01" aria-labelledby="lam-label">
+      <input type="number" id="lam-num" min="0" max="2" step="0.01" aria-labelledby="lam-label">
+    </div>
+    <p class="hint" data-only="de">Bei λ = 0 zählt nur die Lenkungswirkung. Mit λ &gt; 0 senkt jeder Euro Aufkommen die Zusatzlast anderer Steuern um λ Euro.</p>
+    <p class="hint" data-only="en">With λ = 0 only the corrective effect counts. With λ &gt; 0, each euro of revenue reduces the excess burden of other taxes by λ euros.</p>
+  </div>
+</section>
+
+<section class="tool-results" aria-labelledby="res-h">
+  <h2 id="res-h"><span data-only="de">Ergebnis</span><span data-only="en">Result</span></h2>
+  <div class="predict-bar" id="pd-bar"></div>
+  <div class="predict-box" id="pd-box" hidden></div>
+  <div id="pd-body">
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><span class="kpi-value" id="kpi-x">&ndash;</span><span class="kpi-label" id="kpi-x-label"></span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-rev">&ndash;</span><span class="kpi-label" id="kpi-rev-label"></span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-loss">&ndash;</span><span class="kpi-label" id="kpi-loss-label"></span></div>
+  </div>
+  <p class="explain" id="explain"></p>
+  <details class="calc" id="calc">
+    <summary><span data-only="de">Rechenweg anzeigen</span><span data-only="en">Show calculation</span></summary>
+    <div id="calc-lines"></div>
+  </details>
+
+  <figure class="plot">
+    <figcaption><span data-only="de">Grenzgewinn, Grenzschaden und Steuer</span><span data-only="en">Marginal profit, marginal damage and the tax</span></figcaption>
+    <svg id="mc-plot" viewBox="0 0 520 380" role="img" aria-labelledby="mc-desc"><desc id="mc-desc"></desc></svg>
+    <p class="legend" data-only="de"><b>Π'</b>: Grenzgewinn (blau), <b>Π' − t</b>: Grenzgewinn nach Steuer (blau gestrichelt), <b>D'</b>: Grenzschaden (orange). <b>E</b>: soziales Optimum mit x* und t*. Grauer Kreis: gewählte Menge x(t). Grau: Wohlfahrtsverlust gegenüber x*, ohne den Wert des Aufkommens.</p>
+    <p class="legend" data-only="en"><b>Π'</b>: marginal profit (blue), <b>Π' − t</b>: marginal profit after tax (blue, dashed), <b>D'</b>: marginal damage (orange). <b>E</b>: social optimum with x* and t*. Grey circle: the quantity chosen, x(t). Grey: welfare loss relative to x*, without the value of revenue.</p>
+  </figure>
+
+  <figure class="plot">
+    <figcaption><span data-only="de">Aufkommen und Wohlfahrt in Abhängigkeit von t</span><span data-only="en">Revenue and welfare as functions of t</span></figcaption>
+    <svg id="lw-plot" viewBox="0 0 520 430" role="img" aria-labelledby="lw-desc"><desc id="lw-desc"></desc></svg>
+    <p class="legend" data-only="de">Oben die Laffer-Kurve T(t) = t(12 − t) / s, unten die Wohlfahrt relativ zu ihrem Maximum, W(t) − W(t̃); der Abstand zur Nulllinie ist der Wohlfahrtsverlust. Grauer Kreis: gewählte Steuer t; blau: Pigou-Steuer t*; orange: optimale Ökosteuer t̃, wenn λ &gt; 0.</p>
+    <p class="legend" data-only="en">Top: the Laffer curve T(t) = t(12 − t) / s; bottom: welfare relative to its maximum, W(t) − W(t̃); the distance to the zero line is the welfare loss. Grey circle: the chosen tax t; blue: the Pigouvian tax t*; orange: the optimal environmental tax t̃ when λ &gt; 0.</p>
+  </figure>
+  </div>
+</section>
+
+</div>
+
+<section class="tool-tasks" aria-labelledby="tasks-h">
+  <h2 id="tasks-h"><span data-only="de">Aufgaben</span><span data-only="en">Tasks</span></h2>
+  <p class="hint" data-only="de">Lösen Sie die Aufgaben mit dem Tool. Laden Sie bei Bedarf die Startwerte und prüfen Sie Ihre Antwort.</p>
+  <p class="hint" data-only="en">Solve the tasks with the tool. Load the starting values if needed and check your answer.</p>
+  <ol class="task-list" id="pd-tasks"></ol>
+</section>
+
+<section class="tool-notes" aria-labelledby="refs-h">
+  <h2 id="refs-h"><span data-only="de">Literatur</span><span data-only="en">References</span></h2>
+  <div id="pd-refs"></div>
+</section>
+
+<div class="tool-next">
+  <p data-only="de"><b>Weiter mit</b> der Inzidenz: Wer trägt eine Lenkungssteuer, Konsumenten oder Produzenten? Das zeigt der <a href="../tax-incidence/?lang=de">Simulator zur Steuerinzidenz</a>.</p>
+  <p data-only="en"><b>Continue with</b> incidence: who bears a corrective tax, consumers or producers? The <a href="../tax-incidence/?lang=en">tax incidence simulator</a> shows it.</p>
+</div>
+</div>
+
+<link rel="stylesheet" href="{{ '/assets/css/tool-learn.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/pigou-tax.css' | relative_url }}">
+<script src="{{ '/assets/js/tool-learn.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/pigou-tax.js' | relative_url }}"></script>

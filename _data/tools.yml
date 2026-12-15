@@ -19,6 +19,15 @@
       lang: de
     - name: Social Security and Taxation I
   languages: German and English
+- title: Pigouvian tax and the double dividend
+  url: /teaching/tools/pigou-tax/
+  level: "Bachelor"
+  image: /assets/img/tools/pigou-tax.svg
+  description: "The Pigouvian tax with the numbers of the lecture: marginal profit, rising marginal damage and the tax at which the firm chooses the social optimum of its own accord. Change the marginal damage, the tax and the value of revenue, and see on the Laffer curve why a strong corrective effect argues for an environmental tax below the Pigouvian rate (the double dividend), and why the revenue argument alone is not the whole story. An empirical example roughly calibrates the elasticity and the value of revenue for the carbon price on petrol in Germany. It complements the tax incidence simulator. A prediction mode, short tasks with automatic checks and a worked calculation support learning."
+  courses:
+    - name: Finanzwissenschaftliche Steuerlehre
+      lang: de
+  languages: German and English
 - title: Income and substitution effects of a tax
   url: /teaching/tools/income-substitution/
   level: "Bachelor &amp; Master"

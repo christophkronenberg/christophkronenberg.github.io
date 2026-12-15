@@ -1,0 +1,4 @@
+/* Pigouvian tax tool: marker for the chosen value and the collapsible calculation. */
+.plot .pt.cur { fill: none; stroke: var(--viz-grey); stroke-width: 2; }
+.calc summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+.calc[open] summary { margin-bottom: 0.3rem; }
