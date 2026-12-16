@@ -51,6 +51,7 @@ We are grateful to the [Carlsberg Foundation](https://www.carlsbergfondet.dk/en)
   <a href="https://www.carlsbergfondet.dk/en"><img src="{{ '/assets/img/emhw/logos/carlsberg-foundation.svg' | relative_url }}" alt="Carlsberg Foundation" width="160" height="49" style="display: block; height: 3.5rem; width: auto;"></a>
   <a href="https://stderr-editors.com/"><img src="{{ '/assets/img/emhw/logos/standard-error.png' | relative_url }}" alt="Standard Error" width="56" height="56" style="display: block; height: 3.5rem; width: auto;"></a>
   <a href="https://www.sdu.dk/en"><img src="{{ '/assets/img/emhw/logos/sdu.png' | relative_url }}" alt="University of Southern Denmark (SDU)" width="102" height="50" style="display: block; height: 3.5rem; width: auto;"></a>
+  <a href="https://www.uni-due.de/"><img src="{{ '/assets/img/emhw/logos/ude.png' | relative_url }}" alt="University of Duisburg-Essen (UDE)" width="60" height="56" style="display: block; height: 3.5rem; width: auto;"></a>
 </p>
 
 ## Who should submit
