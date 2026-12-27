@@ -1,0 +1,12 @@
+{% assign p = include.paper %}{% assign link = p.url %}{% if p.doi %}{% assign link = p.doi | prepend: "https://doi.org/" %}{% endif %}<li id="{{ p.id }}"><span class="title">{% if link %}<a href="{{ link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</span>{% if p.note %} ({{ p.note }}){% endif %}<br>
+{{ p.byline }}
+{% if p.abstract or p.pdf or p.doi or p.data or p.bibtex %}<div class="paper-links">
+{% if p.abstract %}<button type="button" aria-expanded="false" aria-controls="{{ p.id }}-abstract">Abstract<span class="visually-hidden"> of {{ p.title }}</span></button>
+{% endif %}{% if p.pdf %}<a href="{{ p.pdf }}">{{ p.pdf_version | default: "PDF" }}<span class="visually-hidden"> of {{ p.title }}</span></a>
+{% endif %}{% if p.doi %}<a href="{{ link }}">DOI<span class="visually-hidden"> of {{ p.title }}</span></a>
+{% endif %}{% if p.data %}<a href="{{ p.data }}">Data<span class="visually-hidden"> of {{ p.title }}</span></a>
+{% endif %}{% if p.bibtex %}<button type="button" aria-expanded="false" aria-controls="{{ p.id }}-cite">Cite<span class="visually-hidden"> {{ p.title }}</span></button>
+{% endif %}</div>
+{% if p.abstract %}<div class="paper-panel" id="{{ p.id }}-abstract"><div class="paper-abstract">{{ p.abstract }}</div></div>
+{% endif %}{% if p.bibtex %}<div class="paper-panel" id="{{ p.id }}-cite"><div class="paper-cite"><pre>{{ p.bibtex | escape }}</pre><button type="button" class="copy">Copy BibTeX</button></div></div>
+{% endif %}{% endif %}</li>
