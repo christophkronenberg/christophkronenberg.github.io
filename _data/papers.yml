@@ -1,6 +1,7 @@
 # Papers on /research/, newest first. To add one, copy a block and change it.
 # byline and abstract may contain HTML. Leave out any field a paper does not have.
-# The buttons always appear in the same order: Abstract, PDF, DOI, Press release, Data, Cite.
+# The buttons always appear in the same order: Abstract, Plain summary, PDF, DOI, Press release, Data, Cite.
+# summary: a short text without jargon, in English (en) and German (de).
 # pdf_version: only if the PDF is not the final article; it then names the button.
 # The title links to the DOI, or to url if there is no DOI.
 
@@ -31,6 +32,9 @@ publications:
     pdf: "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00082934/CINCH_Series_2025_03.pdf"
     pdf_version: "Working paper"
     press: "https://www.uni-due.de/2026-11-09-remote-schooling-without-job-losses-sweden"
+    summary:
+      en: "Remote schooling during the COVID-19 pandemic did not push parents in Sweden out of work. We compare parents in the same municipality whose children were of similar age, but some children learned at home while others went to school. Employment did not change measurably for mothers or fathers, and changes in earnings were small and short-lived. This is likely because daycare stayed open, schools were well equipped for online lessons and remote work was already common."
+      de: "Der Fernunterricht während der Corona-Pandemie hat Eltern in Schweden nicht aus dem Beruf gedrängt. Wir vergleichen Eltern in derselben Gemeinde mit ähnlich alten Kindern, von denen die einen zu Hause lernten und die anderen zur Schule gingen. Weder bei Müttern noch bei Vätern änderte sich die Beschäftigung messbar, und die Einkommen änderten sich nur wenig und nur vorübergehend. Das liegt vermutlich daran, dass die Kitas offen blieben, die Schulen digital gut ausgestattet waren und Homeoffice schon verbreitet war."
     abstract: "<p>We study whether remote schooling during the COVID-19 pandemic affected parental labor supply in Sweden. Exploiting quasi-experimental variation from grade-specific recommendations and municipal decisions, we compare parents of similarly aged children within the same municipality. Using register data linked to information on remote schooling days, we find no employment effects and only short-lived earnings changes of negligible magnitude. These results hold across gender and remote work capability. We estimate precise zeros, and across specifications we rule out that 20 remote schooling days changed maternal employment by more than 1.9 percentage points. Sweden’s context appears to have buffered these disruptions.</p>"
     bibtex: |-
       @article{kronenberg2026remote,
@@ -193,6 +197,9 @@ working_papers:
     byline: "<strong>Kronenberg, C.</strong> and <a href=\"https://sites.google.com/view/kmiele\">Miele, K. R.</a> CINCH Working Paper 2026/01 and <a href=\"https://ideas.repec.org/p/yor/hectdg/26-02.html\">HEDG Working Paper 26/02</a>. Submitted."
     doi: "10.17185/duepublico/84929"
     pdf: "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00084518/CINCH_Series_2026_01.pdf"
+    summary:
+      en: "German guidelines recommend psychotherapy after a hospital stay for mental illness, but only 26 percent of patients start it within a year, and those most likely to return to the hospital are the least likely to get it. We compare regions with the same number of therapist licenses per resident but different numbers of therapists, because several therapists can share a license. Noticeably more supply (one standard deviation) brings 10 percent more patients into therapy and shortens the wait by three to four days. The additional patients are no sicker than the others, so more capacity alone does not bring therapy to those who need it most."
+      de: "Nach einem Krankenhausaufenthalt wegen einer psychischen Erkrankung empfehlen die Leitlinien eine Psychotherapie. In Deutschland beginnen sie aber nur 26 Prozent der Patientinnen und Patienten innerhalb eines Jahres, und am seltensten diejenigen mit dem höchsten Risiko, erneut ins Krankenhaus zu müssen. Wir vergleichen Regionen mit gleich vielen Kassensitzen pro Kopf, aber unterschiedlich vielen Therapeutinnen und Therapeuten, weil sich mehrere einen Sitz teilen können. Ein deutlich höheres Angebot (eine Standardabweichung) bringt 10 Prozent mehr Erkrankte in Therapie und verkürzt die Wartezeit um drei bis vier Tage. Die zusätzlich Behandelten sind aber nicht schwerer krank als die übrigen: Mehr Kapazität allein bringt die Therapie nicht zu denen, die sie am dringendsten brauchen."
     abstract: "<p>Despite universal healthcare coverage and clinical guidelines recommending psychotherapy after psychiatric hospitalization, only 26% of German patients receive it, and paradoxically, the sickest patients are least likely to get treatment. Using administrative claims data, we investigate whether increasing psychotherapy supply addresses this misallocation. For identification, we exploit quasi-random variation from Germany's therapist license allocation system. A one standard deviation higher supply raises therapy uptake by 10%, modestly reduces waiting times, and lowers patient search frictions, but does not alter the composition of therapy recipients. These findings challenge the assumption that healthcare capacity constraints affect all patients equally.</p>"
     bibtex: |-
       @techreport{kronenberg2026supply,

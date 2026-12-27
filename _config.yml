@@ -34,5 +34,6 @@ permalink: pretty
 
 exclude:
   - README.md
+  - LICENSE.md
   - Gemfile
   - Gemfile.lock

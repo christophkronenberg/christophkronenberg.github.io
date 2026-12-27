@@ -17,6 +17,8 @@ Personal academic website, built by GitHub Pages with plain Jekyll (no theme, no
 | Layout and styling | `_layouts/default.html`, `assets/css/style.css` |
 | CV | replace `files/CV_Kronenberg.pdf` (keep the file name) |
 
+The teaching tools are licensed under CC BY-SA 4.0, see `LICENSE.md`.
+
 Edit a file on github.com (pencil icon) and commit. The site rebuilds within about a minute.
 
 ## Local preview (optional)

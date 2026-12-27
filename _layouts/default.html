@@ -28,7 +28,9 @@
   {% endif %}
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% if site.task_log_url != "" and site.task_log_url %}<script>window.TOOL_LOG_URL = {{ site.task_log_url | jsonify }};</script>{% endif %}
+  {% comment %}Only this site sends task statistics; copies of the tools elsewhere do not.{% endcomment %}
+  {% if site.task_log_url != "" and site.task_log_url %}<script>if (location.hostname === {{ site.url | split: "//" | last | jsonify }}) window.TOOL_LOG_URL = {{ site.task_log_url | jsonify }};</script>{% endif %}
+  {% if page.url contains "/teaching/tools/" %}<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{% endif %}
   {% if page.url == "/" %}{% include person-jsonld.html %}{% endif %}
 </head>
 <body{% if page.wide %} class="wide"{% endif %}>
@@ -53,6 +55,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>{{ site.author }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+      {% if page.url contains "/teaching/tools/" %}<span>License: <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>{% endif %}
       <span>Last updated {{ site.time | date: "%B %Y" }}</span>
     </div>
   </footer>

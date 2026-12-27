@@ -13,6 +13,8 @@ Small simulations that let students change a model's assumptions and see the res
 
 The tools are work in progress. If you spot an error or something is unclear, please let me know by [email](mailto:christoph.kronenberg@uni-due.de).
 
+Feel free to use the tools in your own teaching. You may also adapt and share them if you credit me and keep the same license, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/){:rel="license"}.
+
 <ul class="tool-cards">
 {% for tool in site.data.tools %}
 <li class="tool-card">
