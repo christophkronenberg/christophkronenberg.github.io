@@ -7,7 +7,7 @@ Personal academic website, built by GitHub Pages with plain Jekyll (no theme, no
 | What | File |
 |---|---|
 | Bio, news, contact | `index.html` |
-| Publications and working papers | `research.md` |
+| Publications and working papers | `_data/papers.yml` (one block per paper; the text above the list is in `research.md`) |
 | Teaching | `teaching.md` |
 | Workshop page | `workshop/index.md` |
 | Workshop archive (one entry per year) | `_data/emhw.yml`, flyer in `assets/img/emhw/emhw-YEAR.jpg` |

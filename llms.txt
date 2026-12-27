@@ -44,7 +44,7 @@
 
 ## Working papers and work in progress
 
-- Supply Constraints and Negative Selection : Evidence from Mental Healthcare Markets. Kronenberg, C. and Miele, K. R. CINCH Working Paper 2026/01 and HEDG Working Paper 26/02. Submitted. https://doi.org/10.17185/duepublico/84929
+- Supply Constraints and Negative Selection: Evidence from Mental Healthcare Markets. Kronenberg, C. and Miele, K. R. CINCH Working Paper 2026/01 and HEDG Working Paper 26/02. Submitted. https://doi.org/10.17185/duepublico/84929
 - Things fall apart? Missions, institutions, and interpersonal trust – A reproducibility and replicability assessment of Okoye (2021). Kronenberg, C., Neubauer, F., Bensch, G. and Rose, J. Work in progress.
 - Human capital and time preferences. Dragone, D., Kronenberg, C. and Zucchelli, E. Work in progress.
 - Where size matters: Evidence for a height premium in labour supply, but not in health. Katz, A. and Kronenberg, C. Work in progress.
