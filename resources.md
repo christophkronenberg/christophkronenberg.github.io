@@ -47,7 +47,7 @@ Some core parts of academia are not explicitly taught; academics are expected to
 - [How to Write an Effective Referee Report and Improve the Scientific Review Process](https://www.aeaweb.org/articles?id=10.1257/jep.31.1.231) and [A Checklist for Reviewing a Paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2887708) by Jonathan Berk, Campbell Harvey and David Hirshleifer
 - [How to Be Productive in Academia](https://medium.com/@tatyana_57116/how-to-be-productive-in-academia-d9325eaf15cc) by [Tatyana Deryugina](http://deryugina.com)
 - [Five steps toward a paper](https://www.dropbox.com/scl/fi/djz0tel67p8dskqpabas2/Guest-lecture-FS.pdf?rlkey=nfuswmz2k21vn6a5oi4y7bfyl&dl=0) by [Frank Schilbach](https://economics.mit.edu/people/faculty/frank-schilbach)
-- A curated list of [economics conferences](https://docs.google.com/spreadsheets/d/1MNeXLKiwQA4MK3cZ3Hr1WWXZTReh3rKQU_yfTKnu-hg/edit#gid=1595158205) by [Anne M. Burton](https://annemburton.com) and [Barton Willage](http://bartonwillage.com)
+- A curated list of [economics conferences](https://docs.google.com/spreadsheets/d/1OjCncG_88aasdZtdekfCfOxANuyNFYG0Vhu7hB_3vbk/edit) by [Anne M. Burton](https://annemburton.com) and [Barton Willage](http://bartonwillage.com)
 - The [Applied Econ Collective](https://opencollective.com/applied-econ-collective), which supports early-career applied economists with journal submission fees, conference fees, software licenses and similar costs
 - [Summary of the 2020 panel Q&A on publishing](https://drive.google.com/file/d/1FLZ40nxJNKGX0LWPQh_zqfd_oAiDKEYO/view?usp=sharing) at the Economics of Mental Health Workshop
 - [Mentoring reading materials](https://www.aeaweb.org/about-aea/committees/cswep/programs/resources/readings) and [professional development opportunities](https://www.aeaweb.org/about-aea/committees/cswep/initiatives-and-resources/prof-dev-resources/junior-mid-events), including the Adopt a Paper feedback program for junior scholars, by the AEA Committee on the Status of Women in the Economics Profession (CSWEP)
@@ -76,7 +76,7 @@ Free resources on econometric methods with a focus on causal inference.
 
 ### Videos
 
-- [Causality: Inferring Causal Effects from Data](https://www.youtube.com/playlist?list=PL_onPhFCkVQimvhuSAFrC8VWLEyNygQR5) by Jason Roy
+- [A Crash Course in Causality: Inferring Causal Effects from Observational Data](https://www.coursera.org/learn/crash-course-in-causality) by Jason Roy (Coursera; full access is paid)
 - [Causal Inference Bootcamp](https://www.youtube.com/watch?v=FNpcwiOme1g&list=PL1M5TsfDV6Vufqfs_h5fDR3pBhIj4QOW7) by [Matt Masten](https://mattmasten.github.io)
 - [Causal Inference](https://www.youtube.com/playlist?list=PLyvUJLHD8IsJCB7ALqwjRG1BjL5JxE__H), a free course by [Benjamin Elsner](https://www.benjaminelsner.com/)
 - [Econ 480](https://sites.northwestern.edu/iac879/teaching/e-lectures-econ480/) and [Econ 481](https://sites.northwestern.edu/iac879/teaching/e-lectures-econ481/) by [Ivan A. Canay](https://sites.northwestern.edu/iac879/), with syllabus, slides and recorded lectures
@@ -84,14 +84,13 @@ Free resources on econometric methods with a focus on causal inference.
 
 ### Difference-in-differences
 
-- [Difference-in-Differences Designs: A Practitioner's Guide](https://arxiv.org/abs/2503.13323) by [Andrew Baker](https://andrewcbaker.com), Brantly Callaway, Scott Cunningham, Andrew Goodman-Bacon and Pedro H. C. Sant'Anna
+- [Difference-in-Differences Designs: A Practitioner's Guide](https://arxiv.org/abs/2503.13323) by [Andrew Baker](https://andrew-charles-baker.github.io/), Brantly Callaway, Scott Cunningham, Andrew Goodman-Bacon and Pedro H. C. Sant'Anna
 - [What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature](https://arxiv.org/abs/2201.01194) by Jonathan Roth, Pedro H. C. Sant'Anna, Alyssa Bilinski and John Poe
 - [DiD resources](https://jonathandroth.github.io/did-resources/), including slides from a one-day course on recent DiD methods, by [Jonathan Roth](https://jonathandroth.github.io)
 - [Illustration of the two-way fixed effects estimator decomposition](https://hhsievertsen.shinyapps.io/twowayfedecomp/) by [Hans H. Sievertsen](https://www.hhsievertsen.net/)
 - [Problems with two-way fixed-effects event-study regressions](https://psantanna.com/posts/twfe) by [Pedro H. C. Sant'Anna](https://psantanna.com) and [Brantly Callaway](https://bcallaway11.github.io)
 - [Revisiting the difference-in-differences parallel trends assumption, part I: pre-trend testing](https://blogs.worldbank.org/en/impactevaluations/revisiting-difference-differences-parallel-trends-assumption-part-i-pre-trend) by David McKenzie
 - [More DiD resources](https://x.com/causalinf/status/1253831303453171715) (post on X) by Scott Cunningham
-- [Stata code for event studies](https://x.com/agoodmanbacon/status/1165692098500321280) (post on X) by Andrew Goodman-Bacon
 
 ### Other econometrics resources
 
@@ -116,7 +115,7 @@ Free resources on econometric methods with a focus on causal inference.
 
 Free resources on coding, mostly in Stata and R.
 
-- [Code and Data for the Social Sciences](https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf) by [Matthew Gentzkow](https://gentzkow.people.stanford.edu) and [Jesse M. Shapiro](https://shapiro.scholars.harvard.edu)
+- [Code and Data for the Social Sciences](https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf) by [Matthew Gentzkow](https://www.matthewgentzkow.com/) and [Jesse M. Shapiro](https://shapiro.scholars.harvard.edu)
 - [A concise guide to reproducible research using secondary data](https://katblankart.github.io/DataLiteracy/index.html) by [Katharina Blankart](https://katblankart.github.io/), Maryna Ivets, Eva Goetjes and [Kai Miele](https://sites.google.com/view/kmiele): from hypothesis to reporting with secondary health care data, with checklists and a replication in Stata
 - [Template README for replication packages](https://social-science-data-editors.github.io/template_README/) by the Social Science Data Editors, the standard that economics journals such as those of the AEA recommend
 - [Stata Coding Guide](https://julianreif.com/guide/) by [Julian Reif](https://julianreif.com/)
@@ -149,7 +148,7 @@ Free resources on coding, mostly in Stata and R.
 
 - [Writing and presentation advice](https://sites.google.com/site/amandayagan/writingadvice) by [Amanda Y. Agan](https://sites.google.com/site/amandayagan/Home)
 - Extensive, well-maintained resource pages by [Jennifer Doleac](http://jenniferdoleac.com/resources/), [Ryan Edwards](http://www.ryanbedwards.com/resources), [Patrick Button](https://www.patrickbutton.com/resources), [Pietro Biroli](https://sites.google.com/site/pietrobiroli/teaching) and [Alex Eble](http://www.alexeble.com/advice)
-- [Resources for PhD Students](http://li.dyson.cornell.edu/phdRes.php) by [Shanjun Li](http://li.dyson.cornell.edu/index.php)
+- [Resources for PhD Students](https://eset.stanford.edu/phd-resources) by [Shanjun Li](https://eset.stanford.edu/people)
 - [Awesome Causal Inference](https://github.com/matteocourthoud/awesome-causal-inference/) by [Matteo Courthoud](https://matteocourthoud.github.io/)
 <!-- REMOVED 2026-11: Huyen T.T. Nguyen's data resources list (huyenttnguyen.com/data-resources returns 404). -->
 

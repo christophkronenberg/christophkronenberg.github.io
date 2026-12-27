@@ -15,7 +15,7 @@
 
 ## Pages
 
-- [Home](https://christophkronenberg.github.io/): short biography in English and German, news, media and contact
+- [Home](https://christophkronenberg.github.io/): short biography in English and German, selected work, news, media and contact
 - [Research](https://christophkronenberg.github.io/research/): research statement, publications and working papers with abstracts, DOIs and PDF links, and plain-language summaries in English and German for two papers
 - [Teaching](https://christophkronenberg.github.io/teaching/): teaching statement, courses at the University of Duisburg-Essen and the University of York with level and language of instruction, student evaluations and interactive teaching tools (license of the tools: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/)
 - [Math refresher for economists](https://christophkronenberg.github.io/teaching/tools/math-refresher/): ten short modules on the math used in public economics, from rearranging equations to the chain rule, logarithms and elasticities, with worked examples, typical mistakes and practice with feedback, bachelor's and master's level, in German and English

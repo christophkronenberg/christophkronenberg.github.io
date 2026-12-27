@@ -10,7 +10,7 @@ description: Christoph Kronenberg is Interim Professor of Public Economics at th
   {% if portrait %}<img src="{{ '/assets/img/portrait.jpg' | relative_url }}" alt="Portrait of Christoph Kronenberg" width="480" height="600">{% endif %}
   <div>
     <h1>Christoph Kronenberg</h1>
-    <p class="position">Interim Professor of Public Economics, University of Duisburg-Essen</p>
+    <p class="position">Interim Professor of Public Economics, <span class="nowrap">University of Duisburg-Essen</span></p>
     <p>I am a public, health, and labor economist. Using causal inference methods and administrative data, I study the supply of mental health care, prescribing, and the effects of education reforms and occupational licensing. I founded and organize the <a href="{{ '/workshop/' | relative_url }}">Economics of Mental Health Workshop</a> and convene the <a href="https://goek.wiwi.uni-due.de/en/research/essen-health-economics-seminar/">Essen Health Economics Seminar</a> with <a href="https://www.rwi-essen.de/rwi/team/person/veda-ramakrishnan">Veda Ramakrishnan</a> (RWI) and <a href="https://kinshuktaneja.github.io/">Kinshuk Taneja</a> (RWI). For my courses, I build <a href="{{ '/teaching/#tools' | relative_url }}">interactive teaching tools</a> on public and health economics, from tax incidence to health insurance, with practice tasks and feedback.</p>
     <ul class="links">
       {% if cv %}<li><a href="{{ '/files/CV_Kronenberg.pdf' | relative_url }}">CV (PDF)</a></li>{% endif %}
@@ -25,13 +25,63 @@ description: Christoph Kronenberg is Interim Professor of Public Economics at th
   </div>
 </section>
 
+{% assign jole = site.data.papers.publications | where: "id", "remote-schooling" | first %}
+{% assign supply = site.data.papers.working_papers | where: "id", "supply-constraints" | first %}
+<h2 id="work">Selected work</h2>
+<ul class="work">
+  <li>
+    <p class="tool-level">Paper</p>
+    <h3><a href="https://doi.org/{{ jole.doi }}">{{ jole.title }}</a></h3>
+    <p class="meta"><em>Journal of Labor Economics</em>, 2026, with <span class="nowrap">Ulf-Göran</span> Gerdtham and Martin Karlsson</p>
+    <p>Remote schooling did not push parents in Sweden out of work. Employment did not change measurably for mothers or fathers, and changes in earnings were small and short-lived.</p>
+    <div class="paper-links">
+      <a href="{{ jole.pdf }}">Working paper<span class="visually-hidden"> of {{ jole.title }}</span></a>
+      <a href="https://doi.org/{{ jole.doi }}">DOI<span class="visually-hidden"> of {{ jole.title }}</span></a>
+      <a href="{{ jole.press }}">Press release<span class="visually-hidden"> on {{ jole.title }}</span></a>
+    </div>
+  </li>
+  <li>
+    <p class="tool-level">Working paper</p>
+    <h3><a href="https://doi.org/{{ supply.doi }}">{{ supply.title }}</a></h3>
+    <p class="meta">CINCH Working Paper, 2026, with Kai Miele</p>
+    <p>Only 26 percent of patients in Germany start psychotherapy within a year of a hospital stay for mental illness. More therapists bring more patients into therapy, but capacity alone does not reach those who need it most.</p>
+    <div class="paper-links">
+      <a href="{{ supply.pdf }}">PDF<span class="visually-hidden"> of {{ supply.title }}</span></a>
+      <a href="https://doi.org/{{ supply.doi }}">DOI<span class="visually-hidden"> of {{ supply.title }}</span></a>
+      <a href="https://www.deutschlandfunk.de/mentale-gesundheit-wohin-fuehrt-der-sparkurs-in-der-psychotherapie-100.html">Radio: Deutschlandfunk<span class="visually-hidden">, debate on cuts to psychotherapy, in German</span></a>
+      <a href="https://www.swr.de/kultur/gesellschaft/sparzwang-bei-der-psychotherapie-welche-folgen-haben-die-kuerzungen-forum-2026-09-08-100.html">Radio: SWR Kultur<span class="visually-hidden">, debate on cuts to psychotherapy, in German</span></a>
+    </div>
+  </li>
+  <li>
+    <p class="tool-level">Workshop</p>
+    <h3><a href="{{ '/workshop/' | relative_url }}">Economics of Mental Health Workshop 2027</a></h3>
+    <p class="meta">Odense, Denmark, July 5 to 7, 2027</p>
+    <p>I founded the workshop in 2018 and have organized it every year since. Discussants, not authors, present the papers. The submission deadline is March 20, 2027.</p>
+    <div class="paper-links">
+      <a href="{{ '/files/EMHW_2027_flyer.pdf' | relative_url }}">Call for papers (PDF)</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSedsBRMggrcBjoZP1Zi0yxH7q3uy7A1Y-tXRdt5zWATYcvHyQ/viewform">Submit a paper</a>
+    </div>
+  </li>
+  <li>
+    <p class="tool-level">Teaching tool</p>
+    <h3><a href="{{ '/teaching/tools/insurance/en/' | relative_url }}">Health insurance, step by step</a></h3>
+    <p class="meta">Interactive, in English and German</p>
+    <p>Why people buy health insurance and what private information changes: four modules with simulations and practice tasks, from risk aversion to adverse selection and moral hazard.</p>
+    <div class="paper-links">
+      <a href="{{ '/teaching/tools/insurance/en/' | relative_url }}">English<span class="visually-hidden"> version of Health insurance, step by step</span></a>
+      <a href="{{ '/teaching/tools/insurance/' | relative_url }}" lang="de" hreflang="de">Deutsch</a>
+      <a href="{{ '/teaching/#tools' | relative_url }}">All {{ site.data.tools | size }} tools</a>
+    </div>
+  </li>
+</ul>
+
 <h2>News</h2>
 <dl class="news">
   <dt>12/2026</dt>
-  <dd>The call for papers for the 10th <a href="{{ '/workshop/' | relative_url }}">Economics of Mental Health Workshop</a> is out. The workshop takes place at the University of Southern Denmark in Odense, 5 to 7 July 2027, with keynotes by Jonathan Zhang, Alexander Ahammer and Sara Abrahamsson. Submissions close on 20 March 2027.</dd>
+  <dd>The call for papers for the 10th <a href="{{ '/workshop/' | relative_url }}">Economics of Mental Health Workshop</a> is out. The workshop takes place at the University of Southern Denmark in Odense, July 5 to 7, 2027, with keynotes by Jonathan Zhang, Alexander Ahammer and Sara Abrahamsson. Submissions close on March 20, 2027.</dd>
 
   <dt>12/2026</dt>
-  <dd>With <a href="https://www.barbara-boelmann.de/">Barbara Boelmann</a> (University of Cologne &amp; RWI), <a href="https://www.hannahilling.eu/">Hannah Illing</a> (University of Duisburg-Essen) and <a href="https://sites.google.com/site/marieelinapaul/home">Marie Paul</a> (University of Duisburg-Essen), I co-organize the first <a href="https://ruhrgendereconomicsday.rgs-econ.org/index.html">Ruhr Gender Economics Day</a>, a one-day workshop for people working on gender economics at the UA Ruhr institutions and RWI, at the University of Duisburg-Essen on 12 February 2027. Registration closes on 15 January 2027.</dd>
+  <dd>With <a href="https://www.barbara-boelmann.de/">Barbara Boelmann</a> (University of Cologne &amp; RWI), <a href="https://www.hannahilling.eu/">Hannah Illing</a> (University of Duisburg-Essen) and <a href="https://sites.google.com/site/marieelinapaul/home">Marie Paul</a> (University of Duisburg-Essen), I co-organize the first <a href="https://ruhrgendereconomicsday.rgs-econ.org/index.html">Ruhr Gender Economics Day</a>, a one-day workshop for people working on gender economics at the UA Ruhr institutions and RWI, at the University of Duisburg-Essen on February 12, 2027. Registration closes on January 15, 2027.</dd>
 
   <dt>11/2026</dt>
   <dd><a href="https://doi.org/10.1086/742925">Remote Schooling during the Pandemic: A Double Burden for Working Parents in Sweden?</a>, with Ulf-Göran Gerdtham and <a href="https://goek.wiwi.uni-due.de/en/team/martin-karlsson/">Martin Karlsson</a>, is now published in the <em>Journal of Labor Economics</em>.</dd>

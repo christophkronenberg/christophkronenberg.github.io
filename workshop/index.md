@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Economics of Mental Health Workshop
+seo_title: "Economics of Mental Health Workshop 2027, Odense: Call for Papers"
 permalink: /workshop/
-description: The Economics of Mental Health Workshop, an annual workshop for economists and researchers studying mental health, founded by Christoph Kronenberg in Essen in 2018.
+description: Call for papers for the 10th Economics of Mental Health Workshop in Odense, Denmark, July 5 to 7, 2027. Submit your paper by March 20, 2027. There are no registration fees.
 ---
 
 I founded the Economics of Mental Health Workshop in Essen in 2018 and have organized it every year since. It brings together economists and researchers from neighboring fields who study mental health.
@@ -10,6 +11,8 @@ I founded the Economics of Mental Health Workshop in Essen in 2018 and have orga
 <p class="subnav"><a href="{{ '/workshop/archive/' | relative_url }}">Past workshops: hosts, keynote speakers and calls for papers, 2018 to 2026 &rarr;</a></p>
 
 ## 2027: Odense, Denmark
+
+<p class="actions"><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSedsBRMggrcBjoZP1Zi0yxH7q3uy7A1Y-tXRdt5zWATYcvHyQ/viewform">Submit a paper</a> <a class="button secondary" href="{{ '/files/EMHW_2027_flyer.pdf' | relative_url }}">Call for papers (PDF)</a></p>
 
 <section class="edition" markdown="1">
 <a class="flyer" href="{{ '/files/EMHW_2027_flyer.pdf' | relative_url }}" title="Open the call for papers (PDF)"><img src="{{ '/assets/img/emhw/thumbs/emhw-2027.jpg' | relative_url }}" alt="Call for papers, Economics of Mental Health Workshop 2027" width="480" height="270"></a>
@@ -20,7 +23,6 @@ The 10th Economics of Mental Health Workshop takes place at the [University of S
 
 If you would like to attend without a paper, please e-mail [events@cinch.uni-due.de](mailto:events@cinch.uni-due.de). Capacity is limited, so we draw participants without a paper after completing the schedule.
 
-[Call for papers (PDF)]({{ '/files/EMHW_2027_flyer.pdf' | relative_url }})
 </section>
 
 ### Keynotes

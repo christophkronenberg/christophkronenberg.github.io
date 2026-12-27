@@ -6,7 +6,7 @@ Personal academic website, built by GitHub Pages with plain Jekyll (no theme, no
 
 | What | File |
 |---|---|
-| Bio, news, contact | `index.html` |
+| Bio, selected work, news, contact | `index.html` (titles and links of the two selected papers come from `_data/papers.yml`) |
 | Publications and working papers | `_data/papers.yml` (one block per paper; the text above the list is in `research.md`) |
 | Teaching | `teaching.md` |
 | Workshop page | `workshop/index.md` |
