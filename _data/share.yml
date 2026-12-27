@@ -1,0 +1,70 @@
+# Image that appears when a page is shared, for example on Bluesky or LinkedIn.
+# The images are in assets/img/share/ (1200 x 630 px). Pages without an image show the portrait.
+
+- page: /
+  image: home.jpg
+  alt: "Christoph Kronenberg, Interim Professor of Public Economics, University of Duisburg-Essen, with his portrait"
+
+- page: /research/
+  image: research.jpg
+  alt: "Research by Christoph Kronenberg: mental health care, education, occupational licensing and research transparency"
+
+- page: /teaching/
+  image: teaching.png
+  alt: "Interactive teaching tools: small charts from the eight tools"
+
+- page: /workshop/
+  image: workshop.png
+  alt: "10th Economics of Mental Health Workshop, Odense, Denmark, July 5–7, 2027. Call for papers: submit by March 20, 2027. Keynotes: Jonathan Zhang, Alexander Ahammer and Sara Abrahamsson"
+
+- page: /workshop/archive/
+  image: workshop-archive.jpg
+  alt: "Economics of Mental Health Workshop: hosts, keynote speakers and calls for papers, 2018 to 2026"
+
+- page: /funding/
+  image: funding.png
+  alt: "Funding for early-career researchers: fellowships, scholarships and small grants, by country"
+
+- page: /resources/
+  image: resources.png
+  alt: "Resources on writing, econometrics, coding and teaching in economics"
+
+- page: /teaching/tools/math-refresher/
+  image: math-refresher.png
+  alt: "Math refresher for economists: an exercise on the chain rule with feedback on a typical mistake"
+
+- page: /teaching/tools/tax-incidence/
+  image: tax-incidence.png
+  alt: "Tax incidence: supply and demand with a tax, the burden of both sides and the excess burden"
+
+- page: /teaching/tools/pigou-tax/
+  image: pigou-tax.png
+  alt: "Pigouvian tax and the double dividend: marginal profit, marginal damage and the social optimum E"
+
+- page: /teaching/tools/income-substitution/
+  image: income-substitution.png
+  alt: "Income and substitution effects of a tax: budget lines, indifference curves and the points A, B and C"
+
+- page: /teaching/tools/tax-evasion/
+  image: tax-evasion.png
+  alt: "Tax evasion: budget line, indifference curve and optimum O in the Allingham–Sandmo model"
+
+- page: /teaching/tools/bunching/
+  image: bunching.png
+  alt: "Bunching, step by step: an income distribution with excess mass at the kink k"
+
+- page: /teaching/tools/rational-addiction/en/
+  image: rational-addiction-en.png
+  alt: "Rational addiction, step by step: tipping point K and addiction steady state S"
+
+- page: /teaching/tools/rational-addiction/
+  image: rational-addiction-de.png
+  alt: "Rationale Sucht, Schritt für Schritt: Kipppunkt K und Sucht-Gleichgewicht S"
+
+- page: /teaching/tools/insurance/en/
+  image: insurance-en.png
+  alt: "Health insurance, step by step: fair budget lines, indifference curves and the separating contract A"
+
+- page: /teaching/tools/insurance/
+  image: insurance-de.png
+  alt: "Krankenversicherung, Schritt für Schritt: faire Budgetgeraden, Indifferenzkurven und der Vertrag A"

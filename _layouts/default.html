@@ -13,7 +13,19 @@
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ page.description | default: site.description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/assets/img/portrait.jpg' | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  {% comment %}Preview of shared links: the image listed in _data/share.yml, or the portrait if there is none.{% endcomment %}
+  {% assign share = site.data.share | where: "page", page.url | first %}{% assign share_path = share.image | prepend: "/assets/img/share/" %}{% assign share_file = site.static_files | where: "path", share_path | first %}
+  {% if share_file %}<meta property="og:image" content="{{ share_path | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ share.alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% else %}<meta property="og:image" content="{{ '/assets/img/portrait.jpg' | absolute_url }}">
+  <meta property="og:image:alt" content="Portrait of Christoph Kronenberg">
+  <meta name="twitter:card" content="summary">
+  {% endif %}
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% if site.task_log_url != "" and site.task_log_url %}<script>window.TOOL_LOG_URL = {{ site.task_log_url | jsonify }};</script>{% endif %}

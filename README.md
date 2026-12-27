@@ -13,6 +13,7 @@ Personal academic website, built by GitHub Pages with plain Jekyll (no theme, no
 | Workshop archive (one entry per year) | `_data/emhw.yml`, flyer in `assets/img/emhw/emhw-YEAR.jpg` |
 | Resources | `resources.md` |
 | Navigation, site title, email | `_config.yml` |
+| Preview image of shared links | `_data/share.yml`, images in `assets/img/share/` (1200 × 630 px) |
 | Layout and styling | `_layouts/default.html`, `assets/css/style.css` |
 | CV | replace `files/CV_Kronenberg.pdf` (keep the file name) |
 

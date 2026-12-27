@@ -1,6 +1,6 @@
 # Papers on /research/, newest first. To add one, copy a block and change it.
 # byline and abstract may contain HTML. Leave out any field a paper does not have.
-# The buttons always appear in the same order: Abstract, PDF, DOI, Data, Cite.
+# The buttons always appear in the same order: Abstract, PDF, DOI, Press release, Data, Cite.
 # pdf_version: only if the PDF is not the final article; it then names the button.
 # The title links to the DOI, or to url if there is no DOI.
 
@@ -30,6 +30,7 @@ publications:
     doi: "10.1086/742925"
     pdf: "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00082934/CINCH_Series_2025_03.pdf"
     pdf_version: "Working paper"
+    press: "https://www.uni-due.de/2026-11-09-remote-schooling-without-job-losses-sweden"
     abstract: "<p>We study whether remote schooling during the COVID-19 pandemic affected parental labor supply in Sweden. Exploiting quasi-experimental variation from grade-specific recommendations and municipal decisions, we compare parents of similarly aged children within the same municipality. Using register data linked to information on remote schooling days, we find no employment effects and only short-lived earnings changes of negligible magnitude. These results hold across gender and remote work capability. We estimate precise zeros, and across specifications we rule out that 20 remote schooling days changed maternal employment by more than 1.9 percentage points. Sweden’s context appears to have buffered these disruptions.</p>"
     bibtex: |-
       @article{kronenberg2026remote,
